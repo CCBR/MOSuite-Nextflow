@@ -29,10 +29,17 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - uses: actions/setup-python@v7
+        if: hashFiles('docs/_params_head.md') != ''
+        with:
+          python-version: 3.14
+
       - name: Write nf-schema docs
+        if: hashFiles('docs/_params_head.md') != ''
         run: |
+          pip install nf-core
           nf-core pipelines schema docs -f -x markdown -o docs/params.tmp
-          cat docs/_params_head.md docs/params.tmp > docs/guide/params.md
+          cat docs/_params_head.md docs/params.tmp > docs/user-guide/params.md
           rm docs/params.tmp
 
       - name: format
@@ -41,8 +48,10 @@ jobs:
 
       - name: commit & push
         run: |
-          git add docs/guide/params.md
-          git commit -m "ci: 📑 update params docs with 'nf-core pipelines schema docs'" || echo "nothing to commit"
+          if [ -f docs/user-guide/params.md ]; then
+            git add docs/user-guide/params.md
+            git commit -m "ci: 📑 update params docs with 'nf-core pipelines schema docs'" || echo "nothing to commit"
+          fi
 
           git add .
           git commit -m "ci: 🤖 auto-format" || echo 'nothing to commit'
