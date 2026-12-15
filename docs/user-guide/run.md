@@ -65,12 +65,15 @@ From the source checkout:
 
 ```sh
 pixi run test
+pixi run nf-test
 pixi run lint-python
 pixi run lint-schema
 ```
 
 The tests cover source and installed CLIs, package contents, all seven workflow
 processes, output publication, provenance reports, and resource caps.
+`pixi run nf-test` runs the [nf-test](https://www.nf-test.com) pipeline and
+module stub tests (`tests/main.nf.test` and `modules/**/tests/main.nf.test`).
 The stub workflow uses bundled synthetic CSVs and creates empty RDS placeholders;
 it does not run R analysis or validate scientific results.
 

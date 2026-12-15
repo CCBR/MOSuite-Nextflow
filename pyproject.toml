@@ -95,9 +95,11 @@ channels = ["bioconda"]
 
 [tool.pixi.feature.test.dependencies]
 nextflow = ">=25.10.4,<26"
+nf-test = ">=0.9.5,<0.10"
 
 [tool.pixi.feature.test.tasks]
 test = "python -m pytest"
+nf-test = "nf-test test --verbose"
 
 [tool.pixi.feature.dev.tasks]
 lint-python = "ruff check src main.py tests"

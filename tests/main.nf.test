@@ -1,0 +1,37 @@
+nextflow_pipeline {
+
+    name "Test pipeline"
+    script "../main.nf"
+    profile "ci_stub"
+
+    tag "pipeline"
+
+    test("ci_stub profile runs all processes") {
+
+        options "-stub"
+
+        when {
+            params {
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            def steps = [
+                create_multiomicdataset_from_files: "moo.rds",
+                clean_raw_counts: "moo_clean.rds",
+                filter_counts: "moo_filter.rds",
+                normalize_counts: "moo_norm.rds",
+                batch_correct_counts: "moo_batch.rds",
+                diff_counts: "moo_diff.rds",
+                filter_diff: "moo_filter_diff.rds",
+            ]
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.trace.succeeded().size() == 7 },
+                { steps.each { step, rds -> assert path("${outputDir}/${step}/${rds}").exists() } }
+            )
+        }
+    }
+
+}

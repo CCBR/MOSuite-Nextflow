@@ -31,6 +31,9 @@ jobs:
           cache: false
       - name: Test CLI, packaging, and complete stub workflow
         run: pixi run test --basetemp "$RUNNER_TEMP/mosuite-tests"
+      - name: nf-test
+        if: always()
+        run: pixi run nf-test --junitxml=test.xml
       - name: Lint Python
         if: always()
         run: pixi run lint-python
