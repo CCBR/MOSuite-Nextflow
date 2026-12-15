@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/CCBR/MOSuite-Nextflow//nextflow_schema.json",
+    "$id": "https://raw.githubusercontent.com/CCBR/MOSuite-Nextflow/main/nextflow_schema.json",
     "title": "CCBR/MOSuite-Nextflow pipeline parameters",
     "description": "Nextflow pipeline for differential multi-omics analysis",
     "type": "object",
@@ -13,22 +13,43 @@
             "required": ["samplesheet", "counts"],
             "properties": {
                 "samplesheet": {
-                    "type": "string"
+                    "type": "string",
+                    "format": "file-path",
+                    "description": "Path to the sample metadata file.",
+                    "help_text": "Delimited file with one row per sample. Columns must include sample IDs matching the counts column names, plus any group, batch, or label columns used by downstream steps.",
+                    "fa_icon": "fas fa-file-csv"
                 },
                 "counts": {
-                    "type": "string"
+                    "type": "string",
+                    "format": "file-path",
+                    "description": "Path to the raw feature counts file.",
+                    "help_text": "Delimited file with one row per feature (e.g. gene) and one column per sample.",
+                    "fa_icon": "fas fa-file-csv"
                 },
                 "outputDir": {
                     "type": "string",
-                    "default": "results"
+                    "default": "results",
+                    "fa_icon": "fas fa-folder",
+                    "hidden": true
                 },
                 "tracedir": {
                     "type": "string",
-                    "default": "results/pipeline_info"
+                    "default": "results/pipeline_info",
+                    "fa_icon": "fas fa-folder",
+                    "hidden": true
                 },
                 "publish_dir_mode": {
                     "type": "string",
-                    "default": "link"
+                    "default": "link",
+                    "enum": [
+                        "symlink",
+                        "rellink",
+                        "link",
+                        "copy",
+                        "copyNoFollow",
+                        "move"
+                    ],
+                    "description": "How to publish files to the results directory. This parameter sets Nextflow's workflow.output.mode configuration option."
                 }
             }
         },
@@ -139,22 +160,6 @@
             "description": "",
             "default": "",
             "properties": {
-                "diff_count_type": {
-                    "type": "string",
-                    "default": "filt"
-                },
-                "diff_sub_count_type": {
-                    "type": "string"
-                },
-                "diff_sample_id_colname": {
-                    "type": "string"
-                },
-                "diff_feature_id_colname": {
-                    "type": "string"
-                },
-                "diff_samples_to_include": {
-                    "type": "string"
-                },
                 "diff_covariates_colnames": {
                     "type": "string"
                 },
@@ -165,12 +170,10 @@
                     "type": "string"
                 },
                 "diff_input_in_log_counts": {
-                    "type": "boolean",
-                    "default": false
+                    "type": "boolean"
                 },
                 "diff_return_mean_and_sd": {
-                    "type": "boolean",
-                    "default": false
+                    "type": "boolean"
                 },
                 "diff_voom_normalization_method": {
                     "type": "string",
@@ -278,6 +281,38 @@
                     "type": "string",
                     "default": "nciccbr/mosuite:v0.2.0.9000_3807d01",
                     "hidden": true
+                },
+                "max_cpus": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 32,
+                    "description": "Maximum CPUs allocated to any process."
+                },
+                "max_memory": {
+                    "type": "string",
+                    "default": "224 GB",
+                    "description": "Maximum memory allocated to any process."
+                },
+                "max_time": {
+                    "type": "string",
+                    "default": "72 h",
+                    "description": "Maximum walltime allocated to any process."
+                },
+                "config_profile_name": {
+                    "type": "string",
+                    "hidden": true
+                },
+                "config_profile_description": {
+                    "type": "string",
+                    "hidden": true
+                },
+                "config_profile_contact": {
+                    "type": "string",
+                    "hidden": true
+                },
+                "config_profile_url": {
+                    "type": "string",
+                    "hidden": true
                 }
             }
         }
@@ -297,9 +332,6 @@
         },
         {
             "$ref": "#/$defs/batch_correct_counts"
-        },
-        {
-            "$ref": "#/$defs/diff_counts"
         },
         {
             "$ref": "#/$defs/diff_counts"

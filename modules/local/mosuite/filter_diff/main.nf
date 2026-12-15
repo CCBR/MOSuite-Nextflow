@@ -52,4 +52,9 @@ process filter_diff {
 
 	readr::write_rds(moo, "moo_filter_diff.rds")
 	"""
+
+	stub:
+	"""
+	touch moo_filter_diff.rds
+	"""
 }

@@ -32,4 +32,9 @@ process normalize_counts {
 
     readr::write_rds(moo, "moo_norm.rds")
     """
+
+    stub:
+    """
+    touch moo_norm.rds
+    """
 }

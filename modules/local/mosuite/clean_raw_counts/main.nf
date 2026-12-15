@@ -29,4 +29,11 @@ process clean_raw_counts {
 
     readr::write_rds(moo, "moo_clean.rds")
     """
+
+    stub:
+    """
+    touch moo_clean.rds
+    mkdir -p figures/clean
+    touch figures/clean/histogram.png
+    """
 }

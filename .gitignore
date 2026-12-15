@@ -27,13 +27,23 @@ replay_pid*
 .nextflow*
 work/
 data/
+!tests/data/
 results/
 /params.yaml
+.nf-test
+/setup-nextflow/
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+pixi.lock
 
 # python packaging
 *.pyc
 *.egg-info
 /build
+/dist
+/.pytest_cache
 
 # macOS
 .DS_Store

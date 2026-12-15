@@ -1,48 +1,40 @@
-This should set the stage for all of the pipeline requirements. Examples are listed below.
+# Getting started
 
-# Overview
+MOSuite-Nextflow performs count cleaning, filtering, normalization, batch
+correction, differential analysis, and differential-result filtering with
+[MOSuite](https://github.com/CCBR/MOSuite). It accepts a sample metadata table
+and a count matrix rather than raw sequencing reads.
 
-The CARLISLE github repository is stored locally, and will be used for project deployment. Multiple projects can be deployed from this one point simultaneously, without concern.
+## Install with Pixi
 
-## 1. Getting Started
+Install [Pixi](https://pixi.sh), then:
 
-## 1.1 Introduction
-
-The CARLISLE Pipelie beings with raw FASTQ files and performs trimming followed by alignment using [BOWTIE2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml). Data is then normalized through either the use of an user-species species (IE E.Coli) spike-in control or through the determined library size. Peaks are then called using [MACS2](https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html), [SEACR](https://github.com/FredHutch/SEACR), and [GoPEAKS](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02707-w) with various options selected by the user. Peaks are then annotated, and summarized into reports. If designated, differential analysis is performed using [DESEQ2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html). QC reports are also generated with each project using [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MULTIQC](https://multiqc.info/). Annotations are added using [HOMER](http://homer.ucsd.edu/homer/ngs/annotation.html) and [ROSE](https://github.com/stjude/ROSE). GSEA Enrichment analysis predictions are added using [CHIPENRICH](https://bioconductor.org/packages/devel/bioc/vignettes/chipenrich/inst/doc/chipenrich-vignette.html).
-
-The following are sub-commands used within CARLISLE:
-
-- initialize: initialize the pipeline
-- dryrun: predict the binding of peptides to any MHC molecule
-- cluster: execute the pipeline on the Biowulf HPC
-- local: execute a local, interactive, session
-- git: execute GitHub actions
-- unlock: unlock directory
-- DAG: create DAG report
-- report: create SNAKEMAKE report
-- testrun: copies test manifests and files to WORKDIR
-
-## 1.2 Setup Dependencies
-
-CARLISLE has several dependencies listed below. These dependencies can be installed by a sysadmin. All dependencies will be automatically loaded if running from Biowulf.
-
-- bedtools: "bedtools/2.30.0"
-- bedops: "bedops/2.4.40"
-
-## 1.3 Login to the cluster
-
-CARLISLE has been exclusively tested on Biowulf HPC. Login to the cluster's head node and move into the pipeline location.
-
-```
-# ssh into cluster's head node
-ssh -Y $USER@biowulf.nih.gov
+```sh
+git clone https://github.com/CCBR/MOSuite-Nextflow.git
+cd MOSuite-Nextflow
+pixi install
+pixi shell
+mosuite-nxf --help
 ```
 
-## 1.4 Load an interactive session
+The Pixi environment provides Python 3.14 and Nextflow 25.10 on Linux x86-64 and
+Apple Silicon macOS. Initial installation and Nextflow plugin downloads require
+internet access.
 
-An interactive session should be started before performing any of the pipeline sub-commands, even if the pipeline is to be executed on the cluster.
+Alternatively, use Python 3.11 or newer to run `python -m pip install .`
+and install Nextflow 25.10.4 or newer separately. The installed package includes
+the workflow, parameter schema, modules, and configuration files.
 
+Analysis tasks use the pinned MOSuite container. Install Docker or
+Singularity/Apptainer; on Biowulf, the launcher loads `nextflow/25.10`
+and selects the Biowulf profile automatically.
+
+## Initialize a project
+
+```sh
+mosuite-nxf init --output /path/to/project
 ```
-# Grab an interactive node
-sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash
-```
+
+This copies `nextflow.config`, `conf/`, and `assets/` into the launch directory
+and creates `log/`. Initialize separate directories for independent projects.
+See [Running the pipeline](run.md) for analysis and infrastructure-test examples.

@@ -18,4 +18,9 @@ process create_multiOmicDataSet_from_files {
     )
     readr::write_rds(moo, "moo.rds")
     """
+
+    stub:
+    """
+    touch moo.rds
+    """
 }

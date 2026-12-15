@@ -1,52 +1,83 @@
-This should include all information about the various run commands provided within the pipeline.
+# Running the pipeline
 
-# 3. Running the Pipeline
+## Initialize, preview, and run
 
-## 3.1 Pipeline Overview
+Activate the Pixi environment as described in [Getting started](getting-started.md),
+then initialize the launch directory:
 
-The Snakemake workflow has a multiple options:
-
-```
-Usage: bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle -m/--runmode=<RUNMODE> -w/--workdir=<WORKDIR>
-1.  RUNMODE: [Type: String] Valid options:
-    *) init : initialize workdir
-    *) run : run with slurm
-    *) reset : DELETE workdir dir and re-init it
-    *) dryrun : dry run snakemake to generate DAG
-    *) unlock : unlock workdir if locked by snakemake
-    *) runlocal : run without submitting to sbatch
-    *) testrun: run on cluster with included test dataset
-2.  WORKDIR: [Type: String]: Absolute or relative path to the output folder with write permissions.
+```sh
+mosuite-nxf init --output /path/to/project
 ```
 
-## 3.2 Commands explained
+Preview the processes without executing tasks:
 
-The following explains each of the command options:
-
-- Preparation Commands
-  - init (REQUIRED): This must be performed before any Snakemake run (dry, local, cluster) can be performed. This will copy the necessary config, manifest and Snakefiles needed to run the pipeline to the provided output directory.
-  - dryrun (OPTIONAL): This is an optional step, to be performed before any Snakemake run (local, cluster). This will check for errors within the pipeline, and ensure that you have read/write access to the files needed to run the full pipeline.
-- Processing Commands
-  - local: This will run the pipeline on a local node. NOTE: This should only be performed on an interactive node.
-  - run: This will submit a master job to the cluster, and subsequent sub-jobs as needed to complete the workflow. An email will be sent when the pipeline begins, if there are any errors, and when it completes.
-- Other Commands (All optional)
-  - unlock: This will unlock the pipeline if an error caused it to stop in the middle of a run.
-  - testrun: This will run a test of the pipeline with test data
-
-To run any of these commands, follow the the syntax:
-
-```
-bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=COMMAND --workdir=/path/to/output/dir
+```sh
+mosuite-nxf run --output /path/to/project --mode local \
+    -profile test -preview
 ```
 
-## 3.3 Typical Workflow
+Run the example data locally with Docker:
 
-A typical command workflow, running on the cluster, is as follows:
-
+```sh
+mosuite-nxf run --output /path/to/project --mode local -profile test,docker
 ```
-bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=init --workdir=/path/to/output/dir
 
-bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=dryrun --workdir=/path/to/output/dir
+Submit to SLURM on Biowulf:
 
-bash ./data/CCBR_Pipeliner/Pipelines/CARLISLE/carlisle --runmode=run --workdir=/path/to/output/dir
+```sh
+mosuite-nxf run --output /path/to/project --mode slurm -profile test
+```
+
+The launcher performs a preview before execution and resumes previously
+completed tasks by default. Use `--forceall` to disable resume. An explicit
+`-preview` runs locally, including when `--mode slurm` is selected.
+
+For your own data, replace `-profile test` with
+`--samplesheet /absolute/path/to/metadata.csv --counts /absolute/path/to/counts.csv`,
+retaining `-profile docker` or `-profile singularity` for local runs.
+Relative data and configuration paths are resolved from the initialized
+launch directory.
+
+Nextflow options such as `-profile`, `-params-file`, `-c`, and `-work-dir`
+are forwarded unchanged. `--output` controls the launch directory;
+`--outputDir` controls published results within it (default: `results`).
+
+## Resources and container caches
+
+Limit per-task resources with `--max_cpus`, `--max_memory`, and `--max_time`.
+Nextflow's native `resourceLimits` caps requests, including retries:
+
+```sh
+mosuite-nxf run --output /path/to/project --mode local -profile test,docker \
+    --max_cpus 4 --max_memory '8 GB' --max_time '2 h'
+```
+
+On Biowulf, Singularity images are cached in the shared
+`/data/CCBR_Pipeliner/SIFs` directory. Override `singularity.cacheDir` in your
+project's configuration if needed.
+
+Reports, traces, and provenance are written beneath
+`<outputDir>/pipeline_info`. Set `--tracedir` to override that location.
+
+## Test infrastructure without analysis software
+
+From the source checkout:
+
+```sh
+pixi run test
+pixi run lint-python
+pixi run lint-schema
+```
+
+The tests cover source and installed CLIs, package contents, all seven workflow
+processes, output publication, provenance reports, and resource caps.
+The stub workflow uses bundled synthetic CSVs and creates empty RDS placeholders;
+it does not run R analysis or validate scientific results.
+
+To run it manually:
+
+```sh
+pixi run mosuite-nxf init --output /path/to/stub-project
+pixi run mosuite-nxf run --output /path/to/stub-project --mode local \
+    -profile ci_stub -stub-run
 ```

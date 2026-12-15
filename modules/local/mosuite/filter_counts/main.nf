@@ -35,4 +35,9 @@ process filter_counts {
 
     readr::write_rds(moo, "moo_filter.rds")
     """
+
+    stub:
+    """
+    touch moo_filter.rds
+    """
 }

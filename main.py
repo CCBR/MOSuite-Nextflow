@@ -1,13 +1,14 @@
 #!/usr/bin/env python
-# this script gets called by bin/mosuite-nxf
+"""Run the MOSuite CLI from a source checkout without installing the package."""
+
 import os
 import re
 import sys
 
 # add script directory to the path to allow the CLI to work out-of-the-box
 # without the need to install it via pip first
-SCRIPT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
-sys.path.append(SCRIPT_DIR)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 from src.__main__ import main
 
 if (

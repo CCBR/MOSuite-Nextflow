@@ -11,16 +11,6 @@ include { filter_diff } from './modules/local/mosuite/filter_diff/'
 // plugins
 include { validateParameters; paramsSummaryLog } from 'plugin/nf-schema'
 
-// workflow.onComplete {
-//     if (!workflow.stubRun && !workflow.commandLine.contains('-preview')) {
-//         def message = Utils.spooker(workflow)
-//         if (message) {
-//             println message
-//         }
-//     }
-// }
-
-
 workflow LOG {
     log.info """\
         MOSuite-nxf $workflow.manifest.version
@@ -46,11 +36,12 @@ workflow LOG {
 
 
 workflow {
+    main:
     LOG()
     validateParameters()
 
-    ch_input = Channel.fromPath(file(params.samplesheet, checkIfExists: true))
-        .combine(Channel.fromPath(file(params.counts, checkIfExists: true)))
+    ch_input = channel.fromPath(file(params.samplesheet, checkIfExists: true))
+        .combine(channel.fromPath(file(params.counts, checkIfExists: true)))
 
     ch_input |
         create_multiOmicDataSet_from_files |
@@ -80,4 +71,22 @@ workflow {
         [ params.filter_diff_significance_column, params.filter_diff_significance_cutoff, params.filter_diff_change_column, params.filter_diff_change_cutoff, params.filter_diff_filtering_mode, params.filter_diff_include_estimates, params.filter_diff_round_estimates, params.filter_diff_rounding_decimal_for_percent_cells, params.filter_diff_contrast_filter, params.filter_diff_contrasts, params.filter_diff_groups, params.filter_diff_groups_filter, params.filter_diff_label_font_size, params.filter_diff_label_distance, params.filter_diff_y_axis_expansion, params.filter_diff_fill_colors, params.filter_diff_pie_chart_in_3d, params.filter_diff_bar_width, params.filter_diff_draw_bar_border, params.filter_diff_plot_type, params.filter_diff_plot_titles_fontsize ]
     ).moo.set{ ch_moo }
 
+    publish:
+        create_multiomicdataset_from_files = create_multiOmicDataSet_from_files.out.moo
+        clean_raw_counts = clean_raw_counts.out.moo.mix(clean_raw_counts.out.figures)
+        filter_counts = filter_counts.out.moo.mix(filter_counts.out.figures)
+        normalize_counts = normalize_counts.out.moo.mix(normalize_counts.out.figures)
+        batch_correct_counts = batch_correct_counts.out.moo.mix(batch_correct_counts.out.figures)
+        diff_counts = diff_counts.out.moo.mix(diff_counts.out.figures)
+        filter_diff = filter_diff.out.moo.mix(filter_diff.out.figures)
+}
+
+output {
+    create_multiomicdataset_from_files { path 'create_multiomicdataset_from_files' }
+    clean_raw_counts { path 'clean_raw_counts' }
+    filter_counts { path 'filter_counts' }
+    normalize_counts { path 'normalize_counts' }
+    batch_correct_counts { path 'batch_correct_counts' }
+    diff_counts { path 'diff_counts' }
+    filter_diff { path 'filter_diff' }
 }

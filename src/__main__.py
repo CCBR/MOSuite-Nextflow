@@ -1,8 +1,5 @@
 """
-Entrypoint for MOSuite-nxf CLI
-
-Check out the wiki for a detailed look at customizing this file:
-https://github.com/beardymcjohnface/Snaketool/wiki/Customising-your-Snaketool
+Entrypoint for the MOSuite-nxf CLI.
 """
 
 import os
@@ -15,12 +12,14 @@ import cffconvert.cli.cli
 import click
 
 
-def repo_base(*paths):
+def repo_base(*paths: str) -> pathlib.Path:
+    """Locate files in the source checkout or installed pipeline."""
     basedir = pathlib.Path(__file__).absolute().parent.parent
     return basedir.joinpath(*paths)
 
 
-def print_citation_flag(ctx, param, value):
+def print_citation_flag(ctx, param, value) -> None:
+    """Print the citation for the eager global citation flag."""
     if not value or ctx.resilient_parsing:
         return
     ccbr_tools.pkg_util.print_citation(
@@ -31,7 +30,7 @@ def print_citation_flag(ctx, param, value):
 
 @click.group(
     cls=ccbr_tools.pkg_util.CustomClickGroup,
-    context_settings=dict(help_option_names=["-h", "--help"]),
+    context_settings={"help_option_names": ["-h", "--help"]},
 )
 @click.version_option(
     ccbr_tools.pkg_util.get_version(repo_base=repo_base),
@@ -48,8 +47,8 @@ def print_citation_flag(ctx, param, value):
     expose_value=False,
     help="Print the citation in bibtex format and exit.",
 )
-def cli():
-    """TODO oneline description of MOSuite-nxf
+def cli() -> None:
+    """MOSuite-nxf: differential multi-omics analysis in Nextflow.
 
     docs: https://ccbr.github.io/MOSuite-Nextflow
 
@@ -78,9 +77,10 @@ Add nextflow args (anything supported by `nextflow run`):
 
 @click.command(
     epilog=help_msg_extra,
-    context_settings=dict(
-        help_option_names=["-h", "--help"], ignore_unknown_options=True
-    ),
+    context_settings={
+        "help_option_names": ["-h", "--help"],
+        "ignore_unknown_options": True,
+    },
 )
 @click.option(
     "--main",
@@ -93,16 +93,16 @@ Add nextflow args (anything supported by `nextflow run`):
 )
 @click.option(
     "--output",
-    help="Output directory path for mosuite-nxf init & run. Equivalient to nextflow launchDir. Defaults to your current working directory.",
+    help="Output directory path for mosuite-nxf init & run. Equivalent to Nextflow launchDir. Defaults to your current working directory.",
     type=click.Path(file_okay=False, dir_okay=True, writable=True),
-    default=pathlib.Path.cwd(),
+    default=lambda: str(pathlib.Path.cwd()),
     show_default=False,
 )
 @click.option(
     "--mode",
     "_mode",
     help="Run mode (slurm, local)",
-    type=str,
+    type=click.Choice(["slurm", "local"]),
     default="slurm",
     show_default=True,
 )
@@ -116,7 +116,13 @@ Add nextflow args (anything supported by `nextflow run`):
     show_default=True,
 )
 @click.argument("nextflow_args", nargs=-1)
-def run(main_path, output, _mode, force_all, **kwargs):
+def run(
+    main_path: str,
+    output: str,
+    _mode: str,
+    force_all: bool,
+    nextflow_args: tuple[str, ...],
+) -> None:
     """
     Run the workflow
 
@@ -125,45 +131,41 @@ def run(main_path, output, _mode, force_all, **kwargs):
 
     docs: https://ccbr.github.io/MOSuite-Nextflow
     """
-    if (  # this is the only acceptable github repo option for mosuite-nxf
-        main_path != "CCBR/MOSuite-Nextflow"
-    ):
-        # make sure the path exists
-        if not os.path.exists(main_path):
-            raise FileNotFoundError(
-                f"Path to the mosuite-nxf main.nf file not found: {main_path}"
+    if main_path != "CCBR/MOSuite-Nextflow":
+        if not os.path.isfile(main_path):
+            raise click.BadParameter(
+                f"Path to the mosuite-nxf main.nf file not found: {main_path}",
+                param_hint="--main",
             )
-    output_dir = output if isinstance(output, pathlib.Path) else pathlib.Path(output)
-    if not output_dir.is_dir() or not (output_dir / "nextflow.config").exists():
-        raise FileNotFoundError(
+        main_path = str(pathlib.Path(main_path).resolve())
+    output_dir = pathlib.Path(output).expanduser().resolve()
+    if not (output_dir / "nextflow.config").is_file():
+        raise click.ClickException(
             f"output directory not initialized: {output_dir}. Hint: you must initialize the output directory with `mosuite-nxf init --output {output_dir}`"
         )
-    current_wd = os.getcwd()
-    try:
-        os.chdir(output_dir)
-
-        ccbr_tools.pipeline.nextflow.run(
-            nextfile_path=main_path,
-            mode=_mode,
-            force_all=force_all,
-            pipeline_name="MOSuite-nxf",
-            **kwargs,
-        )
-    finally:
-        os.chdir(current_wd)
+    ccbr_tools.pipeline.nextflow.run(
+        nextfile_path=main_path,
+        mode=_mode,
+        force_all=force_all,
+        pipeline_name="MOSuite-nxf",
+        nextflow_args=nextflow_args,
+        hpc_modules="nextflow/25.10",
+        hpc_memory="2G",
+        cwd=output_dir,
+    )
 
 
 @click.command()
 @click.option(
     "--output",
-    help="Output directory path for mosuite-nxf init & run. Equivalient to nextflow launchDir. Defaults to your current working directory.",
+    help="Output directory path for mosuite-nxf init & run. Equivalent to Nextflow launchDir. Defaults to your current working directory.",
     type=click.Path(file_okay=False, dir_okay=True, writable=True),
-    default=pathlib.Path.cwd(),
+    default=lambda: str(pathlib.Path.cwd()),
     show_default=False,
 )
-def init(output, **kwargs):
+def init(output: str) -> None:
     """Initialize the working directory by copying the system default config files"""
-    output_dir = output if isinstance(output, pathlib.Path) else pathlib.Path(output)
+    output_dir = pathlib.Path(output).expanduser().resolve()
     ccbr_tools.pkg_util.msg_box(f"Initializing MOSuite-nxf in {output_dir}")
     (output_dir / "log/").mkdir(parents=True, exist_ok=True)
     paths = ("nextflow.config", "conf/", "assets/")
@@ -184,11 +186,11 @@ def init(output, **kwargs):
     help="Output format for the citation",
     type=cffconvert.cli.cli.options["outputformat"]["type"],
 )
-def cite(citation_file, output_format):
+def cite(citation_file: str, output_format: str) -> None:
     """
     Print the citation in the desired format
 
-    citation_file : Path to a file in Citation File Format (CFF) [default: the CFF for ccbr_tools]
+    citation_file : Path to a file in Citation File Format (CFF) [default: the MOSuite-nxf citation]
     """
     ccbr_tools.pkg_util.print_citation(
         citation_file=citation_file, output_format=output_format
@@ -200,11 +202,10 @@ cli.add_command(init)
 cli.add_command(cite)
 
 
-def main():
-    cli()
+def main() -> None:
+    """Run the command-line interface."""
+    cli(prog_name="mosuite-nxf")
 
-
-cli(prog_name="mosuite-nxf")
 
 if __name__ == "__main__":
     main()

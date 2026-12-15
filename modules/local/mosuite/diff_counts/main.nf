@@ -36,4 +36,9 @@ process diff_counts {
 
 	readr::write_rds(moo, "moo_diff.rds")
 	"""
+
+	stub:
+	"""
+	touch moo_diff.rds
+	"""
 }
