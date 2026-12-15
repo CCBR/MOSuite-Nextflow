@@ -277,11 +277,6 @@
             "description": "",
             "default": "",
             "properties": {
-                "container": {
-                    "type": "string",
-                    "default": "nciccbr/mosuite:v0.2.0.9000_3807d01",
-                    "hidden": true
-                },
                 "max_cpus": {
                     "type": "integer",
                     "minimum": 1,

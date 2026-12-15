@@ -1,5 +1,5 @@
 process create_multiOmicDataSet_from_files {
-    container "${params.container}"
+    container "${params.containers.mosuite}"
 
     input:
     tuple path(samplesheet), path(counts)

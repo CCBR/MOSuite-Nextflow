@@ -1,5 +1,5 @@
 process filter_counts {
-    container "${params.container}"
+    container "${params.containers.mosuite}"
 
     input:
     path(moo)

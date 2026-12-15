@@ -56,6 +56,13 @@ On Biowulf, Singularity images are cached in the shared
 `/data/CCBR_Pipeliner/SIFs` directory. Override `singularity.cacheDir` in your
 project's configuration if needed.
 
+Container images are pinned in `conf/containers.config`. To use a different
+MOSuite image, override it in a custom config passed with `-c`:
+
+```groovy
+params.containers.mosuite = 'nciccbr/mosuite:<tag>'
+```
+
 Reports, traces, and provenance are written beneath
 `<outputDir>/pipeline_info`. Set `--tracedir` to override that location.
 

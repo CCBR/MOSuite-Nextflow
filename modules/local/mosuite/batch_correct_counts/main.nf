@@ -1,5 +1,5 @@
 process batch_correct_counts {
-	container "${params.container}"
+	container "${params.containers.mosuite}"
 
 	input:
 	path(moo)

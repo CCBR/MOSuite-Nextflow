@@ -1,5 +1,5 @@
 process clean_raw_counts {
-    container "${params.container}"
+    container "${params.containers.mosuite}"
 
     input:
     path(moo)
