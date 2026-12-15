@@ -63,7 +63,7 @@ Come across a **bug**? Open an [issue](https://github.com/CCBR/MOSuite-Nextflow/
 
 Have a **question**? Ask it in [discussions](https://github.com/CCBR/MOSuite-Nextflow/discussions).
 
-Want to **contribute** to this project? Check out the [contributing guidelines](docs/contributing.md).
+Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/MOSuite-Nextflow/blob/main/.github/CONTRIBUTING.md).
 
 ## References
 

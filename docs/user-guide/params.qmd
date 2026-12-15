@@ -1,0 +1,50 @@
+---
+pagetitle: Pipeline Parameters
+aliases: [params/]
+---
+
+# How to set pipeline parameters
+
+Any parameter can be set via the CLI using two hyphens (`--`) followed by the
+parameter name and value. For example:
+
+```sh
+mosuite-nxf run --output /data/$USER/mosuite_project \
+    --samplesheet /data/$USER/sample_metadata.csv \
+    --counts /data/$USER/raw_counts.csv \
+    --diff_contrasts "B-A,C-A"
+```
+
+Alternatively, you can create a YAML file with the parameters you want to set.
+This is useful for managing multiple parameters or for sharing configurations
+with others. Here's an example YAML file with some common parameters:
+
+`params.yml`
+
+```YAML
+samplesheet: /data/$USER/sample_metadata.csv
+counts: /data/$USER/raw_counts.csv
+diff_contrast_colname: Group
+diff_contrasts: B-A,C-A
+```
+
+You can then use these parameters with the `-params-file` option:
+
+```sh
+mosuite-nxf run --output /data/$USER/mosuite_project \
+    -params-file params.yml
+```
+
+{{< include _params-table.qmd >}}
+
+## Parameter reference
+
+This reference is generated from
+[`nextflow_schema.json`](https://github.com/CCBR/MOSuite-Nextflow/blob/main/nextflow_schema.json).
+Edit parameter descriptions there.
+
+```{python}
+#| echo: false
+#| output: asis
+print_params("../../nextflow_schema.json")
+```

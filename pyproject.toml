@@ -106,12 +106,22 @@ lint-python = "ruff check src main.py tests"
 lint-schema = "nf-core pipelines schema lint"
 
 [tool.pixi.feature.docs.dependencies]
+python = "3.14.*"
 quarto = ">=1.9,<2"
+ipykernel = "*"
+nbclient = "*"
+nbformat = "*"
+
+[tool.pixi.feature.docs.pypi-dependencies]
+ccbr_tools = { git = "https://github.com/CCBR/Tools", tag = "v0.7.2" }
+quarto-version-selector = { git = "https://github.com/CCBR/quarto-version-selector.git", tag = "v1.0.0" }
 
 [tool.pixi.feature.docs.tasks]
 docs-render = "quarto render docs"
 docs-preview = "quarto preview docs"
+docs-serve = { cmd = "quarto-version-selector serve --site-dir docs/_site", depends-on = ["docs-render"] }
+docs-update-extensions = { cmd = "quarto update extension CCBR/quarto-fnl --no-prompt && quarto update extension CCBR/quarto-version-selector --no-prompt", cwd = "docs" }
 
 [tool.pixi.environments]
 default = ["dev", "test"]
-docs = ["docs"]
+docs = { features = ["docs"], no-default-feature = true }

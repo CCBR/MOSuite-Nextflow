@@ -2,16 +2,13 @@
 
 ### API-breaking changes
 
-- change 1
-- example 2
+- The MOSuite container image is now set with `params.containers.mosuite` in `conf/containers.config`, replacing `params.container`. (#18, @kelly-sovacool)
 
 ### New features
 
-- new feat 1
-
-### Bug fixes
-
-- description of bug fixed
+- Use Pixi to manage Python, Nextflow, nf-test, and docs environments, and align resource limits and output publishing with current CCBR Nextflow pipelines. (#18, @kelly-sovacool)
+- Add nf-test pipeline and module stub tests. (#18, @kelly-sovacool)
+- Add a pipeline parameters page generated from `nextflow_schema.json` and versioned documentation. (#18, @kelly-sovacool)
 
 ## MOSuite-nxf v0.1.0
 
