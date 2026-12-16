@@ -1,0 +1,73 @@
+nextflow_process {
+
+    name "Test Process write_multiOmicDataSet_properties"
+    script "../main.nf"
+    process "write_multiOmicDataSet_properties"
+
+    tag "modules"
+    tag "write_multiOmicDataSet_properties"
+
+    [true, false].each { stub ->
+        test(stub ? "stub emits the properties directory" : "writes real dataset properties to disk") {
+
+            if (stub) {
+                options "-stub"
+            } else if (System.getenv("MOSUITE_RUN_REAL") != "1") {
+                skip()
+            }
+
+            setup {
+                def input = new File(launchDir, "input.rds")
+                if (stub) {
+                    java.nio.file.Files.createFile(input.toPath())
+                } else {
+                    def fixture = """
+                        library(MOSuite)
+                        moo <- multiOmicDataSet(
+                            sample_metadata = as.data.frame(nidap_sample_metadata),
+                            anno_dat = data.frame(),
+                            counts_lst = list(
+                                raw = as.data.frame(nidap_raw_counts),
+                                norm = list(voom = as.data.frame(nidap_norm_counts))
+                            )
+                        )
+                        moo@analyses[["colors"]] <- list(Group = c(A = "red", B = "blue", C = "green"))
+                        moo@analyses[["diff_filt"]] <- data.frame(Gene = c("g1", "g2"), logFC = c(1.5, -2))
+                        saveRDS(moo, commandArgs(trailingOnly = TRUE)[1])
+                    """
+                    def command = new ProcessBuilder("Rscript", "-e", fixture, input.absolutePath)
+                    assert command.inheritIO().start().waitFor() == 0 : "Could not create the MOSuite properties fixture"
+                }
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = file("${launchDir}/input.rds", checkIfExists: true)
+                    input[1] = 'moo-properties'
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.properties.size() == 1
+                def dir = file(process.out.properties[0])
+                assert dir.name == "moo-properties"
+                assert dir.isDirectory()
+                def expected = ["sample_metadata.csv", "feature_annotation.csv", "counts/raw_counts.csv"]
+                if (!stub) {
+                    expected += ["counts/norm/voom_counts.csv", "analyses/diff_filt.csv", "analyses/colors/colors_Group.rds"]
+                }
+                expected.each { assert new File(dir, it).isFile() : "Missing ${it}" }
+                assert new File(dir, "analyses").isDirectory()
+                if (!stub) {
+                    ["sample_metadata.csv", "counts/raw_counts.csv", "counts/norm/voom_counts.csv", "analyses/diff_filt.csv"].each {
+                        assert new File(dir, it).length() > 0 : "Empty ${it}"
+                    }
+                }
+            }
+        }
+    }
+
+}
