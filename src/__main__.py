@@ -1,26 +1,32 @@
 """
-Entrypoint for MOSuite-nxf CLI
-
-Check out the wiki for a detailed look at customizing this file:
-https://github.com/beardymcjohnface/Snaketool/wiki/Customising-your-Snaketool
+Entrypoint for the MOSuite-nxf CLI.
 """
 
-import os
 import pathlib
 
 import ccbr_tools.pipeline.nextflow
-import ccbr_tools.pipeline.util
 import ccbr_tools.pkg_util
 import cffconvert.cli.cli
 import click
+from ccbr_tools.pipeline.hpc import get_hpc
 
 
-def repo_base(*paths):
+def repo_base(*paths: str) -> pathlib.Path:
+    """Locate files in the source checkout or installed pipeline."""
     basedir = pathlib.Path(__file__).absolute().parent.parent
     return basedir.joinpath(*paths)
 
 
-def print_citation_flag(ctx, param, value):
+MANIFEST = ccbr_tools.pipeline.nextflow.get_manifest(repo_base("nextflow.config"))
+PIPELINE_REPO = MANIFEST["name"]
+OUTPUT_HELP = (
+    "Output directory for init and run (Nextflow launchDir). "
+    "Defaults to your current working directory."
+)
+
+
+def print_citation_flag(ctx, param, value) -> None:
+    """Print the citation for the eager global citation flag."""
     if not value or ctx.resilient_parsing:
         return
     ccbr_tools.pkg_util.print_citation(
@@ -31,7 +37,10 @@ def print_citation_flag(ctx, param, value):
 
 @click.group(
     cls=ccbr_tools.pkg_util.CustomClickGroup,
-    context_settings=dict(help_option_names=["-h", "--help"]),
+    context_settings={"help_option_names": ["-h", "--help"]},
+    help=f"{MANIFEST['description']}.\n\n"
+    f"docs: {MANIFEST['homePage']}\n\n"
+    "Run a command with --help for more options.",
 )
 @click.version_option(
     ccbr_tools.pkg_util.get_version(repo_base=repo_base),
@@ -48,13 +57,8 @@ def print_citation_flag(ctx, param, value):
     expose_value=False,
     help="Print the citation in bibtex format and exit.",
 )
-def cli():
-    """TODO oneline description of MOSuite-nxf
-
-    docs: https://ccbr.github.io/MOSuite-Nextflow
-
-    For more options, run:
-    mosuite-nxf [command] --help"""
+def cli() -> None:
+    """Group the MOSuite commands."""
 
 
 help_msg_extra = """
@@ -67,25 +71,35 @@ Nextflow options:
 \b
 EXAMPLES:
 Execute with slurm:
-  mosuite-nxf run --output path/to/outdir --mode slurm
+  {command} --output path/to/outdir --mode slurm
 Preview the processes that will run:
-  mosuite-nxf run --output path/to/outdir --mode local -preview
+  {command} --output path/to/outdir --mode local -preview
 Add nextflow args (anything supported by `nextflow run`):
-  mosuite-nxf run --output path/to/outdir --mode slurm -profile test
-  mosuite-nxf run --output path/to/outdir --mode slurm -profile test -params-file assets/params.yml
+  {command} --output path/to/outdir --mode slurm -profile test
+  {command} --output path/to/outdir --mode slurm -profile test -params-file assets/params.yml
 """
 
 
+class RunCommand(click.Command):
+    """Render examples with the command name used for this invocation."""
+
+    def format_epilog(self, ctx: click.Context, formatter: click.HelpFormatter) -> None:
+        """Render the run examples in the help epilog."""
+        formatter.write_paragraph()
+        formatter.write_text(help_msg_extra.format(command=ctx.command_path))
+
+
 @click.command(
-    epilog=help_msg_extra,
-    context_settings=dict(
-        help_option_names=["-h", "--help"], ignore_unknown_options=True
-    ),
+    cls=RunCommand,
+    context_settings={
+        "help_option_names": ["-h", "--help"],
+        "ignore_unknown_options": True,
+    },
 )
 @click.option(
     "--main",
     "main_path",
-    help="Path to the mosuite-nxf main.nf file or the GitHub repo (CCBR/MOSuite-Nextflow). Defaults to the version installed in the $PATH.",
+    help=f"Path to main.nf or the pipeline repository ({PIPELINE_REPO}). Defaults to the installed workflow.",
     type=str,
     default=repo_base("main.nf"),
     show_default=True,
@@ -93,16 +107,16 @@ Add nextflow args (anything supported by `nextflow run`):
 )
 @click.option(
     "--output",
-    help="Output directory path for mosuite-nxf init & run. Equivalient to nextflow launchDir. Defaults to your current working directory.",
+    help=OUTPUT_HELP,
     type=click.Path(file_okay=False, dir_okay=True, writable=True),
-    default=pathlib.Path.cwd(),
+    default=lambda: str(pathlib.Path.cwd()),
     show_default=False,
 )
 @click.option(
     "--mode",
     "_mode",
     help="Run mode (slurm, local)",
-    type=str,
+    type=click.Choice(["slurm", "local"]),
     default="slurm",
     show_default=True,
 )
@@ -116,7 +130,13 @@ Add nextflow args (anything supported by `nextflow run`):
     show_default=True,
 )
 @click.argument("nextflow_args", nargs=-1)
-def run(main_path, output, _mode, force_all, **kwargs):
+def run(
+    main_path: str,
+    output: str,
+    _mode: str,
+    force_all: bool,
+    nextflow_args: tuple[str, ...],
+) -> None:
     """
     Run the workflow
 
@@ -125,49 +145,77 @@ def run(main_path, output, _mode, force_all, **kwargs):
 
     docs: https://ccbr.github.io/MOSuite-Nextflow
     """
-    if (  # this is the only acceptable github repo option for mosuite-nxf
-        main_path != "CCBR/MOSuite-Nextflow"
-    ):
-        # make sure the path exists
-        if not os.path.exists(main_path):
-            raise FileNotFoundError(
-                f"Path to the mosuite-nxf main.nf file not found: {main_path}"
+    if main_path != PIPELINE_REPO:
+        if not pathlib.Path(main_path).is_file():
+            raise click.BadParameter(
+                f"Path to the mosuite-nxf main.nf file not found: {main_path}",
+                param_hint="--main",
             )
-    output_dir = output if isinstance(output, pathlib.Path) else pathlib.Path(output)
-    if not output_dir.is_dir() or not (output_dir / "nextflow.config").exists():
-        raise FileNotFoundError(
+        main_path = str(pathlib.Path(main_path).resolve())
+    output_dir = pathlib.Path(output).expanduser().resolve()
+    if not (output_dir / "nextflow.config").is_file():
+        raise click.ClickException(
             f"output directory not initialized: {output_dir}. Hint: you must initialize the output directory with `mosuite-nxf init --output {output_dir}`"
         )
-    current_wd = os.getcwd()
-    try:
-        os.chdir(output_dir)
-
-        ccbr_tools.pipeline.nextflow.run(
-            nextfile_path=main_path,
-            mode=_mode,
-            force_all=force_all,
-            pipeline_name="MOSuite-nxf",
-            **kwargs,
-        )
-    finally:
-        os.chdir(current_wd)
+    ccbr_tools.pipeline.nextflow.run(
+        nextfile_path=main_path,
+        mode=_mode,
+        force_all=force_all,
+        pipeline_name="MOSuite-nxf",
+        nextflow_args=nextflow_args,
+        hpc_modules="nextflow/25.10",
+        hpc_memory="2G",
+        cwd=output_dir,
+    )
 
 
 @click.command()
 @click.option(
     "--output",
-    help="Output directory path for mosuite-nxf init & run. Equivalient to nextflow launchDir. Defaults to your current working directory.",
+    help=OUTPUT_HELP,
     type=click.Path(file_okay=False, dir_okay=True, writable=True),
-    default=pathlib.Path.cwd(),
+    default=lambda: str(pathlib.Path.cwd()),
     show_default=False,
 )
-def init(output, **kwargs):
+def init(output: str) -> None:
     """Initialize the working directory by copying the system default config files"""
-    output_dir = output if isinstance(output, pathlib.Path) else pathlib.Path(output)
-    ccbr_tools.pkg_util.msg_box(f"Initializing MOSuite-nxf in {output_dir}")
-    (output_dir / "log/").mkdir(parents=True, exist_ok=True)
-    paths = ("nextflow.config", "conf/", "assets/")
-    ccbr_tools.pipeline.util.copy_config(paths, repo_base=repo_base, outdir=output_dir)
+    output_dir = pathlib.Path(output).expanduser().resolve()
+    ccbr_tools.pipeline.nextflow.init(
+        output_dir, repo_base=repo_base, pipeline_name="MOSuite-nxf"
+    )
+
+
+@click.command()
+@click.option(
+    "--profile",
+    type=click.Choice(["biowulf", "apptainer", "singularity"]),
+    help="Container profile. Defaults to biowulf on Biowulf and singularity elsewhere.",
+)
+@click.option(
+    "--sif-cache",
+    "--sif_cache",
+    type=click.Path(file_okay=False, path_type=pathlib.Path),
+    help="Writable image cache directory. Defaults to the selected profile's cache.",
+)
+@click.option(
+    "--dry-run", "--dry_run", is_flag=True, help="List images without pulling them."
+)
+def cache(profile: str | None, sif_cache: pathlib.Path | None, dry_run: bool) -> None:
+    """Cache the installed workflow's container images."""
+    if profile is None:
+        cluster = get_hpc()
+        profile = "biowulf" if cluster and cluster.name == "biowulf" else "singularity"
+    try:
+        images = ccbr_tools.pipeline.nextflow.cache_images(
+            nextfile_path=repo_base("main.nf"),
+            profile=profile,
+            destination=sif_cache,
+            dry_run=dry_run,
+        )
+    except (OSError, RuntimeError) as error:
+        raise click.ClickException(f"Container caching failed: {error}") from error
+    for image in images:
+        click.echo(image)
 
 
 @click.command()
@@ -184,11 +232,11 @@ def init(output, **kwargs):
     help="Output format for the citation",
     type=cffconvert.cli.cli.options["outputformat"]["type"],
 )
-def cite(citation_file, output_format):
+def cite(citation_file: str, output_format: str) -> None:
     """
     Print the citation in the desired format
 
-    citation_file : Path to a file in Citation File Format (CFF) [default: the CFF for ccbr_tools]
+    citation_file : Path to a file in Citation File Format (CFF) [default: the MOSuite-nxf citation]
     """
     ccbr_tools.pkg_util.print_citation(
         citation_file=citation_file, output_format=output_format
@@ -197,14 +245,14 @@ def cite(citation_file, output_format):
 
 cli.add_command(run)
 cli.add_command(init)
+cli.add_command(cache)
 cli.add_command(cite)
 
 
-def main():
-    cli()
+def main(prog_name: str = "mosuite-nxf") -> None:
+    """Run the command-line interface."""
+    cli(prog_name=prog_name)
 
-
-cli(prog_name="mosuite-nxf")
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,5 @@
 process batch_correct_counts {
-	container "${params.container}"
+	container "${params.containers.mosuite}"
 
 	input:
 	path(moo)
@@ -32,5 +32,10 @@ process batch_correct_counts {
 		)
 
 	readr::write_rds(moo, "moo_batch.rds")
+	"""
+
+	stub:
+	"""
+	touch moo_batch.rds
 	"""
 }

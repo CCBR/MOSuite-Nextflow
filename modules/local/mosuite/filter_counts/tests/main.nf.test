@@ -1,0 +1,32 @@
+nextflow_process {
+
+    name "Test Process filter_counts"
+    script "../main.nf"
+    process "filter_counts"
+
+    tag "modules"
+    tag "filter_counts"
+
+    test("filter_counts - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = file("${projectDir}/tests/data/counts.csv", checkIfExists: true)
+                input[1] = [ 'Group', null, 8, 7, 3, true, false ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.moo.size() == 1 },
+                { assert file(process.out.moo[0]).name == "moo_filter.rds" }
+            )
+        }
+    }
+
+}
