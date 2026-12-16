@@ -10,23 +10,14 @@ See the website for detailed information, documentation, and examples:
 
 ## Quickstart
 
-Install [Pixi](https://pixi.sh), then create the environment (Python 3.14
-and Nextflow 25.10):
+Use your preferred installation method or environment modules to provide
+Python 3.11 or newer, Nextflow 25.10.4 or newer, and a container engine
+such as Docker, Singularity, or Apptainer. Then install the MOSuite CLI:
 
 ```sh
 git clone https://github.com/CCBR/MOSuite-Nextflow.git
 cd MOSuite-Nextflow
-pixi install
-pixi shell
-```
-
-Alternatively, install the CLI with `python -m pip install .` and provide
-Nextflow 25.10.4 or newer separately. Analysis runs require Docker or
-Singularity/Apptainer; Python tests and workflow stubs do not.
-
-View CLI options:
-
-```sh
+python -m pip install .
 mosuite-nxf --help
 ```
 
@@ -40,22 +31,13 @@ mosuite-nxf init --output /data/$USER/mosuite-project
 mosuite-nxf run --output /data/$USER/mosuite-project \
    --mode local -profile test -preview
 
-# launch a run on slurm
+# run locally with apptainer
 mosuite-nxf run --output /data/$USER/mosuite-project \
-   --mode slurm -profile test
+   --mode local -profile test,apptainer
 ```
 
-For a local analysis, select a container profile explicitly, for example
-`--mode local -profile test,docker`. On Biowulf, the launcher selects the
-cluster profile and loads `nextflow/25.10` automatically.
-
-Run the infrastructure checks with Pixi:
-
-```sh
-pixi run test
-pixi run lint-python
-pixi run lint-schema
-```
+On Biowulf, use `--mode slurm -profile test`; the launcher selects the cluster
+profile and loads `nextflow/25.10` automatically and uses Apptainer.
 
 ## Help & Contributing
 

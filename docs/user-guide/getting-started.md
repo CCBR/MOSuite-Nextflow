@@ -5,29 +5,33 @@ correction, differential analysis, and differential-result filtering with
 [MOSuite](https://github.com/CCBR/MOSuite). It accepts a sample metadata table
 and a count matrix rather than raw sequencing reads.
 
-## Install with Pixi
+## Prerequisites
 
-Install [Pixi](https://pixi.sh), then:
+Use whichever installation method works for you, including a package manager,
+an existing environment, or modules provided by your computing cluster:
+
+- Python 3.11 or newer for the `mosuite-nxf` command.
+- Nextflow 25.10.4 or newer to run the workflow.
+- A container engine of your choice, such as Docker, Singularity, or Apptainer,
+  to run the analysis. Previews and stub runs don't need a container engine.
+
+Make sure the commands are available on your `PATH` when you run the pipeline.
+On Biowulf, the launcher loads `nextflow/25.10` and selects the Biowulf
+profile automatically.
+
+## Install the MOSuite CLI
+
+For example, to install from a Git checkout with pip:
 
 ```sh
 git clone https://github.com/CCBR/MOSuite-Nextflow.git
 cd MOSuite-Nextflow
-pixi install
-pixi shell
+python -m pip install .
 mosuite-nxf --help
 ```
 
-The Pixi environment provides Python 3.14 and Nextflow 25.10 on Linux x86-64 and
-Apple Silicon macOS. Initial installation and Nextflow plugin downloads require
-internet access.
-
-Alternatively, use Python 3.11 or newer to run `python -m pip install .`
-and install Nextflow 25.10.4 or newer separately. The installed package includes
-the workflow, parameter schema, modules, and configuration files.
-
-Analysis tasks use the pinned MOSuite container. Install Docker or
-Singularity/Apptainer; on Biowulf, the launcher loads `nextflow/25.10`
-and selects the Biowulf profile automatically.
+The package includes the workflow, parameter schema, modules, and configuration
+files. Initial installation and Nextflow plugin downloads require internet access.
 
 ## Initialize a project
 

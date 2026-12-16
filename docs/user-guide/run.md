@@ -2,8 +2,7 @@
 
 ## Initialize, preview, and run
 
-Activate the Pixi environment as described in [Getting started](getting-started.md),
-then initialize the launch directory:
+After [installing the CLI](getting-started.md), initialize the launch directory:
 
 ```sh
 mosuite-nxf init --output /path/to/project
@@ -16,10 +15,22 @@ mosuite-nxf run --output /path/to/project --mode local \
     -profile test -preview
 ```
 
-Run the example data locally with Docker:
+To verify the workflow without running analysis or starting a container,
+run in stub mode:
 
 ```sh
+mosuite-nxf run --output /path/to/project --mode local \
+    -profile test -stub-run
+```
+
+Run the example data locally with your preferred container engine:
+
+```sh
+# Docker
 mosuite-nxf run --output /path/to/project --mode local -profile test,docker
+
+# Apptainer
+mosuite-nxf run --output /path/to/project --mode local -profile test,apptainer
 ```
 
 Submit to SLURM on Biowulf:
@@ -34,7 +45,7 @@ completed tasks by default. Use `--forceall` to disable resume. An explicit
 
 For your own data, replace `-profile test` with
 `--samplesheet /absolute/path/to/metadata.csv --counts /absolute/path/to/counts.csv`,
-retaining `-profile docker` or `-profile singularity` for local runs.
+retaining `-profile docker`, `-profile singularity`, or `-profile apptainer` for local runs.
 Relative data and configuration paths are resolved from the initialized
 launch directory.
 
@@ -52,9 +63,10 @@ mosuite-nxf run --output /path/to/project --mode local -profile test,docker \
     --max_cpus 4 --max_memory '8 GB' --max_time '2 h'
 ```
 
-On Biowulf, Singularity images are cached in the shared
-`/data/CCBR_Pipeliner/SIFs` directory. Override `singularity.cacheDir` in your
-project's configuration if needed.
+On Biowulf, Nextflow uses Apptainer and checks the shared image library at
+`/data/CCBR_Pipeliner/SIFs` before pulling images into your writable cache at
+`/data/$USER/nxf_singularity_cache`. To use a different writable cache, override
+`apptainer.cacheDir` in your project's configuration.
 
 Container images are pinned in `conf/containers.config`. To use a different
 MOSuite image, override it in a custom config passed with `-c`:
@@ -65,29 +77,3 @@ params.containers.mosuite = 'nciccbr/mosuite:<tag>'
 
 Reports, traces, and provenance are written beneath
 `<outputDir>/pipeline_info`. Set `--tracedir` to override that location.
-
-## Test infrastructure without analysis software
-
-From the source checkout:
-
-```sh
-pixi run test
-pixi run nf-test
-pixi run lint-python
-pixi run lint-schema
-```
-
-The tests cover source and installed CLIs, package contents, all seven workflow
-processes, output publication, provenance reports, and resource caps.
-`pixi run nf-test` runs the [nf-test](https://www.nf-test.com) pipeline and
-module stub tests (`tests/main.nf.test` and `modules/**/tests/main.nf.test`).
-The stub workflow uses bundled synthetic CSVs and creates empty RDS placeholders;
-it does not run R analysis or validate scientific results.
-
-To run it manually:
-
-```sh
-pixi run mosuite-nxf init --output /path/to/stub-project
-pixi run mosuite-nxf run --output /path/to/stub-project --mode local \
-    -profile ci_stub -stub-run
-```

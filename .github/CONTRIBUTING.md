@@ -28,47 +28,28 @@ Otherwise, you will first need to
 the repo and clone your fork. You only need to do this step once.
 
 ```sh
-git clone https://github.com/CCBR/MOSuite-nxf
+git clone https://github.com/CCBR/MOSuite-Nextflow.git
+cd MOSuite-Nextflow
 ```
 
-> Cloning into 'MOSuite-nxf'... <br>
-> remote: Enumerating objects: 1136, done. <br>
-> remote: Counting objects: 100% (463/463), done. <br>
-> remote: Compressing objects: 100% (357/357), done. <br>
-> remote: Total 1136 (delta 149), reused 332 (delta 103), pack-reused 673 <br>
-> Receiving objects: 100% (1136/1136), 11.01 MiB | 9.76 MiB/s, done. <br>
-> Resolving deltas: 100% (530/530), done. <br>
+### Set up the development environment
+
+The [Pixi](https://pixi.sh) development environment provides Python, Nextflow,
+and the test and lint tools. From the repository root, run:
 
 ```sh
-cd MOSuite-nxf
+pixi install
+pixi shell
 ```
 
-### If this is your first time cloning the repo, you may need to install dependencies
+Pixi is not required to use the pipeline. For non-stub analysis runs, provide
+a container engine separately.
 
-- Install nextflow and singularity or docker if needed (biowulf already has these available as modules).
+Install the [pre-commit](https://pre-commit.com/) hooks once per checkout:
 
-- Install the python dependencies with pip
-
-  ```sh
-  pip install .
-  ```
-
-  If you're developing on biowulf, you can use our shared conda environment which already has these dependencies installed
-
-  ```sh
-  . "/data/CCBR_Pipeliner/db/PipeDB/Conda/etc/profile.d/conda.sh"
-  conda activate py311
-  ```
-
-- Install [`pre-commit`](https://pre-commit.com/#install) if you don't already
-  have it. Then from the repo's root directory, run
-
-  ```sh
-  pre-commit install
-  ```
-
-  This will install the repo's pre-commit hooks.
-  You'll only need to do this step the first time you clone the repo.
+```sh
+pre-commit install
+```
 
 ### Create a branch
 
@@ -93,7 +74,18 @@ Edit the code, write and run tests, and update the documentation as needed.
 Changes to the **python package** code will also need unit tests to demonstrate
 that the changes work as intended.
 We write unit tests with pytest and store them in the `tests/` subdirectory.
-Run the tests with `python -m pytest`.
+Run the development checks from the repository root:
+
+```sh
+pixi run test
+pixi run nf-test
+pixi run lint-python
+pixi run lint-schema
+```
+
+The pytest suite covers the CLI, packaging, output publication, provenance,
+and resource limits. [nf-test](https://www.nf-test.com) runs the pipeline
+and module stub tests. Neither suite needs a container engine.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
