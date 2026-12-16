@@ -6,13 +6,22 @@ nextflow_pipeline {
 
     tag "pipeline"
 
-    test("ci_stub profile runs all processes") {
+    test("ci_stub publishes outputs and provenance within the requested resource caps") {
 
+        config "./workflow-stub.config"
         options "-stub"
+
+        setup {
+            // nf-test redirects the trace, so it no longer creates this directory for nf-prov.
+            java.nio.file.Files.createDirectories(new File(outputDir, "pipeline_info").toPath())
+        }
 
         when {
             params {
                 outputDir = "${outputDir}"
+                max_cpus = 1
+                max_memory = "1 GB"
+                max_time = "1 min"
             }
         }
 
@@ -25,11 +34,25 @@ nextflow_pipeline {
                 batch_correct_counts: "moo_batch.rds",
                 diff_counts: "moo_diff.rds",
                 filter_diff: "moo_filter_diff.rds",
+                plot_expr_heatmap: "moo_plot_expr_heatmap.rds",
             ]
+            def info = new File(outputDir, "pipeline_info")
+            assert workflow.success
             assertAll(
-                { assert workflow.success },
-                { assert workflow.trace.succeeded().size() == 7 },
-                { steps.each { step, rds -> assert path("${outputDir}/${step}/${rds}").exists() } }
+                { assert workflow.trace.tasks().size() == steps.size() },
+                { assert workflow.trace.failed().isEmpty() },
+                { assert path("${outputDir}/clean_raw_counts/figures/clean/histogram.png").exists() },
+                { assert path("${outputDir}/plot_expr_heatmap/figures/heatmap/expr_heatmap.png").exists() },
+                { steps.each { step, rds -> assert path("${outputDir}/${step}/${rds}").exists() } },
+                { assert info.list().any { it ==~ /execution_report_.*\.html/ } },
+                { assert new File(info, "bco.json").isFile() },
+                { assert new File(info, "dag.html").isFile() },
+                { new File(test.metaDir, "trace.csv").readLines().drop(1).each { row ->
+                    def (name, _, cpus, memory, time) = row.split("\t")
+                    assert cpus.toInteger() == 1 : name
+                    assert memory.toLong() == 1024 ** 3 : name
+                    assert time.toLong() == 60_000 : name
+                } }
             )
         }
     }

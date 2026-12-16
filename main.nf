@@ -95,6 +95,48 @@ workflow {
             params.filter_diff_draw_bar_border,
             params.filter_diff_plot_type,
             params.filter_diff_plot_titles_fontsize
+        ],
+        [
+            params.plot_expr_heatmap_count_type,
+            params.plot_expr_heatmap_sub_count_type,
+            params.plot_expr_heatmap_group_colname,
+            params.plot_expr_heatmap_label_colname,
+            params.plot_expr_heatmap_samples_to_include,
+            params.plot_expr_heatmap_color_values,
+            params.plot_expr_heatmap_include_all_genes,
+            params.plot_expr_heatmap_filter_top_genes_by_variance,
+            params.plot_expr_heatmap_top_genes_by_variance_to_include,
+            params.plot_expr_heatmap_specific_genes_to_include_in_heatmap,
+            params.plot_expr_heatmap_cluster_genes,
+            params.plot_expr_heatmap_gene_distance_metric,
+            params.plot_expr_heatmap_gene_clustering_method,
+            params.plot_expr_heatmap_display_gene_dendrograms,
+            params.plot_expr_heatmap_display_gene_names,
+            params.plot_expr_heatmap_center_and_rescale_expression,
+            params.plot_expr_heatmap_cluster_samples,
+            params.plot_expr_heatmap_arrange_sample_columns,
+            params.plot_expr_heatmap_order_by_gene_expression,
+            params.plot_expr_heatmap_gene_to_order_columns,
+            params.plot_expr_heatmap_gene_expression_order,
+            params.plot_expr_heatmap_smpl_distance_metric,
+            params.plot_expr_heatmap_smpl_clustering_method,
+            params.plot_expr_heatmap_display_smpl_dendrograms,
+            params.plot_expr_heatmap_reorder_dendrogram,
+            params.plot_expr_heatmap_reorder_dendrogram_order,
+            params.plot_expr_heatmap_display_sample_names,
+            params.plot_expr_heatmap_group_columns,
+            params.plot_expr_heatmap_assign_group_colors,
+            params.plot_expr_heatmap_assign_color_to_sample_groups,
+            params.plot_expr_heatmap_group_colors,
+            params.plot_expr_heatmap_heatmap_color_scheme,
+            params.plot_expr_heatmap_autoscale_heatmap_color,
+            params.plot_expr_heatmap_set_min_heatmap_color,
+            params.plot_expr_heatmap_set_max_heatmap_color,
+            params.plot_expr_heatmap_aspect_ratio,
+            params.plot_expr_heatmap_legend_font_size,
+            params.plot_expr_heatmap_gene_name_font_size,
+            params.plot_expr_heatmap_sample_name_font_size,
+            params.plot_expr_heatmap_display_numbers
         ]
     )
 
@@ -106,6 +148,7 @@ workflow {
         batch_correct_counts = MOSUITE.out.batch_moo.mix(MOSUITE.out.batch_figures)
         diff_counts = MOSUITE.out.diff_moo.mix(MOSUITE.out.diff_figures)
         filter_diff = MOSUITE.out.filter_diff_moo.mix(MOSUITE.out.filter_diff_figures)
+        plot_expr_heatmap = MOSUITE.out.heatmap_moo.mix(MOSUITE.out.heatmap_figures)
 }
 
 output {
@@ -116,4 +159,5 @@ output {
     batch_correct_counts { path 'batch_correct_counts' }
     diff_counts { path 'diff_counts' }
     filter_diff { path 'filter_diff' }
+    plot_expr_heatmap { path 'plot_expr_heatmap' }
 }

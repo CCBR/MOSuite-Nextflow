@@ -26,6 +26,15 @@ nextflow_workflow {
                     true, 0, 'none', null, null, 'none', 6, 1, 0.08, 'steelblue1,whitesmoke',
                     true, 0.4, true, 'bar', 12
                 ]
+                input[7] = [
+                    'norm', 'voom', 'Group', 'Label', null, null,
+                    false, true, 500, 'None',
+                    true, 'correlation', 'average', true, false, true,
+                    false, true, false, ' ', 'low_to_high',
+                    'correlation', 'average', true, false, null, true,
+                    'Group,Replicate,Batch', false, null, null,
+                    'Default', true, -2, 2, 'Auto', 10, 4, 8, false
+                ]
                 """
             }
         }
@@ -36,7 +45,9 @@ nextflow_workflow {
                 { assert workflow.out.filter_diff_moo.collect { file(it).name } == ["moo_filter_diff.rds"] },
                 { assert workflow.out.clean_moo.collect { file(it).name } == ["moo_clean.rds"] },
                 { assert workflow.out.clean_figures.flatten().any { file(it).name == "histogram.png" } },
-                { assert workflow.out.filter_diff_figures.isEmpty() }
+                { assert workflow.out.filter_diff_figures.isEmpty() },
+                { assert workflow.out.heatmap_moo.collect { file(it).name } == ["moo_plot_expr_heatmap.rds"] },
+                { assert workflow.out.heatmap_figures.collect { file(it).toPath().endsWith("figures/heatmap/expr_heatmap.png") } == [true] }
             )
         }
     }

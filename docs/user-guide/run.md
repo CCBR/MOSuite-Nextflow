@@ -64,13 +64,14 @@ include { MOSUITE } from './vendor/MOSuite-Nextflow/workflows/mosuite'
 ```
 
 In the calling workflow, pass a channel of `[samplesheet, counts]` file pairs
-and six option lists in step order: `clean_args`, `filter_args`, `normalize_args`,
-`batch_args`, `diff_args`, and `filter_diff_args`. Use the `MOSUITE` call in the
+and seven option lists in step order: `clean_args`, `filter_args`, `normalize_args`,
+`batch_args`, `diff_args`, `filter_diff_args`, and `heatmap_args`. Use the `MOSUITE` call in the
 checkout's `main.nf` as the reference for the fields and their order. The
 standalone pipeline's parameter defaults and validation are not imported.
 
 Use `MOSUITE.out.filter_diff_moo` to feed the final `.rds` files into downstream
-processes. Earlier steps emit their own `*_moo` channels. Figures are emitted
+processes. Earlier steps emit their own `*_moo` channels. The expression heatmap is
+emitted as `heatmap_moo` and `heatmap_figures`. Figures are emitted
 separately as `*_figures` and may be absent. The caller decides which channels
 to publish.
 

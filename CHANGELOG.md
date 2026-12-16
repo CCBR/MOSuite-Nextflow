@@ -6,6 +6,7 @@
 
 ### New features
 
+- Add an expression heatmap of the most variable genes using normalized counts by default. (#16, @kelly-sovacool)
 - Run the pipeline with Apptainer by default on Biowulf or with `-profile apptainer` locally. (#18, @kelly-sovacool)
 - List or pre-cache workflow images with `mosuite-nxf cache` and select a writable cache for runs with `--sif_cache`. (#18, @kelly-sovacool)
 - Use Pixi to manage Python, Nextflow, nf-test, and docs environments, and align resource limits and output publishing with current CCBR Nextflow pipelines. (#18, @kelly-sovacool)

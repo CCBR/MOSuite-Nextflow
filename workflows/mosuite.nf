@@ -5,6 +5,7 @@ include { normalize_counts } from '../modules/local/mosuite/normalize_counts/'
 include { batch_correct_counts } from '../modules/local/mosuite/batch_correct_counts/'
 include { diff_counts } from '../modules/local/mosuite/diff_counts/'
 include { filter_diff } from '../modules/local/mosuite/filter_diff/'
+include { plot_expr_heatmap } from '../modules/local/mosuite/plot_expr_heatmap/'
 
 workflow MOSUITE {
     take:
@@ -15,6 +16,7 @@ workflow MOSUITE {
     batch_args
     diff_args
     filter_diff_args
+    heatmap_args
 
     main:
     create_multiOmicDataSet_from_files(ch_input)
@@ -24,6 +26,7 @@ workflow MOSUITE {
     batch_correct_counts(normalize_counts.out.moo, batch_args)
     diff_counts(batch_correct_counts.out.moo, diff_args)
     filter_diff(diff_counts.out.moo, filter_diff_args)
+    plot_expr_heatmap(filter_diff.out.moo, heatmap_args)
 
     emit:
     create_moo = create_multiOmicDataSet_from_files.out.moo
@@ -39,4 +42,6 @@ workflow MOSUITE {
     diff_figures = diff_counts.out.figures
     filter_diff_moo = filter_diff.out.moo
     filter_diff_figures = filter_diff.out.figures
+    heatmap_moo = plot_expr_heatmap.out.moo
+    heatmap_figures = plot_expr_heatmap.out.figures
 }

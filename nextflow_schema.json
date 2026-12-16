@@ -91,7 +91,8 @@
                     "default": "Group"
                 },
                 "filter_label_colname": {
-                    "type": "string"
+                    "type": "string",
+                    "default": "Label"
                 },
                 "filter_minimum_count_value_to_be_considered_nonzero": {
                     "type": "integer",
@@ -125,7 +126,8 @@
                     "default": "Group"
                 },
                 "norm_label_colname": {
-                    "type": "string"
+                    "type": "string",
+                    "default": "Label"
                 },
                 "norm_input_in_log_counts": {
                     "type": "boolean"
@@ -151,7 +153,8 @@
                     "default": "Batch"
                 },
                 "batch_label_colname": {
-                    "type": "string"
+                    "type": "string",
+                    "default": "Label"
                 },
                 "batch_colors_for_plots": {
                     "type": "string"
@@ -275,6 +278,174 @@
                 }
             }
         },
+        "plot_expr_heatmap": {
+            "title": "Plot expression heatmap",
+            "type": "object",
+            "description": "Select expression counts, genes, and sample annotations for the heatmap.",
+            "properties": {
+                "plot_expr_heatmap_count_type": {
+                    "type": "string",
+                    "default": "norm",
+                    "description": "Type of counts to plot. Must be a name in the counts slot of the multiOmicDataSet."
+                },
+                "plot_expr_heatmap_sub_count_type": {
+                    "type": "string",
+                    "default": "voom",
+                    "description": "Sub count type within `count_type`, used when `count_type` is a list (e.g. `voom` within `norm`)."
+                },
+                "plot_expr_heatmap_group_colname": {
+                    "type": "string",
+                    "default": "Group",
+                    "description": "Sample grouping column. Defaults to `filter_group_colname`."
+                },
+                "plot_expr_heatmap_label_colname": {
+                    "type": "string",
+                    "default": "Label",
+                    "description": "Sample label column. Defaults to `filter_label_colname`."
+                },
+                "plot_expr_heatmap_samples_to_include": {
+                    "type": "string"
+                },
+                "plot_expr_heatmap_color_values": {
+                    "type": "string"
+                },
+                "plot_expr_heatmap_include_all_genes": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_expr_heatmap_filter_top_genes_by_variance": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_top_genes_by_variance_to_include": {
+                    "type": "integer",
+                    "default": 500
+                },
+                "plot_expr_heatmap_specific_genes_to_include_in_heatmap": {
+                    "type": "string",
+                    "default": "None"
+                },
+                "plot_expr_heatmap_cluster_genes": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_gene_distance_metric": {
+                    "type": "string",
+                    "default": "correlation"
+                },
+                "plot_expr_heatmap_gene_clustering_method": {
+                    "type": "string",
+                    "default": "average"
+                },
+                "plot_expr_heatmap_display_gene_dendrograms": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_display_gene_names": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_expr_heatmap_center_and_rescale_expression": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_cluster_samples": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_expr_heatmap_arrange_sample_columns": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_order_by_gene_expression": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_expr_heatmap_gene_to_order_columns": {
+                    "type": "string",
+                    "default": " "
+                },
+                "plot_expr_heatmap_gene_expression_order": {
+                    "type": "string",
+                    "default": "low_to_high"
+                },
+                "plot_expr_heatmap_smpl_distance_metric": {
+                    "type": "string",
+                    "default": "correlation"
+                },
+                "plot_expr_heatmap_smpl_clustering_method": {
+                    "type": "string",
+                    "default": "average"
+                },
+                "plot_expr_heatmap_display_smpl_dendrograms": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_reorder_dendrogram": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_expr_heatmap_reorder_dendrogram_order": {
+                    "type": "string"
+                },
+                "plot_expr_heatmap_display_sample_names": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_group_columns": {
+                    "type": "string",
+                    "description": "Comma-separated metadata columns to annotate the samples.",
+                    "default": "Group,Replicate,Batch"
+                },
+                "plot_expr_heatmap_assign_group_colors": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_expr_heatmap_assign_color_to_sample_groups": {
+                    "type": "string"
+                },
+                "plot_expr_heatmap_group_colors": {
+                    "type": "string",
+                    "default": "#5954d6,#e1562c,#b80058,#00c6f8,#d163e6,#00a76c,#ff9287,#008cf9,#006e00,#796880,#FFA500,#878500"
+                },
+                "plot_expr_heatmap_heatmap_color_scheme": {
+                    "type": "string",
+                    "default": "Default"
+                },
+                "plot_expr_heatmap_autoscale_heatmap_color": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_expr_heatmap_set_min_heatmap_color": {
+                    "type": "number",
+                    "default": -2
+                },
+                "plot_expr_heatmap_set_max_heatmap_color": {
+                    "type": "number",
+                    "default": 2
+                },
+                "plot_expr_heatmap_aspect_ratio": {
+                    "type": "string",
+                    "default": "Auto"
+                },
+                "plot_expr_heatmap_legend_font_size": {
+                    "type": "number",
+                    "default": 10
+                },
+                "plot_expr_heatmap_gene_name_font_size": {
+                    "type": "number",
+                    "default": 4
+                },
+                "plot_expr_heatmap_sample_name_font_size": {
+                    "type": "number",
+                    "default": 8
+                },
+                "plot_expr_heatmap_display_numbers": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
         "developer_options": {
             "title": "Developer options",
             "type": "object",
@@ -337,6 +508,9 @@
         },
         {
             "$ref": "#/$defs/filter_diff"
+        },
+        {
+            "$ref": "#/$defs/plot_expr_heatmap"
         },
         {
             "$ref": "#/$defs/developer_options"

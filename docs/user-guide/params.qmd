@@ -35,6 +35,23 @@ mosuite-nxf run --output /data/$USER/mosuite_project \
     -params-file params.yml
 ```
 
+## Expression heatmap
+
+After differential filtering, the pipeline plots the 500 most variable genes
+using voom-normalized counts (`plot_expr_heatmap_count_type: norm` and
+`plot_expr_heatmap_sub_count_type: voom`). To plot fewer genes or annotate
+samples with different metadata columns, add these settings to `params.yml`:
+
+```yaml
+plot_expr_heatmap_top_genes_by_variance_to_include: 100
+plot_expr_heatmap_group_columns: Group,Batch
+```
+
+Choose columns present in your samplesheet. Under the results directory,
+`plot_expr_heatmap/figures/heatmap/expr_heatmap.png` contains the plot and
+`plot_expr_heatmap/moo_plot_expr_heatmap.rds` contains the unchanged input
+dataset, not just the genes shown in the plot.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference
