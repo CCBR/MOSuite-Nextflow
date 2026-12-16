@@ -69,6 +69,20 @@ Under the results directory, `plot_pca_2d/figures/pca/pca_2D.png` contains the
 plot. With `plot_pca_2d_interactive_plots: true`,
 `plot_pca_2d/figures/pca/pca_2D.html` also contains an interactive version.
 
+## 3D PCA
+
+After normalization, the pipeline also plots the first three principal
+components of the filtered counts as an interactive 3D scatter plot. To plot
+other components or change the title, add these settings to `params.yml`:
+
+```yaml
+plot_pca_3d_principal_components: "1,2,4"
+plot_pca_3d_plot_title: Filtered counts
+```
+
+Under the results directory, `plot_pca_3d/figures/pca/pca_3D.html` contains
+the plot. Open it in a web browser to rotate and zoom.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference

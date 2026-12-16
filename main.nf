@@ -156,6 +156,20 @@ workflow {
             params.plot_pca_2d_label_offset_y_,
             params.plot_pca_2d_log_transform,
             params.plot_pca_2d_interactive_plots
+        ],
+        [
+            params.plot_pca_3d_count_type,
+            params.plot_pca_3d_sub_count_type,
+            params.plot_pca_3d_feature_id_colname,
+            params.plot_pca_3d_sample_id_colname,
+            params.plot_pca_3d_samples_to_rename,
+            params.plot_pca_3d_group_colname,
+            params.plot_pca_3d_label_colname,
+            params.plot_pca_3d_principal_components,
+            params.plot_pca_3d_point_size,
+            params.plot_pca_3d_label_font_size,
+            params.plot_pca_3d_color_values,
+            params.plot_pca_3d_plot_title
         ]
     )
 
@@ -169,6 +183,7 @@ workflow {
         filter_diff = MOSUITE.out.filter_diff_moo.mix(MOSUITE.out.filter_diff_figures)
         plot_expr_heatmap = MOSUITE.out.heatmap_moo.mix(MOSUITE.out.heatmap_figures)
         plot_pca_2d = MOSUITE.out.pca_2d_figures.mix(MOSUITE.out.pca_2d_html)
+        plot_pca_3d = MOSUITE.out.pca_3d_figures
 }
 
 output {
@@ -181,4 +196,5 @@ output {
     filter_diff { path 'filter_diff' }
     plot_expr_heatmap { path 'plot_expr_heatmap' }
     plot_pca_2d { path 'plot_pca_2d' }
+    plot_pca_3d { path 'plot_pca_3d' }
 }
