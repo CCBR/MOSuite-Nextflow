@@ -22,6 +22,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
         (["--citation"], "@misc{"),
         (["run", "--help"], "mosuite-nxf run [OPTIONS]"),
         (["init", "--help"], "mosuite-nxf init [OPTIONS]"),
+        (["cache", "--help"], "mosuite-nxf cache [OPTIONS]"),
         (["cite", "--help"], "mosuite-nxf cite [OPTIONS]"),
     ],
 )
@@ -42,6 +43,15 @@ def test_run_help_uses_invoked_name():
     result = CliRunner().invoke(cli, ["run", "--help"], prog_name="custom-launcher")
     assert result.exit_code == 0, result.output
     assert "custom-launcher run --output path/to/outdir" in result.output
+
+
+def test_cache_reports_failure(fake_nextflow, monkeypatch):
+    """Expose errors from the Nextflow inspection instead of printing image paths."""
+    monkeypatch.chdir(fake_nextflow)
+    monkeypatch.setenv("TEST_NEXTFLOW_EXIT", "17")
+    result = CliRunner().invoke(cli, ["cache", "--profile", "apptainer", "--dry-run"])
+    assert result.exit_code != 0
+    assert "Container caching failed: Nextflow inspection failed" in result.output
 
 
 def test_import_does_not_execute_cli():

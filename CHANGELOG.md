@@ -7,6 +7,7 @@
 ### New features
 
 - Run the pipeline with Apptainer by default on Biowulf or with `-profile apptainer` locally. (#18, @kelly-sovacool)
+- List or pre-cache workflow images with `mosuite-nxf cache` and select a writable cache for runs with `--sif_cache`. (#18, @kelly-sovacool)
 - Use Pixi to manage Python, Nextflow, nf-test, and docs environments, and align resource limits and output publishing with current CCBR Nextflow pipelines. (#18, @kelly-sovacool)
 - Add nf-test pipeline and module stub tests. (#18, @kelly-sovacool)
 - Add a pipeline parameters page generated from `nextflow_schema.json` and versioned documentation. (#18, @kelly-sovacool)

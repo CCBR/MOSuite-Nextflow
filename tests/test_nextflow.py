@@ -2,6 +2,7 @@
 
 import csv
 import pathlib
+import shlex
 import shutil
 import subprocess
 
@@ -102,6 +103,27 @@ def test_container_profile(tmp_path, engine):
         assert f"{name}.enabled = {enabled}" in result.stdout
     if engine != "docker":
         assert f"{engine}.autoMounts = true" in result.stdout
+
+
+@pytest.mark.parametrize("profile", ["apptainer", "singularity"])
+def test_cache_images(tmp_path, monkeypatch, profile):
+    """List the unique image and resolve it from the requested writable cache."""
+    monkeypatch.chdir(tmp_path)
+    runner = CliRunner()
+    result = runner.invoke(cli, ["cache", "--profile", profile, "--dry-run"])
+    assert result.exit_code == 0, result.output
+    (reference,) = result.output.splitlines()
+    assert reference.startswith("nciccbr/mosuite:")
+
+    cache_dir = tmp_path / "custom cache"
+    cache_dir.mkdir()
+    image = cache_dir / (reference.replace("/", "-").replace(":", "-") + ".img")
+    image.touch()
+    result = runner.invoke(
+        cli, ["cache", "--profile", profile, "--sif-cache", str(cache_dir)]
+    )
+    assert result.exit_code == 0, result.output
+    assert shlex.split(result.output.strip()) == [str(image.resolve())]
 
 
 def test_biowulf_config(tmp_path, monkeypatch):

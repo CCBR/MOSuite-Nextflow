@@ -39,6 +39,10 @@ mosuite-nxf run --output /data/$USER/mosuite-project \
 On Biowulf, use `--mode slurm -profile test`; the launcher selects the cluster
 profile and loads `nextflow/25.10` automatically and uses Apptainer.
 
+Use `mosuite-nxf cache --dry-run` to list container images without pulling them.
+Omit `--dry-run` to cache the images with Apptainer on Biowulf or Singularity
+elsewhere. Use `--profile apptainer` with `cache` to select Apptainer locally.
+
 ## Help & Contributing
 
 Come across a **bug**? Open an [issue](https://github.com/CCBR/MOSuite-Nextflow/issues) and include a minimal reproducible example.

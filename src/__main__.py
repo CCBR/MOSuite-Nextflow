@@ -8,6 +8,7 @@ import ccbr_tools.pipeline.nextflow
 import ccbr_tools.pkg_util
 import cffconvert.cli.cli
 import click
+from ccbr_tools.pipeline.hpc import get_hpc
 
 
 def repo_base(*paths: str) -> pathlib.Path:
@@ -185,6 +186,39 @@ def init(output: str) -> None:
 
 
 @click.command()
+@click.option(
+    "--profile",
+    type=click.Choice(["biowulf", "apptainer", "singularity"]),
+    help="Container profile. Defaults to biowulf on Biowulf and singularity elsewhere.",
+)
+@click.option(
+    "--sif-cache",
+    "--sif_cache",
+    type=click.Path(file_okay=False, path_type=pathlib.Path),
+    help="Writable image cache directory. Defaults to the selected profile's cache.",
+)
+@click.option(
+    "--dry-run", "--dry_run", is_flag=True, help="List images without pulling them."
+)
+def cache(profile: str | None, sif_cache: pathlib.Path | None, dry_run: bool) -> None:
+    """Cache the installed workflow's container images."""
+    if profile is None:
+        cluster = get_hpc()
+        profile = "biowulf" if cluster and cluster.name == "biowulf" else "singularity"
+    try:
+        images = ccbr_tools.pipeline.nextflow.cache_images(
+            nextfile_path=repo_base("main.nf"),
+            profile=profile,
+            destination=sif_cache,
+            dry_run=dry_run,
+        )
+    except (OSError, RuntimeError) as error:
+        raise click.ClickException(f"Container caching failed: {error}") from error
+    for image in images:
+        click.echo(image)
+
+
+@click.command()
 @click.argument(
     "citation_file",
     type=click.Path(exists=True),
@@ -211,6 +245,7 @@ def cite(citation_file: str, output_format: str) -> None:
 
 cli.add_command(run)
 cli.add_command(init)
+cli.add_command(cache)
 cli.add_command(cite)
 
 
