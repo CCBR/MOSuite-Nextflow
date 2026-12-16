@@ -974,6 +974,147 @@
                 }
             }
         },
+        "plot_venn_diagram": {
+            "title": "Plot Venn diagram",
+            "type": "object",
+            "description": "Select contrasts, intersections, and styling for the Venn diagram of significant features.",
+            "properties": {
+                "plot_venn_diagram_feature_id_colname": {
+                    "type": "string",
+                    "description": "Column name for feature IDs. Uses the first counts column when unset."
+                },
+                "plot_venn_diagram_contrasts_colname": {
+                    "type": "string",
+                    "default": "Contrast",
+                    "description": "Column name for contrast names in the volcano summary table."
+                },
+                "plot_venn_diagram_select_contrasts": {
+                    "type": "string",
+                    "description": "Comma-separated contrast names to select. Uses all contrasts when unset."
+                },
+                "plot_venn_diagram_plot_type": {
+                    "type": "string",
+                    "default": "Venn diagram",
+                    "description": "Type of plot. `Intersection plot` currently fails in MOSuite v0.5.1 when saving the plot.",
+                    "enum": ["Venn diagram", "Intersection plot"]
+                },
+                "plot_venn_diagram_intersection_ids": {
+                    "type": "string",
+                    "description": "Comma-separated intersection IDs to select. Uses all intersections when unset."
+                },
+                "plot_venn_diagram_venn_force_unique": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Force unique elements in the Venn diagram."
+                },
+                "plot_venn_diagram_venn_numbers_format": {
+                    "type": "string",
+                    "default": "raw",
+                    "description": "Format for the numbers in the Venn diagram.",
+                    "enum": ["raw", "percent", "raw-percent", "percent-raw"]
+                },
+                "plot_venn_diagram_venn_significant_digits": {
+                    "type": "integer",
+                    "default": 2,
+                    "description": "Number of significant digits for Venn numbers."
+                },
+                "plot_venn_diagram_venn_fill_colors": {
+                    "type": "string",
+                    "default": "darkgoldenrod2,darkolivegreen2,mediumpurple3,darkorange2,lightgreen",
+                    "description": "Comma-separated fill colors for the Venn diagram."
+                },
+                "plot_venn_diagram_venn_fill_transparency": {
+                    "type": "number",
+                    "default": 0.2,
+                    "description": "Transparency level for Venn fill colors."
+                },
+                "plot_venn_diagram_venn_border_colors": {
+                    "type": "string",
+                    "default": "fill colors",
+                    "description": "Border colors for Venn categories. `fill colors` uses `venn_fill_colors`."
+                },
+                "plot_venn_diagram_venn_font_size_for_category_names": {
+                    "type": "number",
+                    "default": 3,
+                    "description": "Font size for category names in the Venn diagram."
+                },
+                "plot_venn_diagram_venn_category_names_distance": {
+                    "type": "string",
+                    "description": "Comma-separated distances of category names from the Venn circles, one per contrast."
+                },
+                "plot_venn_diagram_venn_category_names_position": {
+                    "type": "string",
+                    "description": "Comma-separated positions (in degrees) of category names around the Venn circles, one per contrast."
+                },
+                "plot_venn_diagram_venn_font_size_for_counts": {
+                    "type": "number",
+                    "default": 6,
+                    "description": "Font size for counts in the Venn diagram."
+                },
+                "plot_venn_diagram_venn_outer_margin": {
+                    "type": "number",
+                    "default": 0,
+                    "description": "Outer margin for the Venn diagram."
+                },
+                "plot_venn_diagram_intersections_order": {
+                    "type": "string",
+                    "default": "degree",
+                    "description": "Order of intersections in the intersection plot and table.",
+                    "enum": ["degree", "freq"]
+                },
+                "plot_venn_diagram_display_empty_intersections": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Display empty intersections in the intersection plot."
+                },
+                "plot_venn_diagram_intersection_bar_color": {
+                    "type": "string",
+                    "default": "steelblue4",
+                    "description": "Color for intersection bars."
+                },
+                "plot_venn_diagram_intersection_point_size": {
+                    "type": "number",
+                    "default": 2.2,
+                    "description": "Size of points in the intersection plot."
+                },
+                "plot_venn_diagram_intersection_line_width": {
+                    "type": "number",
+                    "default": 0.7,
+                    "description": "Width of lines in the intersection plot."
+                },
+                "plot_venn_diagram_table_font_size": {
+                    "type": "number",
+                    "default": 0.7,
+                    "description": "Font size for the intersection table."
+                },
+                "plot_venn_diagram_table_content": {
+                    "type": "string",
+                    "default": "all intersections",
+                    "description": "Intersections to show in the table.",
+                    "enum": ["all intersections", "selected intersections"]
+                },
+                "plot_venn_diagram_image_width": {
+                    "type": "integer",
+                    "default": 4000,
+                    "description": "Output image width in pixels."
+                },
+                "plot_venn_diagram_image_height": {
+                    "type": "integer",
+                    "default": 3000,
+                    "description": "Output image height in pixels."
+                },
+                "plot_venn_diagram_dpi": {
+                    "type": "integer",
+                    "default": 300,
+                    "description": "Dots per inch of the output image."
+                },
+                "plot_venn_diagram_plot_filename": {
+                    "type": "string",
+                    "default": "venn_diagram.png",
+                    "description": "Plot output filename."
+                }
+            }
+        },
         "developer_options": {
             "title": "Developer options",
             "type": "object",
@@ -1051,6 +1192,9 @@
         },
         {
             "$ref": "#/$defs/plot_volcano_summary"
+        },
+        {
+            "$ref": "#/$defs/plot_venn_diagram"
         },
         {
             "$ref": "#/$defs/developer_options"
