@@ -71,6 +71,7 @@ def test_workflow_stub(tmp_path):
         text = script.read_text()
         assert "docker run" not in text
         assert "singularity exec" not in text
+        assert "apptainer exec" not in text
     info = tmp_path / "results/test/pipeline_info"
     assert list(info.glob("execution_report_*.html"))
     completed = []
@@ -86,8 +87,26 @@ def test_workflow_stub(tmp_path):
     assert (info / "dag.html").is_file()
 
 
-def test_biowulf_config(tmp_path):
-    """Use the shared CCBR image cache and node-local scratch on Biowulf."""
+@pytest.mark.parametrize("engine", ["docker", "singularity", "apptainer"])
+def test_container_profile(tmp_path, engine):
+    """Select only the requested container engine with the test dataset."""
+    result = subprocess.run(
+        ["nextflow", "config", str(REPO), "-profile", f"test,{engine}", "-flat"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    for name in ("docker", "singularity", "apptainer"):
+        enabled = "true" if name == engine else "false"
+        assert f"{name}.enabled = {enabled}" in result.stdout
+    if engine != "docker":
+        assert f"{engine}.autoMounts = true" in result.stdout
+
+
+def test_biowulf_config(tmp_path, monkeypatch):
+    """Use Apptainer with shared images, a writable cache, and node-local scratch."""
+    monkeypatch.setenv("USER", "test-user")
     result = subprocess.run(
         ["nextflow", "config", str(REPO), "-profile", "biowulf,slurm", "-flat"],
         cwd=tmp_path,
@@ -96,7 +115,11 @@ def test_biowulf_config(tmp_path):
         check=True,
     )
     config = result.stdout
-    assert "singularity.cacheDir = '/data/CCBR_Pipeliner/SIFs'" in config
-    assert "env.SINGULARITY_CACHEDIR = '/data/CCBR_Pipeliner/SIFs'" in config
+    assert "apptainer.enabled = true" in config
+    assert "singularity.enabled = false" in config
+    assert "docker.enabled = false" in config
+    assert "apptainer.libraryDir = '/data/CCBR_Pipeliner/SIFs'" in config
+    assert "apptainer.cacheDir = '/data/test-user/nxf_singularity_cache'" in config
+    assert "apptainer.pullTimeout = '20 min'" in config
     assert "process.scratch = '/lscratch/$SLURM_JOB_ID'" in config
     assert "process.resourceLimits" in config
