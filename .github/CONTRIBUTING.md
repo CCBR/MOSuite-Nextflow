@@ -88,11 +88,16 @@ The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
 stub output publication, provenance, and resource limits. The default checks
 do not need a container engine.
 
-If you change the **workflow**, please run the workflow with the test profile
-and make sure your new feature or bug fix works as intended.
-With R and MOSuite installed locally, run
-`MOSUITE_RUN_REAL=1 pixi run nf-test tests/heatmap.nf.test` to download the
-test dataset and check the published heatmap PNG and RDS without stubs.
+Keep pipeline tests in `tests/` and module tests in the module's `tests/`
+directory, following the nf-core layout. If you change the **workflow**, run
+it with the test profile to make sure your change works as intended.
+
+With R and MOSuite installed locally, run the heatmap module against MOSuite's
+bundled example data and verify the PNG and RDS without stubs:
+
+```sh
+MOSUITE_RUN_REAL=1 pixi run nf-test modules/local/mosuite/plot_expr_heatmap/tests/main.nf.test
+```
 
 #### document
 
