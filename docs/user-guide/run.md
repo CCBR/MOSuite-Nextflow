@@ -67,9 +67,10 @@ In the calling workflow, pass a channel of `[samplesheet, counts]` file pairs
 and twelve option lists in step order: `clean_args`, `filter_args`,
 `normalize_args`, `batch_args`, `diff_args`, `filter_diff_args`, `heatmap_args`,
 `pca_2d_args`, `pca_3d_args`, `volcano_enhanced_args`, `volcano_summary_args`,
-and `venn_args`. Use the `MOSUITE` call in the checkout's `main.nf` as the
-reference for the fields and their order. The standalone pipeline's parameter
-defaults and validation are not imported.
+and `venn_args`, followed by `moo_properties_output_dir`, the name of the
+directory for the exported dataset tables. Use the `MOSUITE` call in the
+checkout's `main.nf` as the reference for the fields and their order. The
+standalone pipeline's parameter defaults and validation are not imported.
 
 Use `MOSUITE.out.filter_diff_moo` to feed the final `.rds` files into downstream
 processes. Earlier steps emit their own `*_moo` channels. The expression heatmap
@@ -80,8 +81,9 @@ plots are emitted as `volcano_enhanced_figures` and their data as
 `volcano_enhanced_data`. The volcano summary plot is emitted as
 `volcano_summary_figures` and its table of significant features as
 `volcano_summary_data`. The Venn diagram is emitted as `venn_figures` and its
-intersections as `venn_data`. Figures are emitted separately as `*_figures` and
-may be absent. The caller decides which channels to publish.
+intersections as `venn_data`. The exported tables of the final dataset are
+emitted as the `moo_properties` directory. Figures are emitted separately as
+`*_figures` and may be absent. The caller decides which channels to publish.
 
 In the calling pipeline's `nextflow.config`, use
 `includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'` to load the

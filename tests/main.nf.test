@@ -42,6 +42,7 @@ nextflow_pipeline {
                 plot_volcano_enhanced: ["volcano_enhanced_data.csv", "figures/diff/volcano_enhanced.png"],
                 plot_volcano_summary: ["volcano_summary_data.csv", "figures/diff/volcano_summary.png"],
                 plot_venn_diagram: ["venn_diagram_data.csv", "figures/diff/venn_diagram.png"],
+                write_multiomicdataset_properties: ["moo-properties/sample_metadata.csv", "moo-properties/counts/raw_counts.csv"],
             ]
             def info = new File(outputDir, "pipeline_info")
             assert workflow.success

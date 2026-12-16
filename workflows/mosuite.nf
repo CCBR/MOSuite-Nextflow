@@ -11,6 +11,7 @@ include { plot_pca_3d } from '../modules/local/mosuite/plot_pca_3d/'
 include { plot_volcano_enhanced } from '../modules/local/mosuite/plot_volcano_enhanced/'
 include { plot_volcano_summary } from '../modules/local/mosuite/plot_volcano_summary/'
 include { plot_venn_diagram } from '../modules/local/mosuite/plot_venn_diagram/'
+include { write_multiOmicDataSet_properties } from '../modules/local/mosuite/write_multiOmicDataSet_properties/'
 
 workflow MOSUITE {
     take:
@@ -27,6 +28,7 @@ workflow MOSUITE {
     volcano_enhanced_args
     volcano_summary_args
     venn_args
+    moo_properties_output_dir
 
     main:
     create_multiOmicDataSet_from_files(ch_input)
@@ -42,6 +44,7 @@ workflow MOSUITE {
     plot_volcano_enhanced(filter_diff.out.moo, volcano_enhanced_args)
     plot_volcano_summary(filter_diff.out.moo, volcano_summary_args)
     plot_venn_diagram(plot_volcano_summary.out.data, venn_args)
+    write_multiOmicDataSet_properties(filter_diff.out.moo, moo_properties_output_dir)
 
     emit:
     create_moo = create_multiOmicDataSet_from_files.out.moo
@@ -68,4 +71,5 @@ workflow MOSUITE {
     volcano_summary_figures = plot_volcano_summary.out.figures
     venn_data = plot_venn_diagram.out.data
     venn_figures = plot_venn_diagram.out.figures
+    moo_properties = write_multiOmicDataSet_properties.out.properties
 }
