@@ -1,5 +1,5 @@
 process filter_counts {
-    container "${params.container}"
+    container "${params.containers.mosuite}"
 
     input:
     path(moo)
@@ -34,5 +34,10 @@ process filter_counts {
         )
 
     readr::write_rds(moo, "moo_filter.rds")
+    """
+
+    stub:
+    """
+    touch moo_filter.rds
     """
 }

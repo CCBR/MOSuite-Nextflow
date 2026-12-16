@@ -1,5 +1,5 @@
 process normalize_counts {
-    container "${params.container}"
+    container "${params.containers.mosuite}"
 
     input:
     path(moo)
@@ -31,5 +31,10 @@ process normalize_counts {
             )
 
     readr::write_rds(moo, "moo_norm.rds")
+    """
+
+    stub:
+    """
+    touch moo_norm.rds
     """
 }

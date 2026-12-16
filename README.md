@@ -10,9 +10,14 @@ See the website for detailed information, documentation, and examples:
 
 ## Quickstart
 
-View CLI options:
+Use your preferred installation method or environment modules to provide
+Python 3.11 or newer, Nextflow 25.10.4 or newer, and a container engine
+such as Docker, Singularity, or Apptainer. Then install the MOSuite CLI:
 
 ```sh
+git clone https://github.com/CCBR/MOSuite-Nextflow.git
+cd MOSuite-Nextflow
+python -m pip install .
 mosuite-nxf --help
 ```
 
@@ -26,10 +31,17 @@ mosuite-nxf init --output /data/$USER/mosuite-project
 mosuite-nxf run --output /data/$USER/mosuite-project \
    --mode local -profile test -preview
 
-# launch a run on slurm
+# run locally with apptainer
 mosuite-nxf run --output /data/$USER/mosuite-project \
-   --mode slurm -profile test
+   --mode local -profile test,apptainer
 ```
+
+On Biowulf, use `--mode slurm -profile test`; the launcher selects the cluster
+profile and loads `nextflow/25.10` automatically and uses Apptainer.
+
+Use `mosuite-nxf cache --dry-run` to list container images without pulling them.
+Omit `--dry-run` to cache the images with Apptainer on Biowulf or Singularity
+elsewhere. Use `--profile apptainer` with `cache` to select Apptainer locally.
 
 ## Help & Contributing
 
@@ -37,7 +49,7 @@ Come across a **bug**? Open an [issue](https://github.com/CCBR/MOSuite-Nextflow/
 
 Have a **question**? Ask it in [discussions](https://github.com/CCBR/MOSuite-Nextflow/discussions).
 
-Want to **contribute** to this project? Check out the [contributing guidelines](docs/contributing.md).
+Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/MOSuite-Nextflow/blob/main/.github/CONTRIBUTING.md).
 
 ## References
 

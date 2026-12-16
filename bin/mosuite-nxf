@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# script that allows the CLI to work out-of-the-box
+# without the need to install it via pip first
+
+TOOLDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
+CCBR_PIPELINE_PROG="${0##*/}" exec "${TOOLDIR}/main.py" "$@"
