@@ -52,5 +52,8 @@ pixi.lock
 .vscode/
 *.code-workspace
 
+# pull request drafts
+/.github/PR_DRAFT.md
+
 # symlink to the R package for Copilot context
 /multiOmicsSuite

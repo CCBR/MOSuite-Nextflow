@@ -1,0 +1,47 @@
+include { create_multiOmicDataSet_from_files } from '../modules/local/mosuite/create_multiOmicDataSet_from_files/'
+include { clean_raw_counts } from '../modules/local/mosuite/clean_raw_counts/'
+include { filter_counts } from '../modules/local/mosuite/filter_counts/'
+include { normalize_counts } from '../modules/local/mosuite/normalize_counts/'
+include { batch_correct_counts } from '../modules/local/mosuite/batch_correct_counts/'
+include { diff_counts } from '../modules/local/mosuite/diff_counts/'
+include { filter_diff } from '../modules/local/mosuite/filter_diff/'
+include { plot_expr_heatmap } from '../modules/local/mosuite/plot_expr_heatmap/'
+
+workflow MOSUITE {
+    take:
+    ch_input
+    clean_args
+    filter_args
+    normalize_args
+    batch_args
+    diff_args
+    filter_diff_args
+    heatmap_args
+
+    main:
+    create_multiOmicDataSet_from_files(ch_input)
+    clean_raw_counts(create_multiOmicDataSet_from_files.out.moo, clean_args)
+    filter_counts(clean_raw_counts.out.moo, filter_args)
+    normalize_counts(filter_counts.out.moo, normalize_args)
+    batch_correct_counts(normalize_counts.out.moo, batch_args)
+    diff_counts(batch_correct_counts.out.moo, diff_args)
+    filter_diff(diff_counts.out.moo, filter_diff_args)
+    plot_expr_heatmap(filter_diff.out.moo, heatmap_args)
+
+    emit:
+    create_moo = create_multiOmicDataSet_from_files.out.moo
+    clean_moo = clean_raw_counts.out.moo
+    clean_figures = clean_raw_counts.out.figures
+    filter_moo = filter_counts.out.moo
+    filter_figures = filter_counts.out.figures
+    normalize_moo = normalize_counts.out.moo
+    normalize_figures = normalize_counts.out.figures
+    batch_moo = batch_correct_counts.out.moo
+    batch_figures = batch_correct_counts.out.figures
+    diff_moo = diff_counts.out.moo
+    diff_figures = diff_counts.out.figures
+    filter_diff_moo = filter_diff.out.moo
+    filter_diff_figures = filter_diff.out.figures
+    heatmap_moo = plot_expr_heatmap.out.moo
+    heatmap_figures = plot_expr_heatmap.out.figures
+}
