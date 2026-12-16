@@ -138,6 +138,16 @@ Under the results directory, `plot_venn_diagram/figures/diff/venn_diagram.png`
 contains the plot and `plot_venn_diagram/venn_diagram_data.csv` lists the
 features in each intersection.
 
+## Dataset properties
+
+At the end of the pipeline, the final multiOmicDataSet is exported to files so
+you can inspect it without loading the `.rds` file. Under the results directory,
+`write_multiomicdataset_properties/moo-properties/` contains
+`sample_metadata.csv`, `feature_annotation.csv`, one CSV per count type in
+`counts/`, and the analyses in `analyses/` (differential results as CSV and
+sample colors as `.rds`). Change the directory name with
+`moo_properties_output_dir`.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference
