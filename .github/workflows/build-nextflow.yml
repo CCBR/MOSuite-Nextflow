@@ -77,11 +77,15 @@ jobs:
         run: echo 'components=["."]' >> "$GITHUB_OUTPUT"
 
   test:
-    name: nf-test
+    name: "nf-test (${{ matrix.test_file }})"
     needs: [nf-test-changes]
     if: needs.nf-test-changes.outputs.nf_test_files != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test_file: ${{ fromJSON(needs.nf-test-changes.outputs.nf_test_files) }}
     steps:
       - uses: actions/checkout@v7
       - name: Set up Pixi with Nextflow and nf-test
@@ -90,14 +94,8 @@ jobs:
           cache: false
       - name: Run nf-test
         env:
-          NF_TEST_FILES: ${{ needs.nf-test-changes.outputs.nf_test_files }}
-        run: |
-          test_paths=$(jq -er '.[]' <<< "$NF_TEST_FILES")
-          tests=()
-          while IFS= read -r test_path; do
-            tests+=("$test_path")
-          done <<< "$test_paths"
-          pixi run nf-test --junitxml=test.xml --tap=test.tap -- "${tests[@]}"
+          NF_TEST_FILE: ${{ matrix.test_file }}
+        run: pixi run nf-test --junitxml=test.xml --tap=test.tap -- "$NF_TEST_FILE"
       - name: Summarize nf-test results
         if: ${{ !cancelled() && hashFiles('test.tap') != '' }}
         uses: pcolby/tap-summary@3f74dc3bad1d527b8c1d5fa88e2f72a3adb2d9e6 # v1
@@ -116,7 +114,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: nf-test-results
+          name: nf-test-results-${{ strategy.job-index }}
           include-hidden-files: true
           path: |
             test.xml

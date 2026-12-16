@@ -89,8 +89,9 @@ stub output publication, provenance, and resource limits. The default checks
 do not need a container engine.
 
 On pull requests, CI selects affected nf-tests using `.github/include.yml`.
-Pushes to `main` or `develop` and manual CI runs execute the full suite.
-The `nf-test` job summarizes results and uploads reports and Nextflow logs.
+Each selected test file gets its own matrix job. Pushes to `main` or `develop`
+and manual CI runs execute the full suite in one job.
+Each job summarizes results and uploads its own reports and Nextflow logs.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
