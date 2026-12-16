@@ -28,6 +28,7 @@ def test_built_distribution(tmp_path):
     )
     for path in [
         "main.nf",
+        "workflows/mosuite.nf",
         "nextflow.config",
         "nextflow_schema.json",
         "CITATION.cff",
