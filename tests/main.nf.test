@@ -25,10 +25,12 @@ nextflow_pipeline {
                 batch_correct_counts: "moo_batch.rds",
                 diff_counts: "moo_diff.rds",
                 filter_diff: "moo_filter_diff.rds",
+                plot_expr_heatmap: "moo_plot_expr_heatmap.rds",
             ]
             assertAll(
                 { assert workflow.success },
-                { assert workflow.trace.succeeded().size() == 7 },
+                { assert workflow.trace.succeeded().size() == 8 },
+                { assert path("${outputDir}/plot_expr_heatmap/figures/heatmap/expr_heatmap.png").exists() },
                 { steps.each { step, rds -> assert path("${outputDir}/${step}/${rds}").exists() } }
             )
         }

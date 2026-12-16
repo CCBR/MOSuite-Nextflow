@@ -1,13 +1,13 @@
 process plot_expr_heatmap {
-	container "${params.container}"
+	container "${params.containers.mosuite}"
 
 	input:
 	path(moo)
-	val(group_colname), val(label_colname), val(samples_to_include), val(color_values), val(include_all_genes), val(filter_top_genes_by_variance), val(top_genes_by_variance_to_include), val(specific_genes_to_include_in_heatmap), val(cluster_genes), val(gene_distance_metric), val(gene_clustering_method), val(display_gene_dendrograms), val(display_gene_names), val(center_and_rescale_expression), val(cluster_samples), val(arrange_sample_columns), val(order_by_gene_expression), val(gene_to_order_columns), val(gene_expression_order), val(smpl_distance_metric), val(smpl_clustering_method), val(display_smpl_dendrograms), val(reorder_dendrogram), val(reorder_dendrogram_order), val(display_sample_names), val(group_columns), val(assign_group_colors), val(assign_color_to_sample_groups), val(group_colors), val(heatmap_color_scheme), val(autoscale_heatmap_color), val(set_min_heatmap_color), val(set_max_heatmap_color), val(aspect_ratio), val(legend_font_size), val(gene_name_font_size), val(sample_name_font_size), val(display_numbers)
+	tuple val(count_type), val(sub_count_type), val(group_colname), val(label_colname), val(samples_to_include), val(color_values), val(include_all_genes), val(filter_top_genes_by_variance), val(top_genes_by_variance_to_include), val(specific_genes_to_include_in_heatmap), val(cluster_genes), val(gene_distance_metric), val(gene_clustering_method), val(display_gene_dendrograms), val(display_gene_names), val(center_and_rescale_expression), val(cluster_samples), val(arrange_sample_columns), val(order_by_gene_expression), val(gene_to_order_columns), val(gene_expression_order), val(smpl_distance_metric), val(smpl_clustering_method), val(display_smpl_dendrograms), val(reorder_dendrogram), val(reorder_dendrogram_order), val(display_sample_names), val(group_columns), val(assign_group_colors), val(assign_color_to_sample_groups), val(group_colors), val(heatmap_color_scheme), val(autoscale_heatmap_color), val(set_min_heatmap_color), val(set_max_heatmap_color), val(aspect_ratio), val(legend_font_size), val(gene_name_font_size), val(sample_name_font_size), val(display_numbers)
 
 	output:
 	path("moo_plot_expr_heatmap.rds"), emit: moo
-	path("figures/**"), emit: figures, optional: true
+	path("figures/heatmap/expr_heatmap.png"), emit: figures
 
 	script:
 	"""
@@ -20,6 +20,7 @@ process plot_expr_heatmap {
 	false <- FALSE
 	null <- NULL
 
+	sub_count_type <- if (stringr::str_detect("$sub_count_type", '^null\$')) { NULL } else { "$sub_count_type" }
 	label_colname <- if (stringr::str_detect("$label_colname", '^null\$')) { NULL } else { "$label_colname" }
 	samples_to_include <- if (stringr::str_detect("$samples_to_include", '^null\$')) { NULL } else { stringr::str_split("$samples_to_include", ',')[[1]] }
 	color_values <- if (stringr::str_detect("$color_values", '^null\$')) { NULL } else { stringr::str_split("$color_values", ',')[[1]] }
@@ -32,6 +33,8 @@ process plot_expr_heatmap {
 
 	plot_expr_heatmap(
 		moo,
+		count_type = "$count_type",
+		sub_count_type = sub_count_type,
 		group_colname = "$group_colname",
 		label_colname = label_colname,
 		samples_to_include = samples_to_include,
@@ -73,5 +76,11 @@ process plot_expr_heatmap {
 	)
 
 	readr::write_rds(moo, "moo_plot_expr_heatmap.rds")
+	"""
+
+	stub:
+	"""
+	mkdir -p figures/heatmap
+	touch moo_plot_expr_heatmap.rds figures/heatmap/expr_heatmap.png
 	"""
 }

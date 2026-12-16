@@ -76,6 +76,8 @@ workflow {
     plot_expr_heatmap(
         ch_moo_final,
         [
+            params.plot_expr_heatmap_count_type,
+            params.plot_expr_heatmap_sub_count_type,
             params.plot_expr_heatmap_group_colname,
             params.plot_expr_heatmap_label_colname,
             params.plot_expr_heatmap_samples_to_include,
@@ -124,6 +126,7 @@ workflow {
         batch_correct_counts = batch_correct_counts.out.moo.mix(batch_correct_counts.out.figures)
         diff_counts = diff_counts.out.moo.mix(diff_counts.out.figures)
         filter_diff = filter_diff.out.moo.mix(filter_diff.out.figures)
+        plot_expr_heatmap = plot_expr_heatmap.out.moo.mix(plot_expr_heatmap.out.figures)
 }
 
 output {
@@ -134,4 +137,5 @@ output {
     batch_correct_counts { path 'batch_correct_counts' }
     diff_counts { path 'diff_counts' }
     filter_diff { path 'filter_diff' }
+    plot_expr_heatmap { path 'plot_expr_heatmap' }
 }

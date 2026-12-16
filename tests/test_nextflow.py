@@ -1,6 +1,7 @@
 """Exercise the complete stub workflow and native resource limits."""
 
 import csv
+import os
 import pathlib
 import shlex
 import shutil
@@ -19,7 +20,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_workflow_stub(tmp_path):
-    """Run all seven processes without R or containers, enforcing resource caps."""
+    """Run all eight processes without R or containers, enforcing resource caps."""
     runner = CliRunner()
     result = runner.invoke(cli, ["init", "--output", str(tmp_path)])
     assert result.exit_code == 0, result.output
@@ -59,15 +60,19 @@ def test_workflow_stub(tmp_path):
         "batch_correct_counts": "moo_batch.rds",
         "diff_counts": "moo_diff.rds",
         "filter_diff": "moo_filter_diff.rds",
+        "plot_expr_heatmap": "moo_plot_expr_heatmap.rds",
     }
     for process, filename in expected.items():
         assert (tmp_path / "results/test" / process / filename).is_file()
     assert (
         tmp_path / "results/test/clean_raw_counts/figures/clean/histogram.png"
     ).is_file()
+    assert (
+        tmp_path / "results/test/plot_expr_heatmap/figures/heatmap/expr_heatmap.png"
+    ).is_file()
     log = (tmp_path / ".nextflow.log").read_text()
     assert "Execution complete -- Goodbye" in log
-    assert "succeededCount=7" in log
+    assert "succeededCount=8" in log
     for script in (tmp_path / "work").glob("*/*/.command.run"):
         text = script.read_text()
         assert "docker run" not in text
@@ -79,13 +84,30 @@ def test_workflow_stub(tmp_path):
     for trace in info.glob("execution_trace_*.txt"):
         with trace.open() as handle:
             completed.extend(csv.DictReader(handle, delimiter="\t"))
-    assert len(completed) == 7
+    assert len(completed) == 8
     assert all(row["status"] == "COMPLETED" for row in completed)
     assert all(int(row["cpus"]) == 1 for row in completed)
     assert all(int(row["memory"]) == 1024**3 for row in completed)
     assert all(int(row["time"]) == 60_000 for row in completed)
     assert (info / "bco.json").is_file()
     assert (info / "dag.html").is_file()
+
+
+@pytest.mark.skipif(
+    os.getenv("MOSUITE_RUN_REAL") != "1",
+    reason="Requires local MOSuite and the remote test dataset",
+)
+def test_workflow_heatmap(tmp_path):
+    """Verify that the non-stub workflow publishes a PNG, not a placeholder."""
+    subprocess.run(
+        ["nextflow", "run", str(REPO / "main.nf"), "-profile", "test"],
+        cwd=tmp_path,
+        check=True,
+    )
+    output = tmp_path / "results/test/plot_expr_heatmap"
+    assert (output / "moo_plot_expr_heatmap.rds").stat().st_size > 0
+    with (output / "figures/heatmap/expr_heatmap.png").open("rb") as image:
+        assert image.read(8) == b"\x89PNG\r\n\x1a\n"
 
 
 @pytest.mark.parametrize("engine", ["docker", "singularity", "apptainer"])

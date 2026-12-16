@@ -89,6 +89,9 @@ and module stub tests. Neither suite needs a container engine.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
+With R and MOSuite installed locally, run
+`MOSUITE_RUN_REAL=1 pixi run test -k test_workflow_heatmap` to download the
+test dataset and check the published heatmap PNG and RDS without stubs.
 
 #### document
 
