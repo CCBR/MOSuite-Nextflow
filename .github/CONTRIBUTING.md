@@ -87,6 +87,10 @@ The pytest suite covers the CLI, packaging, output publication, provenance,
 and resource limits. [nf-test](https://www.nf-test.com) runs the pipeline
 and module stub tests. Neither suite needs a container engine.
 
+On pull requests, CI selects affected nf-tests using `.github/include.yml`.
+Pushes to `main` or `develop` and manual CI runs execute the full suite.
+The `nf-test` job summarizes results and uploads reports and Nextflow logs.
+
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
 
