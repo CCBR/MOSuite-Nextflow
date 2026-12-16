@@ -88,16 +88,12 @@ The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
 stub output publication, provenance, and resource limits. The default checks
 do not need a container engine.
 
-Keep pipeline tests in `tests/` and module tests in the module's `tests/`
-directory, following the nf-core layout. If you change the **workflow**, run
-it with the test profile to make sure your change works as intended.
+On pull requests, CI selects affected nf-tests using `.github/include.yml`.
+Pushes to `main` or `develop` and manual CI runs execute the full suite.
+The `nf-test` job summarizes results and uploads reports and Nextflow logs.
 
-With R and MOSuite installed locally, run the heatmap module against MOSuite's
-bundled example data and verify the PNG and RDS without stubs:
-
-```sh
-MOSUITE_RUN_REAL=1 pixi run nf-test modules/local/mosuite/plot_expr_heatmap/tests/main.nf.test
-```
+If you change the **workflow**, please run the workflow with the test profile
+and make sure your new feature or bug fix works as intended.
 
 #### document
 
