@@ -1,0 +1,32 @@
+nextflow_pipeline {
+
+    name "Test expression heatmap"
+    script "../main.nf"
+    profile "test"
+
+    tag "pipeline"
+    tag "heatmap"
+
+    test("the real workflow publishes a heatmap PNG and dataset") {
+
+        if (System.getenv("MOSUITE_RUN_REAL") != "1") {
+            skip()
+        }
+
+        when {
+            params {
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            def heatmap = new File(outputDir, "plot_expr_heatmap")
+            def dataset = new File(heatmap, "moo_plot_expr_heatmap.rds")
+            def png = new File(heatmap, "figures/heatmap/expr_heatmap.png")
+            assert workflow.success
+            assert dataset.length() > 0
+            assert png.withInputStream { it.readNBytes(8).encodeHex().toString() } == "89504e470d0a1a0a"
+        }
+    }
+
+}

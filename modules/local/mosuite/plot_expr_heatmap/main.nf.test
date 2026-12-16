@@ -1,0 +1,44 @@
+nextflow_process {
+
+    name "Test Process plot_expr_heatmap"
+    script "main.nf"
+    process "plot_expr_heatmap"
+
+    tag "modules"
+    tag "plot_expr_heatmap"
+
+    test("stub emits the dataset and heatmap on separate channels") {
+
+        options "-stub"
+
+        setup {
+            java.nio.file.Files.createFile(new File(launchDir, "input.rds").toPath())
+        }
+
+        when {
+            process {
+                """
+                input[0] = file("${launchDir}/input.rds", checkIfExists: true)
+                input[1] = [
+                    'norm', 'voom', 'Group', 'Label', null, null,
+                    false, true, 500, 'None',
+                    true, 'correlation', 'average', true, false, true,
+                    false, true, false, ' ', 'low_to_high',
+                    'correlation', 'average', true, false, null, true,
+                    'Group,Replicate,Batch', false, null, null,
+                    'Default', true, -2, 2, 'Auto', 10, 4, 8, false
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.moo.size() == 1
+            assert process.out.figures.size() == 1
+            assert file(process.out.moo[0]).name == "moo_plot_expr_heatmap.rds"
+            assert file(process.out.figures[0]).toPath().endsWith("figures/heatmap/expr_heatmap.png")
+        }
+    }
+
+}

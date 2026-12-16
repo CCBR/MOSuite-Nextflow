@@ -83,14 +83,15 @@ pixi run lint-python
 pixi run lint-schema
 ```
 
-The pytest suite covers the CLI, packaging, output publication, provenance,
-and resource limits. [nf-test](https://www.nf-test.com) runs the pipeline
-and module stub tests. Neither suite needs a container engine.
+The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
+[nf-test](https://www.nf-test.com) runs the pipeline and module tests, including
+stub output publication, provenance, and resource limits. The default checks
+do not need a container engine.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
 With R and MOSuite installed locally, run
-`MOSUITE_RUN_REAL=1 pixi run test -k test_workflow_heatmap` to download the
+`MOSUITE_RUN_REAL=1 pixi run nf-test tests/heatmap.nf.test` to download the
 test dataset and check the published heatmap PNG and RDS without stubs.
 
 #### document

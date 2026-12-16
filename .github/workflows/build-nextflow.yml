@@ -29,7 +29,7 @@ jobs:
         uses: prefix-dev/setup-pixi@v0.11.3
         with:
           cache: false
-      - name: Test CLI, packaging, and complete stub workflow
+      - name: Test CLI, packaging, and profile resolution
         run: pixi run test --basetemp "$RUNNER_TEMP/mosuite-tests"
       - name: nf-test
         if: always()
@@ -51,7 +51,7 @@ jobs:
         with:
           name: nextflow-log
           include-hidden-files: true
-          path: ${{ runner.temp }}/mosuite-tests/test_workflow_stub*/.nextflow.log
+          path: .nf-test/tests/*/meta/nextflow.log
 
   build-status: # https://github.com/orgs/community/discussions/4324#discussioncomment-3477871
     runs-on: ubuntu-latest
