@@ -64,19 +64,21 @@ include { MOSUITE } from './vendor/MOSuite-Nextflow/workflows/mosuite'
 ```
 
 In the calling workflow, pass a channel of `[samplesheet, counts]` file pairs
-and nine option lists in step order: `clean_args`, `filter_args`,
+and ten option lists in step order: `clean_args`, `filter_args`,
 `normalize_args`, `batch_args`, `diff_args`, `filter_diff_args`, `heatmap_args`,
-`pca_2d_args`, and `pca_3d_args`. Use the `MOSUITE` call in the checkout's
-`main.nf` as the reference for the fields and their order. The standalone
-pipeline's parameter defaults and validation are not imported.
+`pca_2d_args`, `pca_3d_args`, and `volcano_enhanced_args`. Use the `MOSUITE`
+call in the checkout's `main.nf` as the reference for the fields and their
+order. The standalone pipeline's parameter defaults and validation are not
+imported.
 
 Use `MOSUITE.out.filter_diff_moo` to feed the final `.rds` files into downstream
 processes. Earlier steps emit their own `*_moo` channels. The expression heatmap
 is emitted as `heatmap_moo` and `heatmap_figures`. The 2D PCA plot is emitted as
 `pca_2d_figures`, and its optional interactive version as `pca_2d_html`. The
-interactive 3D PCA plot is emitted as `pca_3d_figures`. Figures are emitted
-separately as `*_figures` and may be absent. The caller decides which channels
-to publish.
+interactive 3D PCA plot is emitted as `pca_3d_figures`. The enhanced volcano
+plots are emitted as `volcano_enhanced_figures` and their data as
+`volcano_enhanced_data`. Figures are emitted separately as `*_figures` and may
+be absent. The caller decides which channels to publish.
 
 In the calling pipeline's `nextflow.config`, use
 `includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'` to load the
