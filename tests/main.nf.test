@@ -36,14 +36,18 @@ nextflow_pipeline {
                 filter_diff: "moo_filter_diff.rds",
                 plot_expr_heatmap: "moo_plot_expr_heatmap.rds",
             ]
+            def outputs = [
+                plot_pca_2d: ["figures/pca/pca_2D.png"],
+            ]
             def info = new File(outputDir, "pipeline_info")
             assert workflow.success
             assertAll(
-                { assert workflow.trace.tasks().size() == steps.size() },
+                { assert workflow.trace.tasks().size() == steps.size() + outputs.size() },
                 { assert workflow.trace.failed().isEmpty() },
                 { assert path("${outputDir}/clean_raw_counts/figures/clean/histogram.png").exists() },
                 { assert path("${outputDir}/plot_expr_heatmap/figures/heatmap/expr_heatmap.png").exists() },
                 { steps.each { step, rds -> assert path("${outputDir}/${step}/${rds}").exists() } },
+                { outputs.each { step, files -> files.each { assert path("${outputDir}/${step}/${it}").exists() } } },
                 { assert info.list().any { it ==~ /execution_report_.*\.html/ } },
                 { assert new File(info, "bco.json").isFile() },
                 { assert new File(info, "dag.html").isFile() },

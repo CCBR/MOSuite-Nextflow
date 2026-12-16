@@ -35,6 +35,10 @@ nextflow_workflow {
                     'Group,Replicate,Batch', false, null, null,
                     'Default', true, -2, 2, 'Auto', 10, 4, 8, false
                 ]
+                input[8] = [
+                    'norm', 'voom', null, null, 'Group', 'Label', 'A1:SampleA1',
+                    '#5954d6,#e1562c,#b80058', '1,2', 'top', 3, null, 3, 2, 2, false, true
+                ]
                 """
             }
         }
@@ -47,7 +51,9 @@ nextflow_workflow {
                 { assert workflow.out.clean_figures.flatten().any { file(it).name == "histogram.png" } },
                 { assert workflow.out.filter_diff_figures.isEmpty() },
                 { assert workflow.out.heatmap_moo.collect { file(it).name } == ["moo_plot_expr_heatmap.rds"] },
-                { assert workflow.out.heatmap_figures.collect { file(it).toPath().endsWith("figures/heatmap/expr_heatmap.png") } == [true] }
+                { assert workflow.out.heatmap_figures.collect { file(it).toPath().endsWith("figures/heatmap/expr_heatmap.png") } == [true] },
+                { assert workflow.out.pca_2d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_2D.png") } == [true] },
+                { assert workflow.out.pca_2d_html.collect { file(it).toPath().endsWith("figures/pca/pca_2D.html") } == [true] }
             )
         }
     }

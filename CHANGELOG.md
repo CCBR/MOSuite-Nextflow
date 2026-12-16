@@ -6,6 +6,7 @@
 
 ### New features
 
+- Plot a 2D PCA of the filtered counts after normalization, optionally with an interactive HTML version. (#24, @kelly-sovacool)
 - Run MOSuite v0.5.1 with native Linux ARM64 and AMD64 container support. (#23, @kelly-sovacool)
 - Add an expression heatmap of the most variable genes using normalized counts by default. (#16, @kelly-sovacool)
 - Run the pipeline with Apptainer by default on Biowulf or with `-profile apptainer` locally. (#18, @kelly-sovacool)

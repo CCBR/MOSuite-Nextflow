@@ -52,6 +52,23 @@ Choose columns present in your samplesheet. Under the results directory,
 `plot_expr_heatmap/moo_plot_expr_heatmap.rds` contains the unchanged input
 dataset, not just the genes shown in the plot.
 
+## 2D PCA
+
+After normalization, the pipeline plots the first two principal components of
+the filtered counts (`plot_pca_2d_count_type: filt`). To plot voom-normalized
+counts instead and also save an interactive version of the plot, add these
+settings to `params.yml`:
+
+```yaml
+plot_pca_2d_count_type: norm
+plot_pca_2d_sub_count_type: voom
+plot_pca_2d_interactive_plots: true
+```
+
+Under the results directory, `plot_pca_2d/figures/pca/pca_2D.png` contains the
+plot. With `plot_pca_2d_interactive_plots: true`,
+`plot_pca_2d/figures/pca/pca_2D.html` also contains an interactive version.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference
