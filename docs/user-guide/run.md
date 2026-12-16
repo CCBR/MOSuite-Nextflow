@@ -53,6 +53,32 @@ Nextflow options such as `-profile`, `-params-file`, `-c`, and `-work-dir`
 are forwarded unchanged. `--output` controls the launch directory;
 `--outputDir` controls published results within it (default: `results`).
 
+## Use MOSuite in another Nextflow pipeline
+
+Check out a pinned revision of MOSuite-Nextflow locally (for example as a Git
+submodule at `vendor/MOSuite-Nextflow`). The include needs the checkout, including
+its `modules/` directory, not just the workflow file.
+
+```groovy
+include { MOSUITE } from './vendor/MOSuite-Nextflow/workflows/mosuite'
+```
+
+In the calling workflow, pass a channel of `[samplesheet, counts]` file pairs
+and six option lists in step order: `clean_args`, `filter_args`, `normalize_args`,
+`batch_args`, `diff_args`, and `filter_diff_args`. Use the `MOSUITE` call in the
+checkout's `main.nf` as the reference for the fields and their order. The
+standalone pipeline's parameter defaults and validation are not imported.
+
+Use `MOSUITE.out.filter_diff_moo` to feed the final `.rds` files into downstream
+processes. Earlier steps emit their own `*_moo` channels. Figures are emitted
+separately as `*_figures` and may be absent. The caller decides which channels
+to publish.
+
+In the calling pipeline's `nextflow.config`, use
+`includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'` to load the
+pinned MOSuite image, or set `params.containers.mosuite` directly. Enable your
+container engine in the calling pipeline's configuration.
+
 ## Resources and container caches
 
 Limit per-task resources with `--max_cpus`, `--max_memory`, and `--max_time`.

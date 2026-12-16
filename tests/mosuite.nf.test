@@ -1,0 +1,44 @@
+nextflow_workflow {
+
+    name "Test MOSUITE workflow"
+    script "../workflows/mosuite.nf"
+    workflow "MOSUITE"
+    profile "ci_stub"
+
+    test("runs from explicit inputs and emits separate data and figure channels") {
+
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of([
+                    file("${projectDir}/tests/data/samplesheet.csv", checkIfExists: true),
+                    file("${projectDir}/tests/data/counts.csv", checkIfExists: true)
+                ])
+                input[1] = [true, true, true, '']
+                input[2] = ['Group', null, 8, 7, 3, true, false]
+                input[3] = ['Group', null, false, 'quantile']
+                input[4] = ['Group', 'Batch', 'Label', null]
+                input[5] = ['Group,Batch', 'Group', 'B-A,C-A,B-C', false, false, 'quantile']
+                input[6] = [
+                    'adjpval', 0.05, 'logFC', 1, 'any', 'FC,logFC,tstat,pval,adjpval',
+                    true, 0, 'none', null, null, 'none', 6, 1, 0.08, 'steelblue1,whitesmoke',
+                    true, 0.4, true, 'bar', 12
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.filter_diff_moo.collect { file(it).name } == ["moo_filter_diff.rds"] },
+                { assert workflow.out.clean_moo.collect { file(it).name } == ["moo_clean.rds"] },
+                { assert workflow.out.clean_figures.flatten().any { file(it).name == "histogram.png" } },
+                { assert workflow.out.filter_diff_figures.isEmpty() }
+            )
+        }
+    }
+
+}
