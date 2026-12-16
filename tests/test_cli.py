@@ -17,7 +17,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize(
     ("args", "expected"),
     [
-        (["--help"], "MOSuite-nxf"),
+        (["--help"], "Nextflow pipeline for differential multi-omics analysis"),
         (["--version"], "mosuite-nxf, version "),
         (["--citation"], "@misc{"),
         (["run", "--help"], "mosuite-nxf run [OPTIONS]"),
@@ -28,13 +28,20 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 def test_source_entrypoint(tmp_path, args, expected):
     """The checkout launcher works outside the repository."""
     result = subprocess.run(
-        [str(REPO / "bin/mosuite"), *args],
+        [str(REPO / "bin/mosuite-nxf"), *args],
         cwd=tmp_path,
         capture_output=True,
         text=True,
         check=True,
     )
     assert expected in result.stdout
+
+
+def test_run_help_uses_invoked_name():
+    """Use the same name in run examples and the usage line."""
+    result = CliRunner().invoke(cli, ["run", "--help"], prog_name="custom-launcher")
+    assert result.exit_code == 0, result.output
+    assert "custom-launcher run --output path/to/outdir" in result.output
 
 
 def test_import_does_not_execute_cli():

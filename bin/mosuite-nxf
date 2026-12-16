@@ -4,4 +4,4 @@
 
 TOOLDIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
-exec "${TOOLDIR}/main.py" "$@"
+CCBR_PIPELINE_PROG="${0##*/}" exec "${TOOLDIR}/main.py" "$@"

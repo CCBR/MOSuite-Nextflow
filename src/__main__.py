@@ -2,11 +2,9 @@
 Entrypoint for the MOSuite-nxf CLI.
 """
 
-import os
 import pathlib
 
 import ccbr_tools.pipeline.nextflow
-import ccbr_tools.pipeline.util
 import ccbr_tools.pkg_util
 import cffconvert.cli.cli
 import click
@@ -16,6 +14,14 @@ def repo_base(*paths: str) -> pathlib.Path:
     """Locate files in the source checkout or installed pipeline."""
     basedir = pathlib.Path(__file__).absolute().parent.parent
     return basedir.joinpath(*paths)
+
+
+MANIFEST = ccbr_tools.pipeline.nextflow.get_manifest(repo_base("nextflow.config"))
+PIPELINE_REPO = MANIFEST["name"]
+OUTPUT_HELP = (
+    "Output directory for init and run (Nextflow launchDir). "
+    "Defaults to your current working directory."
+)
 
 
 def print_citation_flag(ctx, param, value) -> None:
@@ -31,6 +37,9 @@ def print_citation_flag(ctx, param, value) -> None:
 @click.group(
     cls=ccbr_tools.pkg_util.CustomClickGroup,
     context_settings={"help_option_names": ["-h", "--help"]},
+    help=f"{MANIFEST['description']}.\n\n"
+    f"docs: {MANIFEST['homePage']}\n\n"
+    "Run a command with --help for more options.",
 )
 @click.version_option(
     ccbr_tools.pkg_util.get_version(repo_base=repo_base),
@@ -48,12 +57,7 @@ def print_citation_flag(ctx, param, value) -> None:
     help="Print the citation in bibtex format and exit.",
 )
 def cli() -> None:
-    """MOSuite-nxf: differential multi-omics analysis in Nextflow.
-
-    docs: https://ccbr.github.io/MOSuite-Nextflow
-
-    For more options, run:
-    mosuite-nxf [command] --help"""
+    """Group the MOSuite commands."""
 
 
 help_msg_extra = """
@@ -66,17 +70,26 @@ Nextflow options:
 \b
 EXAMPLES:
 Execute with slurm:
-  mosuite-nxf run --output path/to/outdir --mode slurm
+  {command} --output path/to/outdir --mode slurm
 Preview the processes that will run:
-  mosuite-nxf run --output path/to/outdir --mode local -preview
+  {command} --output path/to/outdir --mode local -preview
 Add nextflow args (anything supported by `nextflow run`):
-  mosuite-nxf run --output path/to/outdir --mode slurm -profile test
-  mosuite-nxf run --output path/to/outdir --mode slurm -profile test -params-file assets/params.yml
+  {command} --output path/to/outdir --mode slurm -profile test
+  {command} --output path/to/outdir --mode slurm -profile test -params-file assets/params.yml
 """
 
 
+class RunCommand(click.Command):
+    """Render examples with the command name used for this invocation."""
+
+    def format_epilog(self, ctx: click.Context, formatter: click.HelpFormatter) -> None:
+        """Render the run examples in the help epilog."""
+        formatter.write_paragraph()
+        formatter.write_text(help_msg_extra.format(command=ctx.command_path))
+
+
 @click.command(
-    epilog=help_msg_extra,
+    cls=RunCommand,
     context_settings={
         "help_option_names": ["-h", "--help"],
         "ignore_unknown_options": True,
@@ -85,7 +98,7 @@ Add nextflow args (anything supported by `nextflow run`):
 @click.option(
     "--main",
     "main_path",
-    help="Path to the mosuite-nxf main.nf file or the GitHub repo (CCBR/MOSuite-Nextflow). Defaults to the version installed in the $PATH.",
+    help=f"Path to main.nf or the pipeline repository ({PIPELINE_REPO}). Defaults to the installed workflow.",
     type=str,
     default=repo_base("main.nf"),
     show_default=True,
@@ -93,7 +106,7 @@ Add nextflow args (anything supported by `nextflow run`):
 )
 @click.option(
     "--output",
-    help="Output directory path for mosuite-nxf init & run. Equivalent to Nextflow launchDir. Defaults to your current working directory.",
+    help=OUTPUT_HELP,
     type=click.Path(file_okay=False, dir_okay=True, writable=True),
     default=lambda: str(pathlib.Path.cwd()),
     show_default=False,
@@ -131,8 +144,8 @@ def run(
 
     docs: https://ccbr.github.io/MOSuite-Nextflow
     """
-    if main_path != "CCBR/MOSuite-Nextflow":
-        if not os.path.isfile(main_path):
+    if main_path != PIPELINE_REPO:
+        if not pathlib.Path(main_path).is_file():
             raise click.BadParameter(
                 f"Path to the mosuite-nxf main.nf file not found: {main_path}",
                 param_hint="--main",
@@ -158,7 +171,7 @@ def run(
 @click.command()
 @click.option(
     "--output",
-    help="Output directory path for mosuite-nxf init & run. Equivalent to Nextflow launchDir. Defaults to your current working directory.",
+    help=OUTPUT_HELP,
     type=click.Path(file_okay=False, dir_okay=True, writable=True),
     default=lambda: str(pathlib.Path.cwd()),
     show_default=False,
@@ -166,10 +179,9 @@ def run(
 def init(output: str) -> None:
     """Initialize the working directory by copying the system default config files"""
     output_dir = pathlib.Path(output).expanduser().resolve()
-    ccbr_tools.pkg_util.msg_box(f"Initializing MOSuite-nxf in {output_dir}")
-    (output_dir / "log/").mkdir(parents=True, exist_ok=True)
-    paths = ("nextflow.config", "conf/", "assets/")
-    ccbr_tools.pipeline.util.copy_config(paths, repo_base=repo_base, outdir=output_dir)
+    ccbr_tools.pipeline.nextflow.init(
+        output_dir, repo_base=repo_base, pipeline_name="MOSuite-nxf"
+    )
 
 
 @click.command()
@@ -202,9 +214,9 @@ cli.add_command(init)
 cli.add_command(cite)
 
 
-def main() -> None:
+def main(prog_name: str = "mosuite-nxf") -> None:
     """Run the command-line interface."""
-    cli(prog_name="mosuite-nxf")
+    cli(prog_name=prog_name)
 
 
 if __name__ == "__main__":
