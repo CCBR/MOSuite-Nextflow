@@ -2,16 +2,15 @@
 
 ### API-breaking changes
 
-- change 1
-- example 2
+- The MOSuite container image is now set with `params.containers.mosuite` in `conf/containers.config`, replacing `params.container`. (#18, @kelly-sovacool)
 
 ### New features
 
-- new feat 1
-
-### Bug fixes
-
-- description of bug fixed
+- Run the pipeline with Apptainer by default on Biowulf or with `-profile apptainer` locally. (#18, @kelly-sovacool)
+- List or pre-cache workflow images with `mosuite-nxf cache` and select a writable cache for runs with `--sif_cache`. (#18, @kelly-sovacool)
+- Use Pixi to manage Python, Nextflow, nf-test, and docs environments, and align resource limits and output publishing with current CCBR Nextflow pipelines. (#18, @kelly-sovacool)
+- Add nf-test pipeline and module stub tests. (#18, @kelly-sovacool)
+- Add a pipeline parameters page generated from `nextflow_schema.json` and versioned documentation. (#18, @kelly-sovacool)
 
 ## MOSuite-nxf v0.1.0
 

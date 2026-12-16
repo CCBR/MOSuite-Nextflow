@@ -1,5 +1,5 @@
 process diff_counts {
-	container "${params.container}"
+	container "${params.containers.mosuite}"
 
 	input:
 	path(moo)
@@ -35,5 +35,10 @@ process diff_counts {
 		)
 
 	readr::write_rds(moo, "moo_diff.rds")
+	"""
+
+	stub:
+	"""
+	touch moo_diff.rds
 	"""
 }

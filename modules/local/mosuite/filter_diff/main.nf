@@ -1,5 +1,5 @@
 process filter_diff {
-	container "${params.container}"
+	container "${params.containers.mosuite}"
 
 	input:
 	path(moo)
@@ -51,5 +51,10 @@ process filter_diff {
 		)
 
 	readr::write_rds(moo, "moo_filter_diff.rds")
+	"""
+
+	stub:
+	"""
+	touch moo_filter_diff.rds
 	"""
 }
