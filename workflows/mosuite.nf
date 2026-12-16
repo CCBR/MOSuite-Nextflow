@@ -8,6 +8,7 @@ include { filter_diff } from '../modules/local/mosuite/filter_diff/'
 include { plot_expr_heatmap } from '../modules/local/mosuite/plot_expr_heatmap/'
 include { plot_pca_2d } from '../modules/local/mosuite/plot_pca_2d/'
 include { plot_pca_3d } from '../modules/local/mosuite/plot_pca_3d/'
+include { plot_volcano_enhanced } from '../modules/local/mosuite/plot_volcano_enhanced/'
 
 workflow MOSUITE {
     take:
@@ -21,6 +22,7 @@ workflow MOSUITE {
     heatmap_args
     pca_2d_args
     pca_3d_args
+    volcano_enhanced_args
 
     main:
     create_multiOmicDataSet_from_files(ch_input)
@@ -33,6 +35,7 @@ workflow MOSUITE {
     plot_expr_heatmap(filter_diff.out.moo, heatmap_args)
     plot_pca_2d(normalize_counts.out.moo, pca_2d_args)
     plot_pca_3d(normalize_counts.out.moo, pca_3d_args)
+    plot_volcano_enhanced(filter_diff.out.moo, volcano_enhanced_args)
 
     emit:
     create_moo = create_multiOmicDataSet_from_files.out.moo
@@ -53,4 +56,6 @@ workflow MOSUITE {
     pca_2d_figures = plot_pca_2d.out.figures
     pca_2d_html = plot_pca_2d.out.html
     pca_3d_figures = plot_pca_3d.out.figures
+    volcano_enhanced_data = plot_volcano_enhanced.out.data
+    volcano_enhanced_figures = plot_volcano_enhanced.out.figures
 }

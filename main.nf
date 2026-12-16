@@ -170,6 +170,44 @@ workflow {
             params.plot_pca_3d_label_font_size,
             params.plot_pca_3d_color_values,
             params.plot_pca_3d_plot_title
+        ],
+        [
+            params.plot_volcano_enhanced_feature_id_colname,
+            params.plot_volcano_enhanced_change_colname,
+            params.plot_volcano_enhanced_signif_colname,
+            params.plot_volcano_enhanced_signif_threshold,
+            params.plot_volcano_enhanced_change_threshold,
+            params.plot_volcano_enhanced_value_to_sort_the_output_dataset,
+            params.plot_volcano_enhanced_num_features_to_label,
+            params.plot_volcano_enhanced_label_features,
+            params.plot_volcano_enhanced_custom_gene_list,
+            params.plot_volcano_enhanced_label_significant_features_only,
+            params.plot_volcano_enhanced_label_font_size,
+            params.plot_volcano_enhanced_draw_connectors,
+            params.plot_volcano_enhanced_change_sig_name,
+            params.plot_volcano_enhanced_change_lfc_name,
+            params.plot_volcano_enhanced_title,
+            params.plot_volcano_enhanced_title_font_size,
+            params.plot_volcano_enhanced_use_custom_lab,
+            params.plot_volcano_enhanced_use_default_x_axis_limit,
+            params.plot_volcano_enhanced_x_axis_limit,
+            params.plot_volcano_enhanced_use_default_y_axis_limit,
+            params.plot_volcano_enhanced_y_axis_limit,
+            params.plot_volcano_enhanced_axis_lab_size,
+            params.plot_volcano_enhanced_axis_tick_lab_size,
+            params.plot_volcano_enhanced_point_size,
+            params.plot_volcano_enhanced_default_label_color,
+            params.plot_volcano_enhanced_custom_label_color,
+            params.plot_volcano_enhanced_color_of_signif_threshold_line,
+            params.plot_volcano_enhanced_color_of_non_significant_features,
+            params.plot_volcano_enhanced_color_of_logfold_change_threshold_line,
+            params.plot_volcano_enhanced_color_of_features_meeting_only_signif_threshold,
+            params.plot_volcano_enhanced_color_for_features_meeting_pvalue_and_foldchange_thresholds,
+            params.plot_volcano_enhanced_image_width,
+            params.plot_volcano_enhanced_image_height,
+            params.plot_volcano_enhanced_dpi,
+            params.plot_volcano_enhanced_interactive_plots,
+            params.plot_volcano_enhanced_plot_filename
         ]
     )
 
@@ -184,6 +222,7 @@ workflow {
         plot_expr_heatmap = MOSUITE.out.heatmap_moo.mix(MOSUITE.out.heatmap_figures)
         plot_pca_2d = MOSUITE.out.pca_2d_figures.mix(MOSUITE.out.pca_2d_html)
         plot_pca_3d = MOSUITE.out.pca_3d_figures
+        plot_volcano_enhanced = MOSUITE.out.volcano_enhanced_data.mix(MOSUITE.out.volcano_enhanced_figures)
 }
 
 output {
@@ -197,4 +236,5 @@ output {
     plot_expr_heatmap { path 'plot_expr_heatmap' }
     plot_pca_2d { path 'plot_pca_2d' }
     plot_pca_3d { path 'plot_pca_3d' }
+    plot_volcano_enhanced { path 'plot_volcano_enhanced' }
 }
