@@ -1,0 +1,19 @@
+# Shared test and CI configuration affects the entire nf-test suite.
+".":
+  - .github/include.yml
+  - .github/workflows/build-nextflow.yml
+  - nf-test.config
+  - nextflow.config
+  - pyproject.toml
+  - tests/nextflow.config
+
+# Test the pipeline when any Nextflow source changes, even for modules
+# without a standalone nf-test case.
+tests:
+  - "*.nf"
+  - assets/*
+  - bin/*
+  - conf/*
+  - lib/*
+  - nextflow_schema.json
+  - tests/data/*
