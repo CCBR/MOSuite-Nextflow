@@ -100,6 +100,25 @@ Under the results directory, `plot_volcano_enhanced/figures/diff/` contains
 one `volcano_enhanced_<contrast>.png` per contrast, and
 `plot_volcano_enhanced/volcano_enhanced_data.csv` contains the plotted values.
 
+## Volcano summary
+
+After differential filtering, the pipeline combines the volcano plots of all
+contrasts into one figure and lists the features that pass the significance
+(`plot_volcano_summary_signif_threshold: 0.05`) and fold change
+(`plot_volcano_summary_change_threshold: 1`) thresholds. To use stricter
+thresholds or stack the panels, add these settings to `params.yml`:
+
+```yaml
+plot_volcano_summary_signif_threshold: 0.01
+plot_volcano_summary_change_threshold: 2
+plot_volcano_summary_use_default_grid_layout: false
+plot_volcano_summary_number_of_rows_in_grid_layout: 3
+```
+
+Under the results directory, `plot_volcano_summary/figures/diff/volcano_summary.png`
+contains the plot and `plot_volcano_summary/volcano_summary_data.csv` contains
+the significant features of each contrast.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference
