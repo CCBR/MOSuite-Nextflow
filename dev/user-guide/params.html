@@ -454,6 +454,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#how-to-set-pipeline-parameters" id="toc-how-to-set-pipeline-parameters" class="nav-link active" data-scroll-target="#how-to-set-pipeline-parameters">How to set pipeline parameters</a>
   <ul class="collapse">
+  <li><a href="#expression-heatmap" id="toc-expression-heatmap" class="nav-link" data-scroll-target="#expression-heatmap">Expression heatmap</a>
+  <ul class="collapse">
   <li><a href="#inputoutput-options" id="toc-inputoutput-options" class="nav-link" data-scroll-target="#inputoutput-options">Input/output options</a></li>
   <li><a href="#clean-raw-counts" id="toc-clean-raw-counts" class="nav-link" data-scroll-target="#clean-raw-counts">Clean raw counts</a></li>
   <li><a href="#filter-counts" id="toc-filter-counts" class="nav-link" data-scroll-target="#filter-counts">Filter counts</a></li>
@@ -461,7 +463,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#batch-correct-counts" id="toc-batch-correct-counts" class="nav-link" data-scroll-target="#batch-correct-counts">Batch correct counts</a></li>
   <li><a href="#differential-counts" id="toc-differential-counts" class="nav-link" data-scroll-target="#differential-counts">Differential counts</a></li>
   <li><a href="#filter-differential" id="toc-filter-differential" class="nav-link" data-scroll-target="#filter-differential">Filter differential</a></li>
+  <li><a href="#plot-expression-heatmap" id="toc-plot-expression-heatmap" class="nav-link" data-scroll-target="#plot-expression-heatmap">Plot expression heatmap</a></li>
   <li><a href="#developer-options" id="toc-developer-options" class="nav-link" data-scroll-target="#developer-options">Developer options</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/params.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/params.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -505,6 +509,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You can then use these parameters with the <code>-params-file</code> option:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> run <span class="at">--output</span> /data/<span class="va">$USER</span>/mosuite_project <span class="dt">\</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-params-file</span> params.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="expression-heatmap" class="level2">
+<h2 class="anchored" data-anchor-id="expression-heatmap">Expression heatmap</h2>
+<p>After differential filtering, the pipeline plots the 500 most variable genes using voom-normalized counts (<code>plot_expr_heatmap_count_type: norm</code> and <code>plot_expr_heatmap_sub_count_type: voom</code>). To plot fewer genes or annotate samples with different metadata columns, add these settings to <code>params.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_expr_heatmap_top_genes_by_variance_to_include</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_expr_heatmap_group_columns</span><span class="kw">:</span><span class="at"> Group,Batch</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Choose columns present in your samplesheet. Under the results directory, <code>plot_expr_heatmap/figures/heatmap/expr_heatmap.png</code> contains the plot and <code>plot_expr_heatmap/moo_plot_expr_heatmap.rds</code> contains the unchanged input dataset, not just the genes shown in the plot.</p>
 <p>This reference is generated from <a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/nextflow_schema.json"><code>nextflow_schema.json</code></a>. Edit parameter descriptions there.</p>
 <p>Nextflow pipeline for differential multi-omics analysis</p>
 <section id="inputoutput-options" class="level3">
@@ -672,7 +682,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>filter_label_colname</code></td>
 <td></td>
 <td><code>string</code></td>
-<td></td>
+<td><code>Label</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -745,7 +755,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>norm_label_colname</code></td>
 <td></td>
 <td><code>string</code></td>
-<td></td>
+<td><code>Label</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -802,7 +812,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>batch_label_colname</code></td>
 <td></td>
 <td><code>string</code></td>
-<td></td>
+<td><code>Label</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -1075,6 +1085,352 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
+<section id="plot-expression-heatmap" class="level3">
+<h3 class="anchored" data-anchor-id="plot-expression-heatmap">Plot expression heatmap</h3>
+<p>Select expression counts, genes, and sample annotations for the heatmap.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot_expr_heatmap_count_type</code></td>
+<td>Type of counts to plot. Must be a name in the counts slot of the multiOmicDataSet.</td>
+<td><code>string</code></td>
+<td><code>norm</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_sub_count_type</code></td>
+<td>Sub count type within <code>count_type</code>, used when <code>count_type</code> is a list (e.g.&nbsp;<code>voom</code> within <code>norm</code>).</td>
+<td><code>string</code></td>
+<td><code>voom</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_group_colname</code></td>
+<td>Sample grouping column. Defaults to <code>filter_group_colname</code>.</td>
+<td><code>string</code></td>
+<td><code>Group</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_label_colname</code></td>
+<td>Sample label column. Defaults to <code>filter_label_colname</code>.</td>
+<td><code>string</code></td>
+<td><code>Label</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_samples_to_include</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_color_values</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_include_all_genes</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_filter_top_genes_by_variance</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_top_genes_by_variance_to_include</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>500</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_specific_genes_to_include_in_heatmap</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>None</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_cluster_genes</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_gene_distance_metric</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>correlation</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_gene_clustering_method</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>average</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_display_gene_dendrograms</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_display_gene_names</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_center_and_rescale_expression</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_cluster_samples</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_arrange_sample_columns</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_order_by_gene_expression</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_gene_to_order_columns</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code></code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_gene_expression_order</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>low_to_high</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_smpl_distance_metric</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>correlation</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_smpl_clustering_method</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>average</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_display_smpl_dendrograms</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_reorder_dendrogram</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_reorder_dendrogram_order</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_display_sample_names</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_group_columns</code></td>
+<td>Comma-separated metadata columns to annotate the samples.</td>
+<td><code>string</code></td>
+<td><code>Group,Replicate,Batch</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_assign_group_colors</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_assign_color_to_sample_groups</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_group_colors</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>#5954d6,#e1562c,#b80058,#00c6f8,#d163e6,#00a76c,#ff9287,#008cf9,#006e00,#796880,#FFA500,#878500</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_heatmap_color_scheme</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>Default</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_autoscale_heatmap_color</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_set_min_heatmap_color</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>-2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_set_max_heatmap_color</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_aspect_ratio</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>Auto</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_legend_font_size</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_gene_name_font_size</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>4</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_sample_name_font_size</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>8</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_display_numbers</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="developer-options" class="level3">
 <h3 class="anchored" data-anchor-id="developer-options">Developer options</h3>
 <table class="caption-top table">
@@ -1157,6 +1513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 
 
+</section>
 </section>
 </section>
 
