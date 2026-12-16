@@ -119,6 +119,25 @@ Under the results directory, `plot_volcano_summary/figures/diff/volcano_summary.
 contains the plot and `plot_volcano_summary/volcano_summary_data.csv` contains
 the significant features of each contrast.
 
+## Venn diagram
+
+The pipeline draws a Venn diagram of the significant features shared between
+contrasts. It reads the volcano summary table, so it uses the same thresholds
+as the volcano summary (`plot_volcano_summary_signif_threshold` and
+`plot_volcano_summary_change_threshold`). To compare only some contrasts or
+show percentages, add these settings to `params.yml`:
+
+```yaml
+plot_venn_diagram_select_contrasts: B-A,C-A
+plot_venn_diagram_venn_numbers_format: raw-percent
+```
+
+`plot_venn_diagram_plot_type: Intersection plot` currently fails in MOSuite
+v0.5.1 because the plot cannot be saved, so keep the default `Venn diagram`.
+Under the results directory, `plot_venn_diagram/figures/diff/venn_diagram.png`
+contains the plot and `plot_venn_diagram/venn_diagram_data.csv` lists the
+features in each intersection.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference

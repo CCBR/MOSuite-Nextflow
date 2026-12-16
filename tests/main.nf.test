@@ -41,6 +41,7 @@ nextflow_pipeline {
                 plot_pca_3d: ["figures/pca/pca_3D.html"],
                 plot_volcano_enhanced: ["volcano_enhanced_data.csv", "figures/diff/volcano_enhanced.png"],
                 plot_volcano_summary: ["volcano_summary_data.csv", "figures/diff/volcano_summary.png"],
+                plot_venn_diagram: ["venn_diagram_data.csv", "figures/diff/venn_diagram.png"],
             ]
             def info = new File(outputDir, "pipeline_info")
             assert workflow.success
