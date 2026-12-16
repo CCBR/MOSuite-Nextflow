@@ -51,6 +51,15 @@ nextflow_workflow {
                     'forestgreen', 'royalblue', 'red2', 10, 10, 300,
                     false, 'volcano_enhanced.png'
                 ]
+                input[11] = [
+                    null, null, null, 0.05, 1.0, 't-statistic', 30,
+                    false, '', true, 'black', 'green3', 4, false,
+                    'p-value', 'log2FC', 'Volcano Plots', 24, false,
+                    'blue', 'black', 'red', 'lightgoldenrod2', 'red',
+                    true, 5, true, 10, 2, 24, 16,
+                    'FC,logFC,tstat,pval,adjpval', 10, 10, 300, true, 1,
+                    'volcano_summary.png'
+                ]
                 """
             }
         }
@@ -68,7 +77,9 @@ nextflow_workflow {
                 { assert workflow.out.pca_2d_html.collect { file(it).toPath().endsWith("figures/pca/pca_2D.html") } == [true] },
                 { assert workflow.out.pca_3d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_3D.html") } == [true] },
                 { assert workflow.out.volcano_enhanced_data.collect { file(it).name } == ["volcano_enhanced_data.csv"] },
-                { assert workflow.out.volcano_enhanced_figures.flatten().collect { file(it).toPath().endsWith("figures/diff/volcano_enhanced.png") } == [true] }
+                { assert workflow.out.volcano_enhanced_figures.flatten().collect { file(it).toPath().endsWith("figures/diff/volcano_enhanced.png") } == [true] },
+                { assert workflow.out.volcano_summary_data.collect { file(it).name } == ["volcano_summary_data.csv"] },
+                { assert workflow.out.volcano_summary_figures.collect { file(it).toPath().endsWith("figures/diff/volcano_summary.png") } == [true] }
             )
         }
     }
