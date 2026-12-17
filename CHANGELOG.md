@@ -6,6 +6,7 @@
 
 ### New features
 
+- Plot an enhanced volcano plot for each contrast after differential filtering. (#26, @kelly-sovacool)
 - Plot an interactive 3D PCA of the filtered counts after normalization. (#25, @kelly-sovacool)
 - Plot a 2D PCA of the filtered counts after normalization, optionally with an interactive HTML version. (#24, @kelly-sovacool)
 - Run MOSuite v0.5.1 with native Linux ARM64 and AMD64 container support. (#23, @kelly-sovacool)
