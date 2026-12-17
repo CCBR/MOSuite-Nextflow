@@ -7,6 +7,7 @@ include { diff_counts } from '../modules/local/mosuite/diff_counts/'
 include { filter_diff } from '../modules/local/mosuite/filter_diff/'
 include { plot_expr_heatmap } from '../modules/local/mosuite/plot_expr_heatmap/'
 include { plot_pca_2d } from '../modules/local/mosuite/plot_pca_2d/'
+include { plot_pca_3d } from '../modules/local/mosuite/plot_pca_3d/'
 
 workflow MOSUITE {
     take:
@@ -19,6 +20,7 @@ workflow MOSUITE {
     filter_diff_args
     heatmap_args
     pca_2d_args
+    pca_3d_args
 
     main:
     create_multiOmicDataSet_from_files(ch_input)
@@ -30,6 +32,7 @@ workflow MOSUITE {
     filter_diff(diff_counts.out.moo, filter_diff_args)
     plot_expr_heatmap(filter_diff.out.moo, heatmap_args)
     plot_pca_2d(normalize_counts.out.moo, pca_2d_args)
+    plot_pca_3d(normalize_counts.out.moo, pca_3d_args)
 
     emit:
     create_moo = create_multiOmicDataSet_from_files.out.moo
@@ -49,4 +52,5 @@ workflow MOSUITE {
     heatmap_figures = plot_expr_heatmap.out.figures
     pca_2d_figures = plot_pca_2d.out.figures
     pca_2d_html = plot_pca_2d.out.html
+    pca_3d_figures = plot_pca_3d.out.figures
 }
