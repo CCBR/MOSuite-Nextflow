@@ -6,6 +6,7 @@
 
 ### New features
 
+- Run MOSuite v0.5.1 with native Linux ARM64 and AMD64 container support. (#23, @kelly-sovacool)
 - Add an expression heatmap of the most variable genes using normalized counts by default. (#16, @kelly-sovacool)
 - Run the pipeline with Apptainer by default on Biowulf or with `-profile apptainer` locally. (#18, @kelly-sovacool)
 - List or pre-cache workflow images with `mosuite-nxf cache` and select a writable cache for runs with `--sif_cache`. (#18, @kelly-sovacool)
