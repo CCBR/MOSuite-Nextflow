@@ -1,0 +1,70 @@
+nextflow_process {
+
+    name "Test Process plot_venn_diagram"
+    script "../main.nf"
+    process "plot_venn_diagram"
+
+    tag "modules"
+    tag "plot_venn_diagram"
+
+    [true, false].each { stub ->
+        test(stub ? "stub emits the venn data and figure" : "renders a real PNG and writes the venn data") {
+
+            if (stub) {
+                options "-stub"
+            } else if (System.getenv("MOSUITE_RUN_REAL") != "1") {
+                skip()
+            }
+
+            setup {
+                def input = new File(launchDir, "volcano_summary_data.csv")
+                if (stub) {
+                    java.nio.file.Files.createFile(input.toPath())
+                } else {
+                    def fixture = """
+                        library(MOSuite)
+                        summary_dat <- plot_volcano_summary(
+                            as.data.frame(nidap_deg_analysis),
+                            save_plots = FALSE,
+                            print_plots = FALSE
+                        )
+                        readr::write_csv(summary_dat, commandArgs(trailingOnly = TRUE)[1])
+                    """
+                    def command = new ProcessBuilder("Rscript", "-e", fixture, input.absolutePath)
+                    assert command.inheritIO().start().waitFor() == 0 : "Could not create the MOSuite volcano summary fixture"
+                }
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = file("${launchDir}/volcano_summary_data.csv", checkIfExists: true)
+                    input[1] = [
+                        null, 'Contrast', null, 'Venn diagram', null,
+                        true, 'raw', 2,
+                        'darkgoldenrod2,darkolivegreen2,mediumpurple3,darkorange2,lightgreen',
+                        0.2, 'fill colors', 3, null, null, 6, 0,
+                        'degree', false, 'steelblue4', 2.2, 0.7, 0.7,
+                        'all intersections', 4000, 3000, 300, 'venn_diagram.png'
+                    ]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.data.size() == 1
+                assert process.out.figures.size() == 1
+                def csv = file(process.out.data[0])
+                def png = file(process.out.figures[0])
+                assert csv.name == "venn_diagram_data.csv"
+                assert png.toPath().endsWith("figures/diff/venn_diagram.png")
+                if (!stub) {
+                    assert csv.readLines().size() > 1
+                    assert png.withInputStream { it.readNBytes(8).encodeHex().toString() } == "89504e470d0a1a0a"
+                }
+            }
+        }
+    }
+
+}
