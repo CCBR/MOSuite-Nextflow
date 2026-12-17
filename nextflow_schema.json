@@ -1115,6 +1115,18 @@
                 }
             }
         },
+        "write_multiomicdataset_properties": {
+            "title": "Write multiOmicDataSet properties",
+            "type": "object",
+            "description": "Export the final multiOmicDataSet as plain-text tables.",
+            "properties": {
+                "moo_properties_output_dir": {
+                    "type": "string",
+                    "default": "moo-properties",
+                    "description": "Name of the directory for the exported sample metadata, feature annotation, counts, and analyses tables."
+                }
+            }
+        },
         "developer_options": {
             "title": "Developer options",
             "type": "object",
@@ -1195,6 +1207,9 @@
         },
         {
             "$ref": "#/$defs/plot_venn_diagram"
+        },
+        {
+            "$ref": "#/$defs/write_multiomicdataset_properties"
         },
         {
             "$ref": "#/$defs/developer_options"

@@ -277,7 +277,8 @@ workflow {
             params.plot_venn_diagram_image_height,
             params.plot_venn_diagram_dpi,
             params.plot_venn_diagram_plot_filename
-        ]
+        ],
+        params.moo_properties_output_dir
     )
 
     publish:
@@ -294,6 +295,7 @@ workflow {
         plot_volcano_enhanced = MOSUITE.out.volcano_enhanced_data.mix(MOSUITE.out.volcano_enhanced_figures)
         plot_volcano_summary = MOSUITE.out.volcano_summary_data.mix(MOSUITE.out.volcano_summary_figures)
         plot_venn_diagram = MOSUITE.out.venn_data.mix(MOSUITE.out.venn_figures)
+        write_multiomicdataset_properties = MOSUITE.out.moo_properties
 }
 
 output {
@@ -310,4 +312,5 @@ output {
     plot_volcano_enhanced { path 'plot_volcano_enhanced' }
     plot_volcano_summary { path 'plot_volcano_summary' }
     plot_venn_diagram { path 'plot_venn_diagram' }
+    write_multiomicdataset_properties { path 'write_multiomicdataset_properties' }
 }
