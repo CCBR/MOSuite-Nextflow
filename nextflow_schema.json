@@ -446,6 +446,93 @@
                 }
             }
         },
+        "plot_pca_2d": {
+            "title": "Plot 2D PCA",
+            "type": "object",
+            "description": "Select counts, principal components, and labels for the 2D PCA plot.",
+            "properties": {
+                "plot_pca_2d_count_type": {
+                    "type": "string",
+                    "default": "filt",
+                    "description": "Type of counts to plot. Must be a name in the counts slot of the multiOmicDataSet."
+                },
+                "plot_pca_2d_sub_count_type": {
+                    "type": "string",
+                    "description": "Sub count type within `count_type`, used when `count_type` is a list (e.g. `voom` within `norm`)."
+                },
+                "plot_pca_2d_sample_id_colname": {
+                    "type": "string",
+                    "description": "Column name for sample IDs. Uses the first sample metadata column when unset."
+                },
+                "plot_pca_2d_feature_id_colname": {
+                    "type": "string",
+                    "description": "Column name for feature IDs. Uses the first counts column when unset."
+                },
+                "plot_pca_2d_group_colname": {
+                    "type": "string",
+                    "default": "Group",
+                    "description": "Column name for sample groups. Defaults to `filter_group_colname`."
+                },
+                "plot_pca_2d_label_colname": {
+                    "type": "string",
+                    "default": "Label",
+                    "description": "Column name for sample labels. Defaults to `filter_label_colname`."
+                },
+                "plot_pca_2d_samples_to_rename": {
+                    "type": "string",
+                    "description": "Samples to rename in format old:new,old2:new2."
+                },
+                "plot_pca_2d_color_values": {
+                    "type": "string",
+                    "default": "#5954d6,#e1562c,#b80058,#00c6f8,#d163e6,#00a76c,#ff9287,#008cf9,#006e00,#796880,#FFA500,#878500",
+                    "description": "Comma-separated group colors. Defaults to the MOSuite palette. Extra group colors are generated when needed."
+                },
+                "plot_pca_2d_principal_components": {
+                    "type": "string",
+                    "default": "1,2",
+                    "description": "Principal components to plot (comma-separated)."
+                },
+                "plot_pca_2d_legend_position": {
+                    "type": "string",
+                    "default": "top",
+                    "description": "Position of the legend."
+                },
+                "plot_pca_2d_point_size": {
+                    "type": "number",
+                    "default": 3,
+                    "description": "Size of points in the plot."
+                },
+                "plot_pca_2d_legend_font_size": {
+                    "type": "number",
+                    "description": "Font size for legend text. Scaled automatically when unset."
+                },
+                "plot_pca_2d_label_font_size": {
+                    "type": "number",
+                    "default": 3,
+                    "description": "Font size for sample labels."
+                },
+                "plot_pca_2d_label_offset_x_": {
+                    "type": "number",
+                    "default": 2,
+                    "description": "X-axis offset for sample labels."
+                },
+                "plot_pca_2d_label_offset_y_": {
+                    "type": "number",
+                    "default": 2,
+                    "description": "Y-axis offset for sample labels."
+                },
+                "plot_pca_2d_log_transform": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Log-transform counts before PCA."
+                },
+                "plot_pca_2d_interactive_plots": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Also save an interactive plot as `pca_2D.html`."
+                }
+            }
+        },
         "developer_options": {
             "title": "Developer options",
             "type": "object",
@@ -511,6 +598,9 @@
         },
         {
             "$ref": "#/$defs/plot_expr_heatmap"
+        },
+        {
+            "$ref": "#/$defs/plot_pca_2d"
         },
         {
             "$ref": "#/$defs/developer_options"
