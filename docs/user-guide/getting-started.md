@@ -1,9 +1,11 @@
 # Getting started
 
-MOSuite-Nextflow takes a sample metadata table and a count matrix, not raw
-sequencing reads. [MOSuite](https://github.com/CCBR/MOSuite) cleans and filters
-the counts, normalizes them, corrects for batch effects, runs differential
-analysis, and filters the results.
+MOSuite-Nextflow takes a sample metadata table and a count matrix. If you're
+starting with raw sequencing reads, generate a count matrix first (such as
+with a CCBR pipeline).
+[MOSuite](https://github.com/CCBR/MOSuite) cleans and filters the counts,
+normalizes them, corrects for batch effects, runs differential analysis, and
+filters the results.
 
 ## Prerequisites
 
