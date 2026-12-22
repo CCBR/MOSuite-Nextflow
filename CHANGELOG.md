@@ -2,6 +2,7 @@
 
 ### API-breaking changes
 
+- Use `--sif-cache` instead of `--sif_cache` with `mosuite-nxf cache`. (#33, @kelly-sovacool)
 - The MOSuite container image is now set with `params.containers.mosuite` in `conf/containers.config`, replacing `params.container`. (#18, @kelly-sovacool)
 
 ### New features

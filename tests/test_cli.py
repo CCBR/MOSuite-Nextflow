@@ -5,6 +5,7 @@ import os
 import pathlib
 import subprocess
 import sys
+from unittest.mock import Mock
 
 import pytest
 from click.testing import CliRunner
@@ -43,6 +44,20 @@ def test_run_help_uses_invoked_name():
     result = CliRunner().invoke(cli, ["run", "--help"], prog_name="custom-launcher")
     assert result.exit_code == 0, result.output
     assert "custom-launcher run --output path/to/outdir" in result.output
+
+
+def test_cache_rejects_underscore_option(monkeypatch, tmp_path):
+    cache_images = Mock(return_value=[])
+    monkeypatch.setattr(
+        "src.__main__.ccbr_tools.pipeline.nextflow.cache_images", cache_images
+    )
+
+    result = CliRunner().invoke(cli, ["cache", "--sif_cache", str(tmp_path)])
+
+    assert result.exit_code == 2
+    assert "No such option" in result.output
+    assert "--sif_cache" in result.output
+    cache_images.assert_not_called()
 
 
 def test_cache_reports_failure(fake_nextflow, monkeypatch):
