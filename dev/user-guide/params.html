@@ -457,7 +457,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#expression-heatmap" id="toc-expression-heatmap" class="nav-link" data-scroll-target="#expression-heatmap">Expression heatmap</a></li>
   <li><a href="#d-pca" id="toc-d-pca" class="nav-link" data-scroll-target="#d-pca">2D PCA</a></li>
   <li><a href="#d-pca-1" id="toc-d-pca-1" class="nav-link" data-scroll-target="#d-pca-1">3D PCA</a></li>
-  <li><a href="#enhanced-volcano-plots" id="toc-enhanced-volcano-plots" class="nav-link" data-scroll-target="#enhanced-volcano-plots">Enhanced volcano plots</a>
+  <li><a href="#enhanced-volcano-plots" id="toc-enhanced-volcano-plots" class="nav-link" data-scroll-target="#enhanced-volcano-plots">Enhanced volcano plots</a></li>
+  <li><a href="#volcano-summary" id="toc-volcano-summary" class="nav-link" data-scroll-target="#volcano-summary">Volcano summary</a></li>
+  <li><a href="#venn-diagram" id="toc-venn-diagram" class="nav-link" data-scroll-target="#venn-diagram">Venn diagram</a></li>
+  <li><a href="#dataset-properties" id="toc-dataset-properties" class="nav-link" data-scroll-target="#dataset-properties">Dataset properties</a>
   <ul class="collapse">
   <li><a href="#inputoutput-options" id="toc-inputoutput-options" class="nav-link" data-scroll-target="#inputoutput-options">Input/output options</a></li>
   <li><a href="#clean-raw-counts" id="toc-clean-raw-counts" class="nav-link" data-scroll-target="#clean-raw-counts">Clean raw counts</a></li>
@@ -470,6 +473,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#plot-2d-pca" id="toc-plot-2d-pca" class="nav-link" data-scroll-target="#plot-2d-pca">Plot 2D PCA</a></li>
   <li><a href="#plot-3d-pca" id="toc-plot-3d-pca" class="nav-link" data-scroll-target="#plot-3d-pca">Plot 3D PCA</a></li>
   <li><a href="#plot-enhanced-volcano-plots" id="toc-plot-enhanced-volcano-plots" class="nav-link" data-scroll-target="#plot-enhanced-volcano-plots">Plot enhanced volcano plots</a></li>
+  <li><a href="#plot-volcano-summary" id="toc-plot-volcano-summary" class="nav-link" data-scroll-target="#plot-volcano-summary">Plot volcano summary</a></li>
+  <li><a href="#plot-venn-diagram" id="toc-plot-venn-diagram" class="nav-link" data-scroll-target="#plot-venn-diagram">Plot Venn diagram</a></li>
+  <li><a href="#write-multiomicdataset-properties" id="toc-write-multiomicdataset-properties" class="nav-link" data-scroll-target="#write-multiomicdataset-properties">Write multiOmicDataSet properties</a></li>
   <li><a href="#developer-options" id="toc-developer-options" class="nav-link" data-scroll-target="#developer-options">Developer options</a></li>
   </ul></li>
   </ul></li>
@@ -544,6 +550,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_signif_colname</span><span class="kw">:</span><span class="at"> B-A_adjpval,C-A_adjpval</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_custom_gene_list</span><span class="kw">:</span><span class="at"> Gene1,Gene2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Under the results directory, <code>plot_volcano_enhanced/figures/diff/</code> contains one <code>volcano_enhanced_&lt;contrast&gt;.png</code> per contrast, and <code>plot_volcano_enhanced/volcano_enhanced_data.csv</code> contains the plotted values.</p>
+</section>
+<section id="volcano-summary" class="level2">
+<h2 class="anchored" data-anchor-id="volcano-summary">Volcano summary</h2>
+<p>After differential filtering, the pipeline combines the volcano plots of all contrasts into one figure and lists the features that pass the significance (<code>plot_volcano_summary_signif_threshold: 0.05</code>) and fold change (<code>plot_volcano_summary_change_threshold: 1</code>) thresholds. To use stricter thresholds or stack the panels, add these settings to <code>params.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_signif_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_change_threshold</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_use_default_grid_layout</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_number_of_rows_in_grid_layout</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Under the results directory, <code>plot_volcano_summary/figures/diff/volcano_summary.png</code> contains the plot and <code>plot_volcano_summary/volcano_summary_data.csv</code> contains the significant features of each contrast.</p>
+</section>
+<section id="venn-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="venn-diagram">Venn diagram</h2>
+<p>The pipeline draws a Venn diagram of the significant features shared between contrasts. It reads the volcano summary table, so it uses the same thresholds as the volcano summary (<code>plot_volcano_summary_signif_threshold</code> and <code>plot_volcano_summary_change_threshold</code>). To compare only some contrasts or show percentages, add these settings to <code>params.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_venn_diagram_select_contrasts</span><span class="kw">:</span><span class="at"> B-A,C-A</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_venn_diagram_venn_numbers_format</span><span class="kw">:</span><span class="at"> raw-percent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>plot_venn_diagram_plot_type: Intersection plot</code> currently fails in MOSuite v0.5.1 because the plot cannot be saved, so keep the default <code>Venn diagram</code>. Under the results directory, <code>plot_venn_diagram/figures/diff/venn_diagram.png</code> contains the plot and <code>plot_venn_diagram/venn_diagram_data.csv</code> lists the features in each intersection.</p>
+</section>
+<section id="dataset-properties" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-properties">Dataset properties</h2>
+<p>At the end of the pipeline, the final multiOmicDataSet is exported to files so you can inspect it without loading the <code>.rds</code> file. Under the results directory, <code>write_multiomicdataset_properties/moo-properties/</code> contains <code>sample_metadata.csv</code>, <code>feature_annotation.csv</code>, one CSV per count type in <code>counts/</code>, and the analyses in <code>analyses/</code> (differential results as CSV and sample colors as <code>.rds</code>). Change the directory name with <code>moo_properties_output_dir</code>.</p>
 <p>This reference is generated from <a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/nextflow_schema.json"><code>nextflow_schema.json</code></a>. Edit parameter descriptions there.</p>
 <p>Nextflow pipeline for differential multi-omics analysis</p>
 <section id="inputoutput-options" class="level3">
@@ -2052,6 +2078,612 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Plot output filename. With more than one contrast, MOSuite appends the contrast name (e.g.&nbsp;<code>volcano_enhanced_B-A.png</code>).</td>
 <td><code>string</code></td>
 <td><code>volcano_enhanced.png</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plot-volcano-summary" class="level3">
+<h3 class="anchored" data-anchor-id="plot-volcano-summary">Plot volcano summary</h3>
+<p>Select contrasts, thresholds, labels, and layout for the combined volcano plot and summary table.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot_volcano_summary_feature_id_colname</code></td>
+<td>Column name for feature IDs. Uses the first counts column when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_change_colname</code></td>
+<td>Comma-separated fold change column names, one per contrast (e.g.&nbsp;<code>B-A_logFC,C-A_logFC</code>). Uses all <code>_logFC</code> columns when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_signif_colname</code></td>
+<td>Comma-separated significance column names, one per contrast (e.g.&nbsp;<code>B-A_adjpval,C-A_adjpval</code>). Uses the matching <code>_adjpval</code> (or <code>_pval</code>) column of each contrast when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_signif_threshold</code></td>
+<td>Significance cutoff for p-values.</td>
+<td><code>number</code></td>
+<td><code>0.05</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_change_threshold</code></td>
+<td>Fold change cutoff for significance.</td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_value_to_sort_the_output_dataset</code></td>
+<td>How to sort the output dataset. (accepted: <code>fold-change</code> | <code>p-value</code> | <code>t-statistic</code>)</td>
+<td><code>string</code></td>
+<td><code>t-statistic</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_num_features_to_label</code></td>
+<td>Number of top features to label.</td>
+<td><code>integer</code></td>
+<td><code>30</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_label_features</code></td>
+<td>Label only features from <code>custom_gene_list</code>.</td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_custom_gene_list</code></td>
+<td>Comma-separated feature names or IDs to label.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_label_significant_features_only</code></td>
+<td>Select automatic labels only from significant features.</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_default_label_color</code></td>
+<td>Color for default feature labels.</td>
+<td><code>string</code></td>
+<td><code>black</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_custom_label_color</code></td>
+<td>Color for labels from <code>custom_gene_list</code>.</td>
+<td><code>string</code></td>
+<td><code>green3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_label_font_size</code></td>
+<td>Font size for labels.</td>
+<td><code>number</code></td>
+<td><code>4</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_draw_connectors</code></td>
+<td>Draw connector lines from labels to their points.</td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_change_sig_name</code></td>
+<td>Display name for the significance values.</td>
+<td><code>string</code></td>
+<td><code>p-value</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_change_lfc_name</code></td>
+<td>Display name for the fold change values.</td>
+<td><code>string</code></td>
+<td><code>log2FC</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_title</code></td>
+<td>Title of the plot.</td>
+<td><code>string</code></td>
+<td><code>Volcano Plots</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_title_font_size</code></td>
+<td>Font size of the plot title.</td>
+<td><code>number</code></td>
+<td><code>24</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_use_custom_lab</code></td>
+<td>Use <code>change_sig_name</code> and <code>change_lfc_name</code> as custom axis labels.</td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_color_of_signif_threshold_line</code></td>
+<td>Color of the significance threshold line.</td>
+<td><code>string</code></td>
+<td><code>blue</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_color_of_non_significant_features</code></td>
+<td>Color of non-significant features.</td>
+<td><code>string</code></td>
+<td><code>black</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_color_of_logfold_change_threshold_line</code></td>
+<td>Color of the fold change threshold line.</td>
+<td><code>string</code></td>
+<td><code>red</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_color_of_features_meeting_only_signif_threshold</code></td>
+<td>Color of features meeting only the significance threshold.</td>
+<td><code>string</code></td>
+<td><code>lightgoldenrod2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_color_for_features_meeting_pvalue_and_foldchange_thresholds</code></td>
+<td>Color of features meeting both significance and fold change thresholds.</td>
+<td><code>string</code></td>
+<td><code>red</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_use_default_x_axis_limit</code></td>
+<td>Use the default X-axis limit.</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_x_axis_limit</code></td>
+<td>Custom X-axis limit, used when <code>use_default_x_axis_limit</code> is false.</td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_use_default_y_axis_limit</code></td>
+<td>Use the default Y-axis limit.</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_y_axis_limit</code></td>
+<td>Custom Y-axis limit, used when <code>use_default_y_axis_limit</code> is false.</td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_point_size</code></td>
+<td>Size of points in the plot.</td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_axis_lab_size</code></td>
+<td>Size of axis labels.</td>
+<td><code>number</code></td>
+<td><code>24</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_axis_tick_lab_size</code></td>
+<td>Size of axis tick labels.</td>
+<td><code>number</code></td>
+<td><code>16</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_add_deg_columns</code></td>
+<td>Additional differential expression columns to include in the summary table (comma-separated).</td>
+<td><code>string</code></td>
+<td><code>FC,logFC,tstat,pval,adjpval</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_image_width</code></td>
+<td>Output image width in inches.</td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_image_height</code></td>
+<td>Output image height in inches.</td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_dpi</code></td>
+<td>Dots per inch of the output image.</td>
+<td><code>integer</code></td>
+<td><code>300</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_use_default_grid_layout</code></td>
+<td>Use the default grid layout for the contrast panels.</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_number_of_rows_in_grid_layout</code></td>
+<td>Number of rows in the grid layout, used when <code>use_default_grid_layout</code> is false.</td>
+<td><code>integer</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_plot_filename</code></td>
+<td>Plot output filename.</td>
+<td><code>string</code></td>
+<td><code>volcano_summary.png</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plot-venn-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="plot-venn-diagram">Plot Venn diagram</h3>
+<p>Select contrasts, intersections, and styling for the Venn diagram of significant features.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot_venn_diagram_feature_id_colname</code></td>
+<td>Column name for feature IDs. Uses the first counts column when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_contrasts_colname</code></td>
+<td>Column name for contrast names in the volcano summary table.</td>
+<td><code>string</code></td>
+<td><code>Contrast</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_select_contrasts</code></td>
+<td>Comma-separated contrast names to select. Uses all contrasts when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_plot_type</code></td>
+<td>Type of plot. <code>Intersection plot</code> currently fails in MOSuite v0.5.1 when saving the plot. (accepted: <code>Venn diagram</code> | <code>Intersection plot</code>)</td>
+<td><code>string</code></td>
+<td><code>Venn diagram</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_intersection_ids</code></td>
+<td>Comma-separated intersection IDs to select. Uses all intersections when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_venn_force_unique</code></td>
+<td>Force unique elements in the Venn diagram.</td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_venn_numbers_format</code></td>
+<td>Format for the numbers in the Venn diagram. (accepted: <code>raw</code> | <code>percent</code> | <code>raw-percent</code> | <code>percent-raw</code>)</td>
+<td><code>string</code></td>
+<td><code>raw</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_venn_significant_digits</code></td>
+<td>Number of significant digits for Venn numbers.</td>
+<td><code>integer</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_venn_fill_colors</code></td>
+<td>Comma-separated fill colors for the Venn diagram.</td>
+<td><code>string</code></td>
+<td><code>darkgoldenrod2,darkolivegreen2,mediumpurple3,darkorange2,lightgreen</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_venn_fill_transparency</code></td>
+<td>Transparency level for Venn fill colors.</td>
+<td><code>number</code></td>
+<td><code>0.2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_venn_border_colors</code></td>
+<td>Border colors for Venn categories. <code>fill colors</code> uses <code>venn_fill_colors</code>.</td>
+<td><code>string</code></td>
+<td><code>fill colors</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_venn_font_size_for_category_names</code></td>
+<td>Font size for category names in the Venn diagram.</td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_venn_category_names_distance</code></td>
+<td>Comma-separated distances of category names from the Venn circles, one per contrast.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_venn_category_names_position</code></td>
+<td>Comma-separated positions (in degrees) of category names around the Venn circles, one per contrast.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_venn_font_size_for_counts</code></td>
+<td>Font size for counts in the Venn diagram.</td>
+<td><code>number</code></td>
+<td><code>6</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_venn_outer_margin</code></td>
+<td>Outer margin for the Venn diagram.</td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_intersections_order</code></td>
+<td>Order of intersections in the intersection plot and table. (accepted: <code>degree</code> | <code>freq</code>)</td>
+<td><code>string</code></td>
+<td><code>degree</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_display_empty_intersections</code></td>
+<td>Display empty intersections in the intersection plot.</td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_intersection_bar_color</code></td>
+<td>Color for intersection bars.</td>
+<td><code>string</code></td>
+<td><code>steelblue4</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_intersection_point_size</code></td>
+<td>Size of points in the intersection plot.</td>
+<td><code>number</code></td>
+<td><code>2.2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_intersection_line_width</code></td>
+<td>Width of lines in the intersection plot.</td>
+<td><code>number</code></td>
+<td><code>0.7</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_table_font_size</code></td>
+<td>Font size for the intersection table.</td>
+<td><code>number</code></td>
+<td><code>0.7</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_table_content</code></td>
+<td>Intersections to show in the table. (accepted: <code>all intersections</code> | <code>selected intersections</code>)</td>
+<td><code>string</code></td>
+<td><code>all intersections</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_image_width</code></td>
+<td>Output image width in pixels.</td>
+<td><code>integer</code></td>
+<td><code>4000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_image_height</code></td>
+<td>Output image height in pixels.</td>
+<td><code>integer</code></td>
+<td><code>3000</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_venn_diagram_dpi</code></td>
+<td>Dots per inch of the output image.</td>
+<td><code>integer</code></td>
+<td><code>300</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_venn_diagram_plot_filename</code></td>
+<td>Plot output filename.</td>
+<td><code>string</code></td>
+<td><code>venn_diagram.png</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="write-multiomicdataset-properties" class="level3">
+<h3 class="anchored" data-anchor-id="write-multiomicdataset-properties">Write multiOmicDataSet properties</h3>
+<p>Export the final multiOmicDataSet as plain-text tables.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>moo_properties_output_dir</code></td>
+<td>Name of the directory for the exported sample metadata, feature annotation, counts, and analyses tables.</td>
+<td><code>string</code></td>
+<td><code>moo-properties</code></td>
 <td></td>
 <td></td>
 </tr>
