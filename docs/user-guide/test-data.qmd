@@ -1,0 +1,43 @@
+---
+title: Run the test dataset
+aliases: [/user-guide/test-info.html]
+---
+
+The `test` profile downloads raw counts and sample metadata from the
+[MOSuite bulk RNA-seq training dataset](https://github.com/CCBR/MOSuite/tree/main/inst/extdata/nidap).
+The dataset has nine samples across groups A, B, and C. The run needs network
+access to download the inputs.
+
+## Preview or stub the workflow
+
+After [installing the CLI](getting-started.qmd), initialize a launch directory:
+
+```sh
+mosuite-nxf init --output "$HOME/mosuite-test"
+```
+
+Use `-preview` to check the workflow and parameters without running tasks, or
+`-stub-run` to exercise the tasks and output publishing with placeholder files.
+Both work without a container engine. Stub outputs are placeholders, not
+analysis results.
+
+```sh
+mosuite-nxf run --output "$HOME/mosuite-test" --mode local -profile test -preview
+mosuite-nxf run --output "$HOME/mosuite-test" --mode local -profile test -stub-run
+```
+
+## Run the analysis
+
+On a Docker host, use:
+
+```sh
+mosuite-nxf run --output "$HOME/mosuite-test" --mode local -profile test,docker
+```
+
+If you use Apptainer or Singularity locally, replace `docker` with `apptainer`
+or `singularity`. On Biowulf or FRCE, initialize on a filesystem accessible
+to compute nodes, then use `--mode slurm -profile test`. The launcher selects
+the site profile and its container engine.
+
+Check `results/test/` in your launch directory for the
+[analysis outputs](output.qmd).

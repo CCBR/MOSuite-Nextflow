@@ -1,0 +1,41 @@
+---
+title: Use MOSuite in another Nextflow pipeline
+---
+
+Add a pinned MOSuite-Nextflow checkout, for example as a Git submodule at
+`vendor/MOSuite-Nextflow`. Include the full checkout so Nextflow can load its
+modules:
+
+```groovy
+include { MOSUITE } from './vendor/MOSuite-Nextflow/workflows/mosuite'
+```
+
+In the calling workflow, pass a channel of `[samplesheet, counts]` file pairs
+and twelve option lists in step order: `clean_args`, `filter_args`,
+`normalize_args`, `batch_args`, `diff_args`, `filter_diff_args`, `heatmap_args`,
+`pca_2d_args`, `pca_3d_args`, `volcano_enhanced_args`, `volcano_summary_args`,
+and `venn_args`, followed by `moo_properties_output_dir`, the name of the
+directory for the exported dataset tables. See the `MOSUITE` call in
+[`main.nf`](https://github.com/CCBR/MOSuite-Nextflow/blob/main/main.nf) for
+the fields and their order. The
+standalone pipeline's parameter defaults and validation are not imported.
+
+Use `MOSUITE.out.filter_diff_moo` to pass the final `.rds` files to downstream
+processes. Earlier steps have their own `*_moo` channels. Figure channels
+(`*_figures`) are separate and may be absent; choose which channels to publish
+in your calling workflow.
+
+| Output | Channels |
+| --- | --- |
+| Expression heatmap | `heatmap_moo` (dataset), `heatmap_figures` (plot) |
+| 2D PCA | `pca_2d_figures` (plot), `pca_2d_html` (optional interactive plot) |
+| 3D PCA | `pca_3d_figures` (interactive plot) |
+| Enhanced volcano plots | `volcano_enhanced_figures` (plots), `volcano_enhanced_data` (plotted values)    |
+| Volcano summary | `volcano_summary_figures` (plot), `volcano_summary_data` (significant features) |
+| Venn diagram | `venn_figures` (plot), `venn_data` (intersections) |
+| Final dataset tables | `moo_properties` (directory) |
+
+In the calling pipeline's `nextflow.config`, use
+`includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'` to load the
+pinned MOSuite image, or set `params.containers.mosuite` directly. Enable your
+container engine in the calling pipeline's configuration.

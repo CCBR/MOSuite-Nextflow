@@ -8,7 +8,7 @@ build-backend = 'setuptools.build_meta'
 [project]
 name = 'MOSuite-Nextflow'
 dynamic = ['version','readme']
-description = "Nextflow pipeline for differential multi-omics analysis"
+description = "Nextflow pipeline for differential multi-omics analysis with MOSuite"
 keywords = ["bioinformatics", "nextflow"]
 authors = [
     {name = "Kelly Sovacool", email = "kelly.sovacool@nih.gov"},

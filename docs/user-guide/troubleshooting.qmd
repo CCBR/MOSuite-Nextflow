@@ -1,0 +1,38 @@
+---
+title: Troubleshooting
+---
+
+## Nextflow cannot find the inputs or metadata columns
+
+Paths are relative to the initialized launch directory. Try absolute paths
+for `--samplesheet`, `--counts`, and `-params-file`. If files load but the
+analysis fails, check that sample IDs match the count column headers and that
+the metadata contains the columns named by your analysis and plotting settings.
+Check that each contrast in `diff_contrasts` uses groups from your metadata.
+See [Preparing input files](preparing-files.qmd) for examples.
+
+## The container will not start
+
+Check that the engine matches the selected profile. Biowulf uses Apptainer
+and FRCE uses Singularity. For those engines, confirm that you can read the
+shared image library and write to the cache, or set a writable cache with
+[`--sif-cache`](../cli/cache.qmd). Try a
+[stub run](test-data.qmd#preview-or-stub-the-workflow) to check workflow
+execution separately from the analysis container.
+
+## A task failed
+
+1. For a local run, start with the terminal error. For a Slurm run, check the
+   driver job's output in `log/` under the launch directory. Nextflow's
+   `.nextflow.log` in the launch directory has more detail.
+2. Find the failed task's work directory in the error message or the
+   [execution trace](output.qmd#run-reports). Check `.command.err` for stderr
+   and `.command.sh` for the command Nextflow executed.
+3. After correcting the problem, rerun with the same launch and work directories.
+   The launcher uses `-resume` by default, so keep the `.nextflow/` cache and
+   work files if you want to reuse successful tasks.
+
+If you're still stuck, [open an issue](https://github.com/CCBR/MOSuite-Nextflow/issues/new/choose).
+Include the pipeline and Nextflow versions, the command and profiles you ran,
+and the relevant error or log excerpt. Remove confidential sample information
+and paths before sharing logs.

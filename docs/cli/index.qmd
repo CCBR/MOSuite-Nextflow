@@ -1,0 +1,15 @@
+---
+title: CLI reference
+---
+
+`mosuite-nxf` is the command-line launcher for MOSuite-Nextflow.
+
+| Command | Use it to |
+| --- | --- |
+| [`init`](init.qmd) | Set up a launch directory. |
+| [`run`](run.qmd) | Preview or run the pipeline locally or with Slurm. |
+| [`cache`](cache.qmd) | List or pre-cache the pipeline's container images. |
+| [`cite`](../citation.qmd) | Print the pipeline citation. |
+
+Use `mosuite-nxf --version` to check the installed version and
+`mosuite-nxf <command> --help` to see the options for a command.

@@ -1,0 +1,13 @@
+---
+title: mosuite-nxf init
+---
+
+Initialize a launch directory before running MOSuite-Nextflow:
+
+```sh
+mosuite-nxf init --output /path/to/project
+```
+
+The command copies `nextflow.config`, `conf/`, and `assets/` into the launch
+directory and creates `log/`. If you omit `--output`, it uses your current
+directory. Pass the same launch directory to [`run`](run.qmd).

@@ -1,13 +1,13 @@
-# Contributing to MOSuite-nxf
+# Contributing to MOSuite-Nextflow
 
 ## Proposing changes with issues
 
 If you want to make a change, it's a good idea to first
-[open an issue](https://code-review.tidyverse.org/issues/)
+[open an issue](https://github.com/CCBR/MOSuite-Nextflow/issues/new/choose)
 and make sure someone from the team agrees that it’s needed.
 
 If you've decided to work on an issue,
-[assign yourself to the issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users#assigning-an-individual-issue-or-pull-request)
+[assign yourself to the issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users#assigning-an-individual-issue-or-pull-request-to-a-user)
 so others will know you're working on it.
 
 ## Pull request process
@@ -15,9 +15,9 @@ so others will know you're working on it.
 We use [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
 as our collaboration process.
 Follow the steps below for detailed instructions on contributing changes to
-MOSuite-nxf.
+MOSuite-Nextflow.
 
-![GitHub Flow diagram](https://raw.githubusercontent.com/CCBR/CCBR_NextflowTemplate/main/.github/img/GitHub-Flow_bg-white.png)
+[![GitHub Flow diagram](https://raw.githubusercontent.com/CCBR/CCBR_NextflowTemplate/main/.github/img/GitHub-Flow_bg-white.png)](https://lucid.app/lucidchart/03793827-a844-45c3-a3c6-40841ea7a19f/view)
 
 ### Clone the repo
 
@@ -29,27 +29,43 @@ the repo and clone your fork. You only need to do this step once.
 
 ```sh
 git clone https://github.com/CCBR/MOSuite-Nextflow.git
+```
+
+> Cloning into 'MOSuite-Nextflow'... <br>
+> remote: Enumerating objects: 1136, done. <br>
+> remote: Counting objects: 100% (463/463), done. <br>
+> remote: Compressing objects: 100% (357/357), done. <br>
+> remote: Total 1136 (delta 149), reused 332 (delta 103), pack-reused 673 <br>
+> Receiving objects: 100% (1136/1136), 11.01 MiB | 9.76 MiB/s, done. <br>
+> Resolving deltas: 100% (530/530), done. <br>
+
+```sh
 cd MOSuite-Nextflow
 ```
 
-### Set up the development environment
+### If this is your first time cloning the repo, you may need to install dependencies
 
-To set up Python, Nextflow, and the test and lint tools with [Pixi](https://pixi.sh),
-run these commands from the repository root:
+-   Install Nextflow 25.10.4 or later and a container engine such as Apptainer,
+    Singularity, or Docker if needed (Biowulf and FRCE already have these
+    available).
 
-```sh
-pixi install
-pixi shell
-```
+-   Install the Python dependencies, Nextflow, and test and lint tools with
+    [Pixi](https://pixi.sh):
 
-You don't need Pixi to run the pipeline. To run an analysis outside stub mode,
-you'll need a container engine.
+    ```sh
+    pixi install
+    ```
 
-Install the [pre-commit](https://pre-commit.com/) hooks once per checkout:
+    You don't need Pixi to run the pipeline. To run an analysis outside stub
+    mode, you'll need a container engine. Install the
+    [`pre-commit`](https://pre-commit.com/#install) hooks once per checkout:
 
-```sh
-pre-commit install
-```
+    ```sh
+    pixi run pre-commit install
+    ```
+
+    This will install the repo's pre-commit hooks.
+    You'll only need to do this step the first time you clone the repo.
 
 ### Create a branch
 
@@ -83,22 +99,45 @@ pixi run lint-python
 pixi run lint-schema
 ```
 
-The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
-[nf-test](https://www.nf-test.com) runs the pipeline and module tests, including
-stub output publication, provenance, and resource limits. The default checks
-do not need a container engine.
-
-On pull requests, `.github/include.yml` selects nf-test files to run, with one
-job per file. Pushes to `main` or `develop` and manual runs test the full suite
-in one job. Each job includes a results summary, reports, and Nextflow logs.
+Pytest covers the CLI, packaging, and Nextflow profile resolution.
+[nf-test](https://www.nf-test.com) checks the pipeline and modules, including
+stub output publication, provenance, and resource limits. These checks don't
+need a container engine.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
+
+New and modified Nextflow modules and subworkflows should be tested with
+[nf-test](https://www.nf-test.com/).
+Following the nf-core convention, tests live next to the code they test
+(e.g. `modules/local/mosuite/filter_counts/tests/main.nf.test`),
+while pipeline-level tests and shared test configuration live in `tests/`.
+Run all nf-tests, or a single test file, from the repository root:
+
+```sh
+pixi run nf-test
+pixi run nf-test modules/local/mosuite/filter_counts/tests/main.nf.test
+```
+
+If you intentionally change a process's outputs, update the snapshots with
+`--update-snapshot` and commit the updated `*.nf.test.snap` files.
 
 #### document
 
 If you have added a new feature or changed the API of an existing feature,
 you will likely need to update the documentation in `docs/`.
+
+To preview the docs, install the docs environment and start Quarto:
+
+```sh
+pixi install -e docs
+pixi run -e docs docs-preview
+```
+
+#### GitHub Actions
+
+GitHub Actions runs the pipeline checks on each PR. Open the Actions tab to see
+any errors.
 
 ### Commit and push your changes
 
@@ -138,10 +177,8 @@ styled correctly and will attempt to make corrections if needed.
 > - exit code: 1 <br>
 > - files were modified by this hook <br> > <br>
 >   Fixing path/to/changed/files/file.txt <br> > <br>
->   codespell................................................................Passed <br>
->   style-files..........................................(no files to check)Skipped <br>
->   readme-rmd-rendered..................................(no files to check)Skipped <br>
->   use-tidy-description.................................(no files to check)Skipped <br>
+> codespell................................................................Passed <br>
+> prettier.................................................................Passed <br>
 
 In the example above, one of the hooks modified a file in the proposed commit,
 so the pre-commit check failed. You can run `git diff` to see the changes that
@@ -163,9 +200,7 @@ will appear after the pre-commit messages showing that the commit was created.
 > Fix End of Files.........................................................Passed <br>
 > Trim Trailing Whitespace.................................................Passed <br>
 > codespell................................................................Passed <br>
-> style-files..........................................(no files to check)Skipped <br>
-> readme-rmd-rendered..................................(no files to check)Skipped <br>
-> use-tidy-description.................................(no files to check)Skipped <br>
+> prettier.................................................................Passed <br>
 > Conventional Commit......................................................Passed <br> > [iss-10 9ff256e] feat: create function for awesome feature <br>
 > 1 file changed, 22 insertions(+), 3 deletions(-) <br>
 
@@ -190,21 +225,21 @@ git push --set-upstream origin iss-10
 > Total 4 (delta 3), reused 0 (delta 0), pack-reused 0 <br>
 > remote: Resolving deltas: 100% (3/3), completed with 3 local objects. <br>
 > remote: <br>
-> remote: Create a pull request for 'iss-10' on GitHub by visiting: <br>
-> remote: https://github.com/CCBR/MOSuite-nxf/pull/new/iss-10 <br>
+> remote: Create a pull request for 'iss-10' by visiting: <br>
+> remote: https://github.com/CCBR/MOSuite-Nextflow/pull/new/iss-10 <br>
 > remote: <br>
-> To https://github.com/CCBR/MOSuite-nxf <br> > <br> > [new branch] iss-10 -> iss-10 <br>
+> To https://github.com/CCBR/MOSuite-Nextflow.git <br> > <br> > [new branch] iss-10 -> iss-10 <br>
 > branch 'iss-10' set up to track 'origin/iss-10'. <br>
 
 We recommend pushing your commits often so they will be backed up on GitHub.
 You can view the files in your branch on GitHub at
-`https://github.com/CCBR/MOSuite-nxf/tree/<your-branch-name>`
+`https://github.com/CCBR/MOSuite-Nextflow/tree/<your-branch-name>`
 (replace `<your-branch-name>` with the actual name of your branch).
 
 ### Create the PR
 
 Once your branch is ready, create a PR on GitHub:
-<https://github.com/CCBR/MOSuite-nxf/pull/new/>
+<https://github.com/CCBR/MOSuite-Nextflow/compare>
 
 Select the branch you just pushed:
 
@@ -251,9 +286,9 @@ start from the most recent commits in main.
 
 ## Helpful links for more information
 
-- [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
-- [semantic versioning guidelines](https://semver.org/)
-- [changelog guidelines](https://keepachangelog.com/en/1.1.0/)
-- [tidyverse code review principles](https://code-review.tidyverse.org)
-- [reproducible examples](https://www.tidyverse.org/help/#reprex)
-- [nf-core extensions for VS Code](https://marketplace.visualstudio.com/items?itemName=nf-core.nf-core-extensionpack)
+-   [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
+-   [semantic versioning guidelines](https://semver.org/)
+-   [changelog guidelines](https://keepachangelog.com/en/1.1.0/)
+-   [tidyverse code review principles](https://code-review.tidyverse.org)
+-   [reproducible examples](https://www.tidyverse.org/help/#reprex)
+-   [nf-core extensions for VS Code](https://marketplace.visualstudio.com/items?itemName=nf-core.nf-core-extensionpack)
