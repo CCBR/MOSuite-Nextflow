@@ -43,6 +43,14 @@ nextflow_workflow {
                     'norm', 'voom', null, null, 'A1:a1,A2:a2', 'Group', 'Label',
                     '1,2,3', 8, 24, null, 'PCA 3D'
                 ]
+                input[10] = [
+                    null, null, null, 0.05, 1.0, 't-statistic', 20,
+                    false, '', true, 5, false, 'p-value', 'log2FC',
+                    'Volcano Plots', 24, false, true, 5, true, 10,
+                    24, 16, 2, 'black', 'black', 'black', 'grey30',
+                    'forestgreen', 'royalblue', 'red2', 10, 10, 300,
+                    false, 'volcano_enhanced.png'
+                ]
                 """
             }
         }
@@ -58,7 +66,9 @@ nextflow_workflow {
                 { assert workflow.out.heatmap_figures.collect { file(it).toPath().endsWith("figures/heatmap/expr_heatmap.png") } == [true] },
                 { assert workflow.out.pca_2d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_2D.png") } == [true] },
                 { assert workflow.out.pca_2d_html.collect { file(it).toPath().endsWith("figures/pca/pca_2D.html") } == [true] },
-                { assert workflow.out.pca_3d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_3D.html") } == [true] }
+                { assert workflow.out.pca_3d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_3D.html") } == [true] },
+                { assert workflow.out.volcano_enhanced_data.collect { file(it).name } == ["volcano_enhanced_data.csv"] },
+                { assert workflow.out.volcano_enhanced_figures.flatten().collect { file(it).toPath().endsWith("figures/diff/volcano_enhanced.png") } == [true] }
             )
         }
     }

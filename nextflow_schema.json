@@ -596,6 +596,190 @@
                 }
             }
         },
+        "plot_volcano_enhanced": {
+            "title": "Plot enhanced volcano plots",
+            "type": "object",
+            "description": "Select contrasts, thresholds, labels, and colors for one volcano plot per contrast.",
+            "properties": {
+                "plot_volcano_enhanced_feature_id_colname": {
+                    "type": "string",
+                    "description": "Column name for feature IDs. Uses the first counts column when unset."
+                },
+                "plot_volcano_enhanced_change_colname": {
+                    "type": "string",
+                    "description": "Comma-separated fold change column names, one per contrast (e.g. `B-A_logFC,C-A_logFC`). Uses all `_logFC` columns when unset."
+                },
+                "plot_volcano_enhanced_signif_colname": {
+                    "type": "string",
+                    "description": "Comma-separated significance column names, one per contrast (e.g. `B-A_adjpval,C-A_adjpval`). Uses the matching `_adjpval` (or `_pval`) column of each contrast when unset."
+                },
+                "plot_volcano_enhanced_signif_threshold": {
+                    "type": "number",
+                    "default": 0.05,
+                    "description": "Significance cutoff for p-values."
+                },
+                "plot_volcano_enhanced_change_threshold": {
+                    "type": "number",
+                    "default": 1,
+                    "description": "Fold change cutoff for significance."
+                },
+                "plot_volcano_enhanced_value_to_sort_the_output_dataset": {
+                    "type": "string",
+                    "default": "t-statistic",
+                    "description": "How to sort the output dataset.",
+                    "enum": ["fold-change", "p-value", "t-statistic"]
+                },
+                "plot_volcano_enhanced_num_features_to_label": {
+                    "type": "integer",
+                    "default": 20,
+                    "description": "Number of top features to label."
+                },
+                "plot_volcano_enhanced_label_features": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Label only features from `custom_gene_list`."
+                },
+                "plot_volcano_enhanced_custom_gene_list": {
+                    "type": "string",
+                    "description": "Comma-separated feature names or IDs to label."
+                },
+                "plot_volcano_enhanced_label_significant_features_only": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Label only features that meet the significance and fold change thresholds."
+                },
+                "plot_volcano_enhanced_label_font_size": {
+                    "type": "number",
+                    "default": 5,
+                    "description": "Size of labels in the plot."
+                },
+                "plot_volcano_enhanced_draw_connectors": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Draw connector lines from labels to their points."
+                },
+                "plot_volcano_enhanced_change_sig_name": {
+                    "type": "string",
+                    "default": "p-value",
+                    "description": "Display name for the significance values."
+                },
+                "plot_volcano_enhanced_change_lfc_name": {
+                    "type": "string",
+                    "default": "log2FC",
+                    "description": "Display name for the fold change values."
+                },
+                "plot_volcano_enhanced_title": {
+                    "type": "string",
+                    "default": "Volcano Plots",
+                    "description": "Title of the plot."
+                },
+                "plot_volcano_enhanced_title_font_size": {
+                    "type": "number",
+                    "default": 24,
+                    "description": "Font size of the plot title."
+                },
+                "plot_volcano_enhanced_use_custom_lab": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Use `change_sig_name` and `change_lfc_name` as custom axis labels."
+                },
+                "plot_volcano_enhanced_use_default_x_axis_limit": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Use the default X-axis limit."
+                },
+                "plot_volcano_enhanced_x_axis_limit": {
+                    "type": "number",
+                    "default": 5,
+                    "description": "Custom X-axis limit, used when `use_default_x_axis_limit` is false."
+                },
+                "plot_volcano_enhanced_use_default_y_axis_limit": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Use the default Y-axis limit."
+                },
+                "plot_volcano_enhanced_y_axis_limit": {
+                    "type": "number",
+                    "default": 10,
+                    "description": "Custom Y-axis limit, used when `use_default_y_axis_limit` is false."
+                },
+                "plot_volcano_enhanced_axis_lab_size": {
+                    "type": "number",
+                    "default": 24,
+                    "description": "Size of axis labels."
+                },
+                "plot_volcano_enhanced_axis_tick_lab_size": {
+                    "type": "number",
+                    "default": 16,
+                    "description": "Size of axis tick labels."
+                },
+                "plot_volcano_enhanced_point_size": {
+                    "type": "number",
+                    "default": 2,
+                    "description": "Size of points in the plot."
+                },
+                "plot_volcano_enhanced_default_label_color": {
+                    "type": "string",
+                    "default": "black",
+                    "description": "Color for automatically selected labels."
+                },
+                "plot_volcano_enhanced_custom_label_color": {
+                    "type": "string",
+                    "default": "black",
+                    "description": "Color for labels from `custom_gene_list`."
+                },
+                "plot_volcano_enhanced_color_of_signif_threshold_line": {
+                    "type": "string",
+                    "default": "black",
+                    "description": "Color of the significance threshold line."
+                },
+                "plot_volcano_enhanced_color_of_non_significant_features": {
+                    "type": "string",
+                    "default": "grey30",
+                    "description": "Color of non-significant features."
+                },
+                "plot_volcano_enhanced_color_of_logfold_change_threshold_line": {
+                    "type": "string",
+                    "default": "forestgreen",
+                    "description": "Color of features meeting only the fold change threshold."
+                },
+                "plot_volcano_enhanced_color_of_features_meeting_only_signif_threshold": {
+                    "type": "string",
+                    "default": "royalblue",
+                    "description": "Color of features meeting only the significance threshold."
+                },
+                "plot_volcano_enhanced_color_for_features_meeting_pvalue_and_foldchange_thresholds": {
+                    "type": "string",
+                    "default": "red2",
+                    "description": "Color of features meeting both significance and fold change thresholds."
+                },
+                "plot_volcano_enhanced_image_width": {
+                    "type": "number",
+                    "default": 10,
+                    "description": "Output image width in inches."
+                },
+                "plot_volcano_enhanced_image_height": {
+                    "type": "number",
+                    "default": 10,
+                    "description": "Output image height in inches."
+                },
+                "plot_volcano_enhanced_dpi": {
+                    "type": "integer",
+                    "default": 300,
+                    "description": "Dots per inch of the output image."
+                },
+                "plot_volcano_enhanced_interactive_plots": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to create interactive plots. Keep this false: interactive volcano plots currently fail in MOSuite v0.5.1."
+                },
+                "plot_volcano_enhanced_plot_filename": {
+                    "type": "string",
+                    "default": "volcano_enhanced.png",
+                    "description": "Plot output filename. With more than one contrast, MOSuite appends the contrast name (e.g. `volcano_enhanced_B-A.png`)."
+                }
+            }
+        },
         "developer_options": {
             "title": "Developer options",
             "type": "object",
@@ -667,6 +851,9 @@
         },
         {
             "$ref": "#/$defs/plot_pca_3d"
+        },
+        {
+            "$ref": "#/$defs/plot_volcano_enhanced"
         },
         {
             "$ref": "#/$defs/developer_options"

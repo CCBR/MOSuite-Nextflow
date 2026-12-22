@@ -83,6 +83,23 @@ plot_pca_3d_plot_title: Filtered counts
 Under the results directory, `plot_pca_3d/figures/pca/pca_3D.html` contains
 the plot. Open it in a web browser to rotate and zoom.
 
+## Enhanced volcano plots
+
+After differential filtering, the pipeline draws one volcano plot per contrast
+and labels the 20 top significant features. By default, it plots every contrast
+using its `_logFC` and `_adjpval` columns. To plot only some contrasts or
+label specific genes, add these settings to `params.yml`:
+
+```yaml
+plot_volcano_enhanced_change_colname: B-A_logFC,C-A_logFC
+plot_volcano_enhanced_signif_colname: B-A_adjpval,C-A_adjpval
+plot_volcano_enhanced_custom_gene_list: Gene1,Gene2
+```
+
+Under the results directory, `plot_volcano_enhanced/figures/diff/` contains
+one `volcano_enhanced_<contrast>.png` per contrast, and
+`plot_volcano_enhanced/volcano_enhanced_data.csv` contains the plotted values.
+
 {{< include _params-table.qmd >}}
 
 ## Parameter reference

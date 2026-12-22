@@ -1,0 +1,88 @@
+nextflow_process {
+
+    name "Test Process plot_volcano_enhanced"
+    script "../main.nf"
+    process "plot_volcano_enhanced"
+
+    tag "modules"
+    tag "plot_volcano_enhanced"
+
+    [true, false].each { stub ->
+        test(stub ? "stub emits the volcano plot and data" : "renders real PNGs per contrast and writes the data") {
+
+            if (stub) {
+                options "-stub"
+            } else if (System.getenv("MOSUITE_RUN_REAL") != "1") {
+                skip()
+            }
+
+            setup {
+                def input = new File(launchDir, "input.rds")
+                if (stub) {
+                    java.nio.file.Files.createFile(input.toPath())
+                } else {
+                    def fixture = """
+                        options(moo_save_plots = FALSE, moo_print_plots = FALSE)
+                        library(MOSuite)
+                        moo <- multiOmicDataSet(
+                            sample_metadata = as.data.frame(nidap_sample_metadata),
+                            anno_dat = data.frame(),
+                            counts_lst = list(
+                                raw = as.data.frame(nidap_raw_counts),
+                                clean = as.data.frame(nidap_clean_raw_counts),
+                                filt = as.data.frame(nidap_filtered_counts)
+                            )
+                        ) |>
+                            diff_counts(
+                                covariates_colnames = "Group",
+                                contrast_colname = "Group",
+                                contrasts = c("B-A", "C-A", "B-C")
+                            ) |>
+                            filter_diff()
+                        saveRDS(moo, commandArgs(trailingOnly = TRUE)[1])
+                    """
+                    def command = new ProcessBuilder("Rscript", "-e", fixture, input.absolutePath)
+                    assert command.directory(new File(launchDir)).inheritIO().start().waitFor() == 0 : "Could not create the MOSuite volcano fixture"
+                }
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = file("${launchDir}/input.rds", checkIfExists: true)
+                    input[1] = [
+                        null, null, null, 0.05, 1.0, 't-statistic', 20,
+                        false, '', true, 5, false, 'p-value', 'log2FC',
+                        'Volcano Plots', 24, false, true, 5, true, 10,
+                        24, 16, 2, 'black', 'black', 'black', 'grey30',
+                        'forestgreen', 'royalblue', 'red2', 10, 10, 300,
+                        false, 'volcano_enhanced.png'
+                    ]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.data.size() == 1
+                assert process.out.figures.size() == 1
+                def csv = file(process.out.data[0])
+                assert csv.name == "volcano_enhanced_data.csv"
+                def pngs = process.out.figures[0] instanceof List ? process.out.figures[0] : [process.out.figures[0]]
+                pngs.each { assert file(it).toPath().parent.endsWith("figures/diff") }
+                if (stub) {
+                    assert pngs.collect { file(it).name } == ["volcano_enhanced.png"]
+                } else {
+                    assert pngs.collect { file(it).name }.sort() == [
+                        "volcano_enhanced_B-A.png", "volcano_enhanced_B-C.png", "volcano_enhanced_C-A.png"
+                    ]
+                    pngs.each { png ->
+                        assert file(png).withInputStream { it.readNBytes(8).encodeHex().toString() } == "89504e470d0a1a0a"
+                    }
+                    assert csv.readLines().size() > 1
+                }
+            }
+        }
+    }
+
+}
