@@ -1,27 +1,27 @@
 # Getting started
 
-MOSuite-Nextflow performs count cleaning, filtering, normalization, batch
-correction, differential analysis, and differential-result filtering with
-[MOSuite](https://github.com/CCBR/MOSuite). It accepts a sample metadata table
-and a count matrix rather than raw sequencing reads.
+MOSuite-Nextflow starts with a sample metadata table and a count matrix, not
+raw sequencing reads. It uses [MOSuite](https://github.com/CCBR/MOSuite) to
+clean, filter, and normalize counts, correct for batch effects, run differential
+analysis, and filter the results.
 
 ## Prerequisites
 
-Use whichever installation method works for you, including a package manager,
-an existing environment, or modules provided by your computing cluster:
+To run the pipeline, you'll need:
 
 - Python 3.11 or newer for the `mosuite-nxf` command.
 - Nextflow 25.10.4 or newer to run the workflow.
 - A container engine of your choice, such as Docker, Singularity, or Apptainer,
   to run the analysis. Previews and stub runs don't need a container engine.
 
-Make sure the commands are available on your `PATH` when you run the pipeline.
-On Biowulf, the launcher loads `nextflow/25.10` and selects the Biowulf
-profile automatically.
+You can use a package manager, an existing environment, or modules from your
+cluster. Make sure the commands are on your `PATH` when you run the pipeline.
+On Biowulf, the launcher loads `nextflow/25.10` and selects the Biowulf profile
+for you.
 
 ## Install the MOSuite CLI
 
-For example, to install from a Git checkout with pip:
+To install with pip from a Git checkout:
 
 ```sh
 git clone https://github.com/CCBR/MOSuite-Nextflow.git
@@ -39,6 +39,6 @@ files. Initial installation and Nextflow plugin downloads require internet acces
 mosuite-nxf init --output /path/to/project
 ```
 
-This copies `nextflow.config`, `conf/`, and `assets/` into the launch directory
-and creates `log/`. Initialize separate directories for independent projects.
+`mosuite-nxf init` copies `nextflow.config`, `conf/`, and `assets/` into the
+launch directory and creates `log/`. Use a separate directory for each project.
 See [Running the pipeline](run.md) for analysis and infrastructure-test examples.
