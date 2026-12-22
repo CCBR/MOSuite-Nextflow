@@ -35,7 +35,7 @@ def test_container_profile(tmp_path, profile):
         assert f"{profile}.autoMounts = true" in result.stdout
 
 
-@pytest.mark.parametrize("profile", ["apptainer", "singularity"])
+@pytest.mark.parametrize("profile", ["apptainer", "singularity", "frce"])
 def test_cache_images(tmp_path, monkeypatch, profile):
     """List the unique image and resolve it from the requested writable cache."""
     monkeypatch.chdir(tmp_path)
@@ -75,3 +75,21 @@ def test_biowulf_config(tmp_path, monkeypatch):
     assert "apptainer.pullTimeout = '20 min'" in config
     assert "process.scratch = '/lscratch/$SLURM_JOB_ID'" in config
     assert "process.resourceLimits" in config
+
+
+def test_frce_config(tmp_path):
+    """Load the FRCE Singularity profile with the shared cache defaults."""
+    result = subprocess.run(
+        ["nextflow", "config", str(REPO), "-profile", "frce,slurm", "-flat"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    config = result.stdout
+    assert "singularity.enabled = true" in config
+    assert "singularity.autoMounts = true" in config
+    assert "singularity.cacheDir = '/mnt/projects/CCBR-Pipelines/SIFs'" in config
+    assert "process.stageInMode = 'symlink'" in config
+    assert "process.stageOutMode = 'rsync'" in config
+    assert "process.cache = 'lenient'" in config

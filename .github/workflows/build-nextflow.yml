@@ -42,14 +42,6 @@ jobs:
           pixi run mosuite-nxf --help
           pixi run mosuite-nxf --version
           pixi run mosuite-nxf --citation
-      - name: Upload CLI stub workflow log
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: nextflow-log
-          include-hidden-files: true
-          path: .nf-test/tests/*/meta/nextflow.log
-
   nf-test-changes:
     name: Select nf-tests
     runs-on: ubuntu-latest
@@ -69,7 +61,7 @@ jobs:
           base: ${{ github.event.pull_request.base.sha }}
           include: .github/include.yml
           ignored: >-
-            .git/* .gitpod.yml .prettierignore .prettierrc.yml *.md *.png
+            .git/* .gitpod.yml .prettierignore .prettierrc.yml *.md *.qmd *.png
             modules.json tower.yml CITATION.cff
       - name: Select the full suite on pushes and manual runs
         id: all

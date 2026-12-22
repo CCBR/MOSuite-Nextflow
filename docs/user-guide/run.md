@@ -39,15 +39,15 @@ Submit to SLURM on Biowulf:
 mosuite-nxf run --output /path/to/project --mode slurm -profile test
 ```
 
-The launcher performs a preview before execution and resumes previously
-completed tasks by default. Use `--forceall` to disable resume. An explicit
-`-preview` runs locally, including when `--mode slurm` is selected.
+The launcher previews the workflow before it runs and resumes completed tasks
+by default. Use `--forceall` to disable resume. If you pass `-preview`, the
+preview runs locally even with `--mode slurm`.
 
 For your own data, replace `-profile test` with
-`--samplesheet /absolute/path/to/metadata.csv --counts /absolute/path/to/counts.csv`,
-retaining `-profile docker`, `-profile singularity`, or `-profile apptainer` for local runs.
-Relative data and configuration paths are resolved from the initialized
-launch directory.
+`--samplesheet /absolute/path/to/metadata.csv --counts /absolute/path/to/counts.csv`.
+Keep `-profile docker`, `-profile singularity`, or `-profile apptainer` for
+local runs. If you use relative paths for data or config files, they're relative
+to the launch directory you initialized.
 
 Nextflow options such as `-profile`, `-params-file`, `-c`, and `-work-dir`
 are forwarded unchanged. `--output` controls the launch directory;
@@ -55,9 +55,9 @@ are forwarded unchanged. `--output` controls the launch directory;
 
 ## Use MOSuite in another Nextflow pipeline
 
-Check out a pinned revision of MOSuite-Nextflow locally (for example as a Git
-submodule at `vendor/MOSuite-Nextflow`). The include needs the checkout, including
-its `modules/` directory, not just the workflow file.
+Check out a pinned revision of MOSuite-Nextflow. For example, you can add it as
+a Git submodule at `vendor/MOSuite-Nextflow`. Keep the full checkout, including
+`modules/`, so Nextflow can load the workflow and its modules:
 
 ```groovy
 include { MOSUITE } from './vendor/MOSuite-Nextflow/workflows/mosuite'
@@ -72,18 +72,20 @@ directory for the exported dataset tables. Use the `MOSUITE` call in the
 checkout's `main.nf` as the reference for the fields and their order. The
 standalone pipeline's parameter defaults and validation are not imported.
 
-Use `MOSUITE.out.filter_diff_moo` to feed the final `.rds` files into downstream
-processes. Earlier steps emit their own `*_moo` channels. The expression heatmap
-is emitted as `heatmap_moo` and `heatmap_figures`. The 2D PCA plot is emitted as
-`pca_2d_figures`, and its optional interactive version as `pca_2d_html`. The
-interactive 3D PCA plot is emitted as `pca_3d_figures`. The enhanced volcano
-plots are emitted as `volcano_enhanced_figures` and their data as
-`volcano_enhanced_data`. The volcano summary plot is emitted as
-`volcano_summary_figures` and its table of significant features as
-`volcano_summary_data`. The Venn diagram is emitted as `venn_figures` and its
-intersections as `venn_data`. The exported tables of the final dataset are
-emitted as the `moo_properties` directory. Figures are emitted separately as
-`*_figures` and may be absent. The caller decides which channels to publish.
+Use `MOSUITE.out.filter_diff_moo` to pass the final `.rds` files to downstream
+processes. Earlier steps have their own `*_moo` channels. Figure channels
+(`*_figures`) are separate and may be absent. Choose which channels to publish
+in your calling workflow.
+
+| Output                 | Channels                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| Expression heatmap     | `heatmap_moo` (dataset), `heatmap_figures` (plot)                               |
+| 2D PCA                 | `pca_2d_figures` (plot), `pca_2d_html` (optional interactive plot)              |
+| 3D PCA                 | `pca_3d_figures` (interactive plot)                                             |
+| Enhanced volcano plots | `volcano_enhanced_figures` (plots), `volcano_enhanced_data` (plotted values)    |
+| Volcano summary        | `volcano_summary_figures` (plot), `volcano_summary_data` (significant features) |
+| Venn diagram           | `venn_figures` (plot), `venn_data` (intersections)                              |
+| Final dataset tables   | `moo_properties` (directory)                                                    |
 
 In the calling pipeline's `nextflow.config`, use
 `includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'` to load the
@@ -106,6 +108,10 @@ On Biowulf, Nextflow uses Apptainer and checks the shared image library at
 `mosuite-nxf run` to use a different writable cache with Apptainer or Singularity.
 This does not change the shared image library.
 
+On FRCE, the launcher selects the FRCE profile and uses Singularity with the
+shared cache at `/mnt/projects/CCBR-Pipelines/SIFs`. Pass `--sif-cache` to use
+a different cache directory.
+
 To list or pre-cache the workflow images before running an analysis:
 
 ```sh
@@ -113,11 +119,11 @@ mosuite-nxf cache --dry-run
 mosuite-nxf cache --sif-cache /path/to/cache
 ```
 
-The cache command defaults to the Biowulf profile on Biowulf and Singularity
-elsewhere. Pass `--profile apptainer` or `--profile singularity` to choose
-explicitly. Nextflow must be on your `PATH`; pulling uncached images also
-requires the selected engine. To reuse a custom cache, pass the same directory
-to `run --sif-cache`.
+The cache command defaults to the Biowulf profile on Biowulf, the FRCE profile
+on FRCE, and Singularity elsewhere. Pass `--profile biowulf`, `--profile frce`,
+`--profile apptainer`, or `--profile singularity` to choose explicitly. Nextflow
+must be on your `PATH`; pulling uncached images also requires the selected
+engine. To reuse a custom cache, pass the same directory to `run --sif-cache`.
 
 Container images are pinned in `conf/containers.config`. To use a different
 MOSuite image, override it in a custom config passed with `-c`:
@@ -126,5 +132,5 @@ MOSuite image, override it in a custom config passed with `-c`:
 params.containers.mosuite = 'nciccbr/mosuite:<tag>'
 ```
 
-Reports, traces, and provenance are written beneath
-`<outputDir>/pipeline_info`. Set `--tracedir` to override that location.
+Look in `<outputDir>/pipeline_info` for reports, traces, and provenance files.
+To save them elsewhere, set `--tracedir`.
