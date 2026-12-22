@@ -1,0 +1,43 @@
+---
+title: Preparing input files
+---
+
+Supply a sample metadata table (`--samplesheet`) and a raw feature count
+matrix (`--counts`). The pipeline reads delimited tables such as CSV or TSV.
+
+## Sample metadata
+
+Use one row per sample. Put the unique sample ID in the first column. With the
+default settings, include `Group` for conditions, `Batch` for batch assignments,
+`Label` for plot labels, and `Replicate` for the heatmap annotation.
+
+```csv
+Sample,Group,Replicate,Batch,Label
+A1,A,1,batch1,A1
+B1,B,1,batch1,B1
+```
+
+## Raw counts
+
+Use one row per feature and put its ID in the first column. Each remaining column
+contains raw numeric counts for one sample. Match the count column headers to
+the sample IDs in the metadata exactly.
+
+```csv
+GeneName,A1,B1
+Gene1,34,72
+Gene2,819,403
+```
+
+These snippets show the file layout only. Use the
+[test dataset](test-data.qmd) for a runnable example.
+
+## Analysis settings
+
+Set `diff_contrasts` to the comparisons you want, using values from the column
+named by `diff_contrast_colname` (`Group` by default). For example, `B-A`
+compares group B against group A. The default contrasts (`B-A,C-A,B-C`) are
+set up for the test dataset, so change them if your groups differ. If you
+rename metadata columns, update the corresponding analysis and plotting
+parameters. Check the [parameter reference](params.qmd) for column names and
+count-filtering thresholds before running.

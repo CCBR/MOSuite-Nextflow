@@ -1,8 +1,9 @@
-# Getting started
+---
+title: Getting started
+---
 
 MOSuite-Nextflow takes a sample metadata table and a count matrix. If you're
-starting with raw sequencing reads, generate a count matrix first (such as
-with a CCBR pipeline).
+starting with raw sequencing reads, generate a count matrix first.
 [MOSuite](https://github.com/CCBR/MOSuite) cleans and filters the counts,
 normalizes them, corrects for batch effects, runs differential analysis, and
 filters the results.
@@ -41,6 +42,7 @@ files. Initial installation and Nextflow plugin downloads require internet acces
 mosuite-nxf init --output /path/to/project
 ```
 
-`mosuite-nxf init` copies `nextflow.config`, `conf/`, and `assets/` into the
-launch directory and creates `log/`. Initialize each project in its own directory.
-See [Running the pipeline](run.md) for analysis and infrastructure-test examples.
+Use a separate launch directory for each project. Then
+[run the test dataset](test-data.qmd) to check your setup, or
+[prepare your own files](preparing-files.qmd) and follow the
+[`run` reference](../cli/run.qmd).

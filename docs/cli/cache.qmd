@@ -1,0 +1,32 @@
+---
+title: mosuite-nxf cache
+---
+
+List the container images used by the installed pipeline without pulling them:
+
+```sh
+mosuite-nxf cache --dry-run
+```
+
+Omit `--dry-run` to fetch any missing images. The command needs Nextflow on
+your `PATH`, and pulling images requires the selected container engine.
+Use `--profile biowulf`, `--profile frce`, `--profile apptainer`, or
+`--profile singularity` to select a profile. By default, the command detects
+Biowulf and FRCE and uses Singularity elsewhere.
+
+| Site | Engine | Shared image library | Default writable cache |
+| --- | --- | --- | --- |
+| Biowulf | Apptainer | `/data/CCBR_Pipeliner/SIFs` | `/data/$USER/nxf_singularity_cache` |
+| FRCE | Singularity | `/mnt/projects/CCBR-Pipelines/SIFs` | `/scratch/cluster_scratch/$USER/nxf_singularity_cache` |
+
+To cache images in a different writable directory, use `--sif-cache`:
+
+```sh
+mosuite-nxf cache --sif-cache /path/to/cache
+```
+
+Pass the same `--sif-cache /path/to/cache` to [`mosuite-nxf run`](run.qmd)
+to reuse the images there. This option does not change the shared library.
+
+The MOSuite image is pinned in `conf/containers.config`. To use another image
+for a run, set `params.containers.mosuite` in a Nextflow config passed with `-c`.

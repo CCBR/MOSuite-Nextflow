@@ -1,17 +1,17 @@
 ---
-pagetitle: Pipeline Parameters
+title: Pipeline parameters
 aliases: [params/]
 ---
 
-# How to set pipeline parameters
+## How to set pipeline parameters
 
 Any parameter can be set via the CLI using two hyphens (`--`) followed by the
 parameter name and value. For example:
 
 ```sh
-mosuite-nxf run --output /data/$USER/mosuite_project \
-    --samplesheet /data/$USER/sample_metadata.csv \
-    --counts /data/$USER/raw_counts.csv \
+mosuite-nxf run --output /path/to/project --mode local -profile docker \
+    --samplesheet /path/to/sample_metadata.csv \
+    --counts /path/to/raw_counts.csv \
     --diff_contrasts "B-A,C-A"
 ```
 
@@ -20,8 +20,8 @@ Store parameters in a YAML file to reuse or share a configuration. For example:
 `params.yml`
 
 ```YAML
-samplesheet: /data/$USER/sample_metadata.csv
-counts: /data/$USER/raw_counts.csv
+samplesheet: /path/to/sample_metadata.csv
+counts: /path/to/raw_counts.csv
 diff_contrast_colname: Group
 diff_contrasts: B-A,C-A
 ```
@@ -29,9 +29,11 @@ diff_contrasts: B-A,C-A
 You can then use these parameters with the `-params-file` option:
 
 ```sh
-mosuite-nxf run --output /data/$USER/mosuite_project \
-    -params-file params.yml
+mosuite-nxf run --output /path/to/project --mode local -profile docker \
+    -params-file /path/to/params.yml
 ```
+
+For the names and locations of generated files, see [Analysis outputs](output.qmd).
 
 ## Expression heatmap
 
@@ -47,9 +49,6 @@ plot_expr_heatmap_group_columns: Group,Batch
 
 Set `plot_expr_heatmap_group_columns` to column names from your samplesheet.
 
-- `plot_expr_heatmap/figures/heatmap/expr_heatmap.png`: expression heatmap.
-- `plot_expr_heatmap/moo_plot_expr_heatmap.rds`: the full input dataset, unchanged.
-
 ## 2D PCA
 
 After normalization, the pipeline plots the first two principal components of
@@ -63,11 +62,6 @@ plot_pca_2d_sub_count_type: voom
 plot_pca_2d_interactive_plots: true
 ```
 
-The pipeline writes `plot_pca_2d/figures/pca/pca_2D.png` to the results
-directory. To also save an interactive HTML version, set
-`plot_pca_2d_interactive_plots: true`; the pipeline writes
-`plot_pca_2d/figures/pca/pca_2D.html`.
-
 ## 3D PCA
 
 After normalization, the pipeline also plots the first three principal
@@ -78,8 +72,6 @@ other components or change the title, add these settings to `params.yml`:
 plot_pca_3d_principal_components: "1,2,4"
 plot_pca_3d_plot_title: Filtered counts
 ```
-
-Open `plot_pca_3d/figures/pca/pca_3D.html` in a browser to rotate and zoom.
 
 ## Enhanced volcano plots
 
@@ -94,14 +86,11 @@ plot_volcano_enhanced_signif_colname: B-A_adjpval,C-A_adjpval
 plot_volcano_enhanced_custom_gene_list: Gene1,Gene2
 ```
 
-- `plot_volcano_enhanced/figures/diff/`: one `volcano_enhanced_<contrast>.png` per contrast.
-- `plot_volcano_enhanced/volcano_enhanced_data.csv`: the plotted values.
-
 ## Volcano summary
 
 After differential filtering, the pipeline combines the volcano plots of all
 contrasts into one figure and lists the features that pass the significance
-(`plot_volcano_summary_signif_threshold: 0.05`) and fold change
+(`plot_volcano_summary_signif_threshold: 0.05`) and log fold change
 (`plot_volcano_summary_change_threshold: 1`) thresholds. To use stricter
 thresholds or stack the panels, add these settings to `params.yml`:
 
@@ -111,9 +100,6 @@ plot_volcano_summary_change_threshold: 2
 plot_volcano_summary_use_default_grid_layout: false
 plot_volcano_summary_number_of_rows_in_grid_layout: 3
 ```
-
-- `plot_volcano_summary/figures/diff/volcano_summary.png`: the combined plot.
-- `plot_volcano_summary/volcano_summary_data.csv`: significant features for each contrast.
 
 ## Venn diagram
 
@@ -131,22 +117,6 @@ plot_venn_diagram_venn_numbers_format: raw-percent
 With MOSuite v0.5.1, keep the default `Venn diagram` plot type.
 `plot_venn_diagram_plot_type: Intersection plot` fails when MOSuite saves the
 plot.
-
-- `plot_venn_diagram/figures/diff/venn_diagram.png`: the Venn diagram.
-- `plot_venn_diagram/venn_diagram_data.csv`: features in each intersection.
-
-## Dataset properties
-
-The `write_multiomicdataset_properties/moo-properties/` directory contains the
-final multiOmicDataSet as tables, so you can inspect it without loading the
-`.rds` file:
-
-- `sample_metadata.csv`: sample metadata.
-- `feature_annotation.csv`: feature annotations.
-- `counts/`: one CSV per count type.
-- `analyses/`: differential results as CSV and sample colors as `.rds`.
-
-Use `moo_properties_output_dir` to change the directory name.
 
 {{< include _params-table.qmd >}}
 

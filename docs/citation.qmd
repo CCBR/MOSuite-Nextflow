@@ -1,0 +1,14 @@
+---
+title: Citation
+---
+
+When citing MOSuite-Nextflow, use the citation metadata in
+[`CITATION.cff`](https://github.com/CCBR/MOSuite-Nextflow/blob/main/CITATION.cff).
+Print the citation for your installed version in BibTeX:
+
+```sh
+mosuite-nxf cite
+```
+
+See `mosuite-nxf cite --help` for other formats. For the R package that
+performs the analysis, see [MOSuite](https://github.com/CCBR/MOSuite).

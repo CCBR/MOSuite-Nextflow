@@ -1,0 +1,40 @@
+---
+title: Analysis outputs
+---
+
+The pipeline publishes to `results/` under the launch directory by default,
+or `results/test/` with the `test` profile. Set `--outputDir` to override the
+results directory. The paths below are relative to that directory.
+
+## Differential results
+
+Start with `write_multiomicdataset_properties/moo-properties/` for results you
+can inspect without loading the R dataset:
+
+- `analyses/`: differential results as CSV files and sample colors as an RDS file.
+- `counts/`: CSV files for the count types stored in the dataset.
+- `sample_metadata.csv` and `feature_annotation.csv`: sample and feature tables.
+
+Set `moo_properties_output_dir` to rename the `moo-properties` directory.
+For further analysis in R, use `filter_diff/moo_filter_diff.rds`, which holds
+the final `multiOmicDataSet`. Intermediate datasets are also published under
+their step names, such as `normalize_counts/` and `diff_counts/`.
+
+## Plots
+
+| Directory | Files to look for |
+| --- | --- |
+| `plot_expr_heatmap/` | `figures/heatmap/expr_heatmap.png`, the expression heatmap; `moo_plot_expr_heatmap.rds`, the unchanged dataset passed to the plotting step |
+| `plot_pca_2d/` | `figures/pca/pca_2D.png` and optional `figures/pca/pca_2D.html` |
+| `plot_pca_3d/` | `figures/pca/pca_3D.html`, an interactive PCA plot |
+| `plot_volcano_enhanced/` | Per-contrast plots under `figures/diff/` and plotted values in `volcano_enhanced_data.csv` |
+| `plot_volcano_summary/` | `figures/diff/volcano_summary.png` and significant features in `volcano_summary_data.csv` |
+| `plot_venn_diagram/` | `figures/diff/venn_diagram.png` and shared features in `venn_diagram_data.csv` |
+
+See [Pipeline parameters](params.qmd) to change plot settings and thresholds.
+
+## Run reports
+
+Look in `pipeline_info/` for the execution report, timeline, task trace,
+workflow DAG, and `bco.json` provenance file. Set `--tracedir` to save those
+files elsewhere.

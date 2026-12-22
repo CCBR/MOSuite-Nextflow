@@ -1,0 +1,35 @@
+---
+title: mosuite-nxf run
+aliases: [/user-guide/run.html]
+---
+
+After you [initialize](init.qmd) the launch directory and
+[prepare your inputs](../user-guide/preparing-files.qmd), run:
+
+```sh
+mosuite-nxf run --output /path/to/project --mode local -profile docker \
+    --samplesheet /path/to/metadata.csv --counts /path/to/counts.csv \
+    --diff_contrasts "B-A"
+```
+
+Choose the profile for your container engine (`docker`, `apptainer`, or
+`singularity`). On Biowulf and FRCE, use `--mode slurm` without a local container
+profile. The launcher selects Apptainer on Biowulf and Singularity on FRCE.
+
+| Option | What it controls |
+| --- | --- |
+| `--output` | The initialized launch directory. Defaults to the current directory. |
+| `--mode` | `local` runs Nextflow in the current session; `slurm` (the default) submits a Slurm driver job. |
+| `--forceall`, `-F` | Start without Nextflow's `-resume`. By default, the launcher reuses completed tasks when possible. |
+| `--sif-cache` | Override the writable Apptainer or Singularity cache. See [`cache`](cache.qmd) for site defaults. |
+| `-preview` | Preview without executing tasks. An explicit preview runs in the current session even with `--mode slurm`. |
+
+The launcher previews before an ordinary run and forwards Nextflow options
+such as `-profile`, `-params-file`, `-c`, and `-work-dir`. Relative input and
+configuration paths resolve from the launch directory. Use `--outputDir`
+to change where Nextflow publishes results, independently of `--output`.
+
+Limit per-task resource requests, including retries, with `--max_cpus`,
+`--max_memory`, and `--max_time`. See [Pipeline parameters](../user-guide/params.qmd)
+for analysis settings or [Run the test dataset](../user-guide/test-data.qmd)
+for preview and stub examples.

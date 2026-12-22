@@ -1,0 +1,7 @@
+---
+title: License
+---
+
+MOSuite-Nextflow is distributed under the MIT License. See the repository's
+[`LICENSE`](https://github.com/CCBR/MOSuite-Nextflow/blob/main/LICENSE) for the
+full text.
