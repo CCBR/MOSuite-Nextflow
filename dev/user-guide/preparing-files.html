@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>preparing-files – MOSuite-Nextflow</title>
+<title>Preparing input files – MOSuite-Nextflow</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../user-guide/test-data.html" rel="next">
+<link href="../user-guide/getting-started.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -269,24 +271,6 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../user-guide/getting-started.html"> 
-<span class="menu-text">User Guide</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../contributing.html"> 
-<span class="menu-text">Contributing</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/MOSuite-Nextflow"> <i class="bi bi-github" role="img">
@@ -305,7 +289,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">2. Preparing Files</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">Preparing input files</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -328,51 +312,100 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User Guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User Guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">2. Preparing Files</span></a>
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run the test dataset</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/test-info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Analysis outputs</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/params.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pipeline Parameters</span></a>
+ <span class="menu-text">Pipeline parameters</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">CLI reference</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: CLI reference">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">mosuite-nxf init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">mosuite-nxf run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">mosuite-nxf cache</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">FAQ</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: FAQ">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
@@ -383,10 +416,19 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../contributing.html" class="sidebar-item-text sidebar-link">
@@ -399,14 +441,20 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -417,187 +465,56 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#preparing-files" id="toc-preparing-files" class="nav-link active" data-scroll-target="#preparing-files">2. Preparing Files</a>
-  <ul class="collapse">
-  <li><a href="#configs" id="toc-configs" class="nav-link" data-scroll-target="#configs">2.1 Configs</a>
-  <ul class="collapse">
-  <li><a href="#cluster-config" id="toc-cluster-config" class="nav-link" data-scroll-target="#cluster-config">2.1.1 Cluster Config</a></li>
-  <li><a href="#tools-config" id="toc-tools-config" class="nav-link" data-scroll-target="#tools-config">2.1.2 Tools Config</a></li>
-  <li><a href="#config-yaml" id="toc-config-yaml" class="nav-link" data-scroll-target="#config-yaml">2.1.3 Config YAML</a></li>
-  </ul></li>
-  <li><a href="#preparing-manifests" id="toc-preparing-manifests" class="nav-link" data-scroll-target="#preparing-manifests">2.2 Preparing Manifests</a>
-  <ul class="collapse">
-  <li><a href="#samples-manifest-required" id="toc-samples-manifest-required" class="nav-link" data-scroll-target="#samples-manifest-required">2.2.1 Samples Manifest (REQUIRED)</a></li>
-  </ul></li>
-  </ul></li>
+  <li><a href="#sample-metadata" id="toc-sample-metadata" class="nav-link active" data-scroll-target="#sample-metadata">Sample metadata</a></li>
+  <li><a href="#raw-counts" id="toc-raw-counts" class="nav-link" data-scroll-target="#raw-counts">Raw counts</a></li>
+  <li><a href="#analysis-settings" id="toc-analysis-settings" class="nav-link" data-scroll-target="#analysis-settings">Analysis settings</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/preparing-files.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/preparing-files.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/preparing-files.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/preparing-files.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">2. Preparing Files</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">Preparing input files</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Preparing input files</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<p>This should describe any input files needed, including config files, manifest files, and sample files. An example is provided below.</p>
-<section id="preparing-files" class="level1">
-<h1>2. Preparing Files</h1>
-<p>The pipeline is controlled through editing configuration and manifest files. Defaults are found in the /WORKDIR/config and /WORKDIR/manifest directories, after initialization.</p>
-<section id="configs" class="level2">
-<h2 class="anchored" data-anchor-id="configs">2.1 Configs</h2>
-<p>The configuration files control parameters and software of the pipeline. These files are listed below:</p>
-<ul>
-<li>config/config.yaml</li>
-<li>resources/cluster.yaml</li>
-<li>resources/tools.yaml</li>
-</ul>
-<section id="cluster-config" class="level3">
-<h3 class="anchored" data-anchor-id="cluster-config">2.1.1 Cluster Config</h3>
-<p>The cluster configuration file dictates the resources to be used during submission to Biowulf HPC. There are two different ways to control these parameters - first, to control the default settings, and second, to create or edit individual rules. These parameters should be edited with caution, after significant testing.</p>
-</section>
-<section id="tools-config" class="level3">
-<h3 class="anchored" data-anchor-id="tools-config">2.1.2 Tools Config</h3>
-<p>The tools configuration file dictates the version of each software or program that is being used in the pipeline.</p>
-</section>
-<section id="config-yaml" class="level3">
-<h3 class="anchored" data-anchor-id="config-yaml">2.1.3 Config YAML</h3>
-<p>There are several groups of parameters that are editable for the user to control the various aspects of the pipeline. These are :</p>
-<ul>
-<li>Folders and Paths
-<ul>
-<li>These parameters will include the input and output files of the pipeline, as well as list all manifest names.</li>
-</ul></li>
-<li>User parameters
-<ul>
-<li>These parameters will control the pipeline features. These include thresholds and whether to perform processes.</li>
-</ul></li>
-<li>References
-<ul>
-<li>These parameters will control the location of index files, spike-in references, adaptors and species calling information.</li>
-</ul></li>
-</ul>
-<section id="user-parameters" class="level4">
-<h4 class="anchored" data-anchor-id="user-parameters">2.1.3.1 User Parameters</h4>
-<section id="duplication-status" class="level5">
-<h5 class="anchored" data-anchor-id="duplication-status">2.1.3.1.1 Duplication Status</h5>
-<p>Users can select duplicated peaks (dedup) or non-deduplicated peaks (no_dedup) through the user parameter.</p>
-<pre><code>dupstatus: "dedup, no_dedup"</code></pre>
-</section>
-<section id="macs2-additional-option" class="level5">
-<h5 class="anchored" data-anchor-id="macs2-additional-option">2.1.3.1.2 Macs2 additional option</h5>
-<p>MACS2 can be run with or without the control. adding a control will increase peak specificity Selecting “Y” for the <code>macs2_control</code> will run the paired control sample provided in the sample manifest</p>
-</section>
-</section>
-<section id="references" class="level4">
-<h4 class="anchored" data-anchor-id="references">2.1.3.2 References</h4>
-<p>Additional reference files may be added to the pipeline, if other species were to be used.</p>
-<p>The absolute file paths which must be included are:</p>
-<ol type="1">
-<li>fa: “/path/to/species.fa”</li>
-<li>blacklist: “/path/to/blacklistbed/species.bed”</li>
-</ol>
-<p>The following information must be included:</p>
-<ol type="1">
-<li>regions: “list of regions to be included; IE chr1 chr2 chr3”</li>
-<li>macs2_g: “macs2 genome shorthand; IE mm IE hs”</li>
-</ol>
-</section>
-</section>
-</section>
-<section id="preparing-manifests" class="level2">
-<h2 class="anchored" data-anchor-id="preparing-manifests">2.2 Preparing Manifests</h2>
-<p>There are two manifests, one which required for all pipelines and one that is only required if running a differential analysis. These files describe information on the samples and desired contrasts. The paths of these files are defined in the snakemake_config.yaml file. These files are:</p>
-<ul>
-<li>samplemanifest</li>
-<li>contrasts</li>
-</ul>
-<section id="samples-manifest-required" class="level3">
-<h3 class="anchored" data-anchor-id="samples-manifest-required">2.2.1 Samples Manifest (REQUIRED)</h3>
-<p>This manifest will include information to sample level information. It includes the following column headers:</p>
-<ul>
-<li>sampleName: the sample name WITHOUT replicate number (IE “SAMPLE”)</li>
-<li>replicateNumber: the sample replicate number (IE “1”)</li>
-<li>isControl: whether the sample should be identified as a control (IE “Y”)</li>
-<li>controlName: the name of the control to use for this sample (IE “CONTROL”)</li>
-<li>controlReplicateNumber: the replicate number of the control to use for this sample (IE “1”)</li>
-<li>path_to_R1: the full path to R1 fastq file (IE “/path/to/sample1.R1.fastq”)</li>
-<li>path_to_R2: the full path to R1 fastq file (IE “/path/to/sample2.R2.fastq”)</li>
-</ul>
-<p>An example sampleManifest file is shown below:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 13%">
-<col style="width: 6%">
-<col style="width: 3%">
-<col style="width: 13%">
-<col style="width: 9%">
-<col style="width: 27%">
-<col style="width: 27%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>sampleName</th>
-<th>replicateNumber</th>
-<th>isControl</th>
-<th>controlName</th>
-<th>controlReplicateNumber</th>
-<th>path_to_R1</th>
-<th>path_to_R2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>53_H3K4me3</td>
-<td>1</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_1.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_1.R2.fastq.gz</td>
-</tr>
-<tr class="even">
-<td>53_H3K4me3</td>
-<td>2</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_2.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_2.R2.fastq.gz</td>
-</tr>
-<tr class="odd">
-<td>HN6_H3K4me3</td>
-<td>1</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_1.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_1.R2.fastq.gz</td>
-</tr>
-<tr class="even">
-<td>HN6_H3K4me3</td>
-<td>2</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_2.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_2.R2.fastq.gz</td>
-</tr>
-<tr class="odd">
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>Y</td>
-<td>-</td>
-<td>-</td>
-<td>PIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R2.fastq.gz</td>
-</tr>
-</tbody>
-</table>
+</header>
 
 
+<p>Supply a sample metadata table (<code>--samplesheet</code>) and a raw feature count matrix (<code>--counts</code>). The pipeline reads delimited tables such as CSV or TSV.</p>
+<section id="sample-metadata" class="level2">
+<h2 class="anchored" data-anchor-id="sample-metadata">Sample metadata</h2>
+<p>Use one row per sample. Put the unique sample ID in the first column. With the default settings, include <code>Group</code> for conditions, <code>Batch</code> for batch assignments, <code>Label</code> for plot labels, and <code>Replicate</code> for the heatmap annotation.</p>
+<pre class="csv"><code>Sample,Group,Replicate,Batch,Label
+A1,A,1,batch1,A1
+B1,B,1,batch1,B1</code></pre>
 </section>
+<section id="raw-counts" class="level2">
+<h2 class="anchored" data-anchor-id="raw-counts">Raw counts</h2>
+<p>Use one row per feature and put its ID in the first column. Each remaining column contains raw numeric counts for one sample. Match the count column headers to the sample IDs in the metadata exactly.</p>
+<pre class="csv"><code>GeneName,A1,B1
+Gene1,34,72
+Gene2,819,403</code></pre>
+<p>These snippets show the file layout only. Use the <a href="../user-guide/test-data.html">test dataset</a> for a runnable example.</p>
 </section>
+<section id="analysis-settings" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-settings">Analysis settings</h2>
+<p>Set <code>diff_contrasts</code> to the comparisons you want, using values from the column named by <code>diff_contrast_colname</code> (<code>Group</code> by default). For example, <code>B-A</code> compares group B against group A. The default contrasts (<code>B-A,C-A,B-C</code>) are set up for the test dataset, so change them if your groups differ. If you rename metadata columns, update the corresponding analysis and plotting parameters. Check the <a href="../user-guide/params.html">parameter reference</a> for column names and count-filtering thresholds before running.</p>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -1125,15 +1042,27 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../user-guide/getting-started.html" class="pagination-link" aria-label="User Guide">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">User Guide</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../user-guide/test-data.html" class="pagination-link" aria-label="Run the test dataset">
+        <span class="nav-page-text">Run the test dataset</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Copyright © 2023-2026 <a href="https://github.com/CCBR">CCR Collaborative Bioinformatics Resource</a></p>
+<p>Copyright © 2026 <a href="https://github.com/CCBR">CCR Collaborative Bioinformatics Resource</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/preparing-files.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/preparing-files.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/preparing-files.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/preparing-files.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
