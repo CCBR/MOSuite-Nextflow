@@ -3,9 +3,9 @@ title: MOSuite-Nextflow
 ---
 
 MOSuite-Nextflow runs differential multi-omics analysis with the
-[MOSuite R package](https://github.com/CCBR/MOSuite). It takes a raw feature
-count matrix and sample metadata, then produces differential results, plots,
-and an R dataset for further analysis.
+[MOSuite R package](https://github.com/CCBR/MOSuite). Provide a raw feature
+count matrix and sample metadata; the workflow produces differential results,
+plots, and an R dataset for further analysis.
 
 [![build](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml)
 [![docs](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml)
@@ -16,7 +16,7 @@ and an R dataset for further analysis.
 
 ## Help and contributing
 
-Check [Troubleshooting](user-guide/troubleshooting.qmd), ask a question in
+Start with [Troubleshooting](user-guide/troubleshooting.qmd), ask a question in
 [GitHub Discussions](https://github.com/CCBR/MOSuite-Nextflow/discussions), or
 [report a bug](https://github.com/CCBR/MOSuite-Nextflow/issues/new/choose).
-See [How to contribute](contributing.qmd) to propose a change.
+For contribution instructions, see [How to contribute](contributing.qmd).

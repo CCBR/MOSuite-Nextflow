@@ -99,10 +99,10 @@ pixi run lint-python
 pixi run lint-schema
 ```
 
-The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
-[nf-test](https://www.nf-test.com) runs the pipeline and module tests, including
-stub output publication, provenance, and resource limits. The default checks
-do not need a container engine.
+Pytest covers the CLI, packaging, and Nextflow profile resolution.
+[nf-test](https://www.nf-test.com) checks the pipeline and modules, including
+stub output publication, provenance, and resource limits. These checks don't
+need a container engine.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
@@ -127,8 +127,7 @@ If you intentionally change a process's outputs, update the snapshots with
 If you have added a new feature or changed the API of an existing feature,
 you will likely need to update the documentation in `docs/`.
 
-To preview documentation changes locally, install the docs environment and
-run Quarto:
+To preview the docs, install the docs environment and start Quarto:
 
 ```sh
 pixi install -e docs
@@ -137,7 +136,8 @@ pixi run -e docs docs-preview
 
 #### GitHub Actions
 
-When a PR is made, the code needs to be built via GitHub Actions. You can click the Actions tab to see any errors or request help from the pipeliner developers.
+GitHub Actions runs the pipeline checks on each PR. Open the Actions tab to see
+any errors.
 
 ### Commit and push your changes
 
