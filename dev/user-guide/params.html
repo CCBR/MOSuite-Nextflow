@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0f2d48003d4795890a244ce7500b71cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2c229b35ee45d20854aa10b86a2471d0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
@@ -454,7 +454,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#how-to-set-pipeline-parameters" id="toc-how-to-set-pipeline-parameters" class="nav-link active" data-scroll-target="#how-to-set-pipeline-parameters">How to set pipeline parameters</a>
   <ul class="collapse">
-  <li><a href="#expression-heatmap" id="toc-expression-heatmap" class="nav-link" data-scroll-target="#expression-heatmap">Expression heatmap</a>
+  <li><a href="#expression-heatmap" id="toc-expression-heatmap" class="nav-link" data-scroll-target="#expression-heatmap">Expression heatmap</a></li>
+  <li><a href="#d-pca" id="toc-d-pca" class="nav-link" data-scroll-target="#d-pca">2D PCA</a>
   <ul class="collapse">
   <li><a href="#inputoutput-options" id="toc-inputoutput-options" class="nav-link" data-scroll-target="#inputoutput-options">Input/output options</a></li>
   <li><a href="#clean-raw-counts" id="toc-clean-raw-counts" class="nav-link" data-scroll-target="#clean-raw-counts">Clean raw counts</a></li>
@@ -464,6 +465,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#differential-counts" id="toc-differential-counts" class="nav-link" data-scroll-target="#differential-counts">Differential counts</a></li>
   <li><a href="#filter-differential" id="toc-filter-differential" class="nav-link" data-scroll-target="#filter-differential">Filter differential</a></li>
   <li><a href="#plot-expression-heatmap" id="toc-plot-expression-heatmap" class="nav-link" data-scroll-target="#plot-expression-heatmap">Plot expression heatmap</a></li>
+  <li><a href="#plot-2d-pca" id="toc-plot-2d-pca" class="nav-link" data-scroll-target="#plot-2d-pca">Plot 2D PCA</a></li>
   <li><a href="#developer-options" id="toc-developer-options" class="nav-link" data-scroll-target="#developer-options">Developer options</a></li>
   </ul></li>
   </ul></li>
@@ -515,6 +517,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_expr_heatmap_top_genes_by_variance_to_include</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_expr_heatmap_group_columns</span><span class="kw">:</span><span class="at"> Group,Batch</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Choose columns present in your samplesheet. Under the results directory, <code>plot_expr_heatmap/figures/heatmap/expr_heatmap.png</code> contains the plot and <code>plot_expr_heatmap/moo_plot_expr_heatmap.rds</code> contains the unchanged input dataset, not just the genes shown in the plot.</p>
+</section>
+<section id="d-pca" class="level2">
+<h2 class="anchored" data-anchor-id="d-pca">2D PCA</h2>
+<p>After normalization, the pipeline plots the first two principal components of the filtered counts (<code>plot_pca_2d_count_type: filt</code>). To plot voom-normalized counts instead and also save an interactive version of the plot, add these settings to <code>params.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_count_type</span><span class="kw">:</span><span class="at"> norm</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_sub_count_type</span><span class="kw">:</span><span class="at"> voom</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_interactive_plots</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Under the results directory, <code>plot_pca_2d/figures/pca/pca_2D.png</code> contains the plot. With <code>plot_pca_2d_interactive_plots: true</code>, <code>plot_pca_2d/figures/pca/pca_2D.html</code> also contains an interactive version.</p>
 <p>This reference is generated from <a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/nextflow_schema.json"><code>nextflow_schema.json</code></a>. Edit parameter descriptions there.</p>
 <p>Nextflow pipeline for differential multi-omics analysis</p>
 <section id="inputoutput-options" class="level3">
@@ -1423,6 +1433,168 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>plot_expr_heatmap_display_numbers</code></td>
 <td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plot-2d-pca" class="level3">
+<h3 class="anchored" data-anchor-id="plot-2d-pca">Plot 2D PCA</h3>
+<p>Select counts, principal components, and labels for the 2D PCA plot.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot_pca_2d_count_type</code></td>
+<td>Type of counts to plot. Must be a name in the counts slot of the multiOmicDataSet.</td>
+<td><code>string</code></td>
+<td><code>filt</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_sub_count_type</code></td>
+<td>Sub count type within <code>count_type</code>, used when <code>count_type</code> is a list (e.g.&nbsp;<code>voom</code> within <code>norm</code>).</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_sample_id_colname</code></td>
+<td>Column name for sample IDs. Uses the first sample metadata column when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_feature_id_colname</code></td>
+<td>Column name for feature IDs. Uses the first counts column when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_group_colname</code></td>
+<td>Column name for sample groups. Defaults to <code>filter_group_colname</code>.</td>
+<td><code>string</code></td>
+<td><code>Group</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_label_colname</code></td>
+<td>Column name for sample labels. Defaults to <code>filter_label_colname</code>.</td>
+<td><code>string</code></td>
+<td><code>Label</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_samples_to_rename</code></td>
+<td>Samples to rename in format old:new,old2:new2.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_color_values</code></td>
+<td>Comma-separated group colors. Defaults to the MOSuite palette. Extra group colors are generated when needed.</td>
+<td><code>string</code></td>
+<td><code>#5954d6,#e1562c,#b80058,#00c6f8,#d163e6,#00a76c,#ff9287,#008cf9,#006e00,#796880,#FFA500,#878500</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_principal_components</code></td>
+<td>Principal components to plot (comma-separated).</td>
+<td><code>string</code></td>
+<td><code>1,2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_legend_position</code></td>
+<td>Position of the legend.</td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_point_size</code></td>
+<td>Size of points in the plot.</td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_legend_font_size</code></td>
+<td>Font size for legend text. Scaled automatically when unset.</td>
+<td><code>number</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_label_font_size</code></td>
+<td>Font size for sample labels.</td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_label_offset_x_</code></td>
+<td>X-axis offset for sample labels.</td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_label_offset_y_</code></td>
+<td>Y-axis offset for sample labels.</td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_2d_log_transform</code></td>
+<td>Log-transform counts before PCA.</td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_interactive_plots</code></td>
+<td>Also save an interactive plot as <code>pca_2D.html</code>.</td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
 <td></td>

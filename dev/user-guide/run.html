@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0f2d48003d4795890a244ce7500b71cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2c229b35ee45d20854aa10b86a2471d0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
@@ -496,8 +496,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="use-mosuite-in-another-nextflow-pipeline">Use MOSuite in another Nextflow pipeline</h2>
 <p>Check out a pinned revision of MOSuite-Nextflow locally (for example as a Git submodule at <code>vendor/MOSuite-Nextflow</code>). The include needs the checkout, including its <code>modules/</code> directory, not just the workflow file.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>include <span class="op">{</span> MOSUITE <span class="op">}</span> from <span class="st">'./vendor/MOSuite-Nextflow/workflows/mosuite'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In the calling workflow, pass a channel of <code>[samplesheet, counts]</code> file pairs and seven option lists in step order: <code>clean_args</code>, <code>filter_args</code>, <code>normalize_args</code>, <code>batch_args</code>, <code>diff_args</code>, <code>filter_diff_args</code>, and <code>heatmap_args</code>. Use the <code>MOSUITE</code> call in the checkout’s <code>main.nf</code> as the reference for the fields and their order. The standalone pipeline’s parameter defaults and validation are not imported.</p>
-<p>Use <code>MOSUITE.out.filter_diff_moo</code> to feed the final <code>.rds</code> files into downstream processes. Earlier steps emit their own <code>*_moo</code> channels. The expression heatmap is emitted as <code>heatmap_moo</code> and <code>heatmap_figures</code>. Figures are emitted separately as <code>*_figures</code> and may be absent. The caller decides which channels to publish.</p>
+<p>In the calling workflow, pass a channel of <code>[samplesheet, counts]</code> file pairs and eight option lists in step order: <code>clean_args</code>, <code>filter_args</code>, <code>normalize_args</code>, <code>batch_args</code>, <code>diff_args</code>, <code>filter_diff_args</code>, <code>heatmap_args</code>, and <code>pca_2d_args</code>. Use the <code>MOSUITE</code> call in the checkout’s <code>main.nf</code> as the reference for the fields and their order. The standalone pipeline’s parameter defaults and validation are not imported.</p>
+<p>Use <code>MOSUITE.out.filter_diff_moo</code> to feed the final <code>.rds</code> files into downstream processes. Earlier steps emit their own <code>*_moo</code> channels. The expression heatmap is emitted as <code>heatmap_moo</code> and <code>heatmap_figures</code>. The 2D PCA plot is emitted as <code>pca_2d_figures</code>, and its optional interactive version as <code>pca_2d_html</code>. Figures are emitted separately as <code>*_figures</code> and may be absent. The caller decides which channels to publish.</p>
 <p>In the calling pipeline’s <code>nextflow.config</code>, use <code>includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'</code> to load the pinned MOSuite image, or set <code>params.containers.mosuite</code> directly. Enable your container engine in the calling pipeline’s configuration.</p>
 </section>
 <section id="resources-and-container-caches" class="level2">
