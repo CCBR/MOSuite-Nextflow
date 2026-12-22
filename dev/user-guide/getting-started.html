@@ -470,20 +470,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="getting-started" class="level1">
 <h1>Getting started</h1>
-<p>MOSuite-Nextflow performs count cleaning, filtering, normalization, batch correction, differential analysis, and differential-result filtering with <a href="https://github.com/CCBR/MOSuite">MOSuite</a>. It accepts a sample metadata table and a count matrix rather than raw sequencing reads.</p>
+<p>MOSuite-Nextflow takes a sample metadata table and a count matrix. If you’re starting with raw sequencing reads, generate a count matrix first (such as with a CCBR pipeline). <a href="https://github.com/CCBR/MOSuite">MOSuite</a> cleans and filters the counts, normalizes them, corrects for batch effects, runs differential analysis, and filters the results.</p>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
-<p>Use whichever installation method works for you, including a package manager, an existing environment, or modules provided by your computing cluster:</p>
+<p>To run the pipeline, you’ll need:</p>
 <ul>
 <li>Python 3.11 or newer for the <code>mosuite-nxf</code> command.</li>
 <li>Nextflow 25.10.4 or newer to run the workflow.</li>
 <li>A container engine of your choice, such as Docker, Singularity, or Apptainer, to run the analysis. Previews and stub runs don’t need a container engine.</li>
 </ul>
-<p>Make sure the commands are available on your <code>PATH</code> when you run the pipeline. On Biowulf, the launcher loads <code>nextflow/25.10</code> and selects the Biowulf profile automatically.</p>
+<p>You can use a package manager, an existing environment, or modules from your cluster. Make sure the commands are on your <code>PATH</code> when you run the pipeline. On Biowulf, the launcher loads <code>nextflow/25.10</code> and selects the Biowulf profile for you.</p>
 </section>
 <section id="install-the-mosuite-cli" class="level2">
 <h2 class="anchored" data-anchor-id="install-the-mosuite-cli">Install the MOSuite CLI</h2>
-<p>For example, to install from a Git checkout with pip:</p>
+<p>To install with pip from a Git checkout:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/CCBR/MOSuite-Nextflow.git</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> MOSuite-Nextflow</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install .</span>
@@ -493,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="initialize-a-project" class="level2">
 <h2 class="anchored" data-anchor-id="initialize-a-project">Initialize a project</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> init <span class="at">--output</span> /path/to/project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This copies <code>nextflow.config</code>, <code>conf/</code>, and <code>assets/</code> into the launch directory and creates <code>log/</code>. Initialize separate directories for independent projects. See <a href="../user-guide/run.html">Running the pipeline</a> for analysis and infrastructure-test examples.</p>
+<p><code>mosuite-nxf init</code> copies <code>nextflow.config</code>, <code>conf/</code>, and <code>assets/</code> into the launch directory and creates <code>log/</code>. Initialize each project in its own directory. See <a href="../user-guide/run.html">Running the pipeline</a> for analysis and infrastructure-test examples.</p>
 
 
 </section>

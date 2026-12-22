@@ -472,11 +472,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="mosuite-nextflow" class="level1">
 <h1>MOSuite-Nextflow</h1>
 <p>Nextflow pipeline for differential multi-omics analysis with <a href="https://github.com/CCBR/MOSuite">Multi-OmicsSuite</a></p>
-<p><a href="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml"><img src="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml/badge.svg" class="img-fluid" alt="build"></a> <a href="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-mkdocs.yml"><img src="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-mkdocs.yml/badge.svg" class="img-fluid" alt="docs"></a></p>
+<p><a href="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml"><img src="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml/badge.svg" class="img-fluid" alt="build"></a> <a href="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml"><img src="https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml/badge.svg" class="img-fluid" alt="docs"></a></p>
 <p>See the website for detailed information, documentation, and examples: <a href="https://ccbr.github.io/MOSuite-Nextflow/" class="uri">https://ccbr.github.io/MOSuite-Nextflow/</a></p>
 <section id="quickstart" class="level2">
 <h2 class="anchored" data-anchor-id="quickstart">Quickstart</h2>
-<p>Use your preferred installation method or environment modules to provide Python 3.11 or newer, Nextflow 25.10.4 or newer, and a container engine such as Docker, Singularity, or Apptainer. Then install the MOSuite CLI:</p>
+<p>You’ll need Python 3.11 or later, Nextflow 25.10.4 or later, and a container engine such as Docker, Singularity, or Apptainer. You can install these locally or load them as environment modules. To install the MOSuite CLI:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/CCBR/MOSuite-Nextflow.git</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> MOSuite-Nextflow</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install .</span>
@@ -492,8 +492,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># run locally with apptainer</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> run <span class="at">--output</span> /data/<span class="va">$USER</span>/mosuite-project <span class="dt">\</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>   <span class="at">--mode</span> local <span class="at">-profile</span> test,apptainer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On Biowulf, use <code>--mode slurm -profile test</code>; the launcher selects the cluster profile and loads <code>nextflow/25.10</code> automatically and uses Apptainer.</p>
-<p>Use <code>mosuite-nxf cache --dry-run</code> to list container images without pulling them. Omit <code>--dry-run</code> to cache the images with Apptainer on Biowulf or Singularity elsewhere. Use <code>--profile apptainer</code> with <code>cache</code> to select Apptainer locally.</p>
+<p>On Biowulf, run with <code>--mode slurm -profile test</code>. The launcher selects the Biowulf profile, loads <code>nextflow/25.10</code>, and uses Apptainer.</p>
+<p>On FRCE, use <code>--mode slurm -profile test</code>. The launcher selects the FRCE profile and uses Singularity with the shared image library.</p>
+<p>Use <code>mosuite-nxf cache --dry-run</code> to list container images without pulling them. Omit <code>--dry-run</code> to cache the images with Apptainer on Biowulf or Singularity on FRCE and elsewhere. Use <code>--profile apptainer</code> or <code>--profile singularity</code> with <code>cache</code> to choose an engine explicitly.</p>
 </section>
 <section id="help-contributing" class="level2">
 <h2 class="anchored" data-anchor-id="help-contributing">Help &amp; Contributing</h2>

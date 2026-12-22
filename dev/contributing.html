@@ -502,10 +502,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="set-up-the-development-environment" class="level3">
 <h3 class="anchored" data-anchor-id="set-up-the-development-environment">Set up the development environment</h3>
-<p>The <a href="https://pixi.sh">Pixi</a> development environment provides Python, Nextflow, and the test and lint tools. From the repository root, run:</p>
+<p>To set up Python, Nextflow, and the test and lint tools with <a href="https://pixi.sh">Pixi</a>, run these commands from the repository root:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> install</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> shell</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Pixi is not required to use the pipeline. For non-stub analysis runs, provide a container engine separately.</p>
+<p>You don’t need Pixi to run the pipeline. To run an analysis outside stub mode, you’ll need a container engine.</p>
 <p>Install the <a href="https://pre-commit.com/">pre-commit</a> hooks once per checkout:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pre-commit</span> install</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
@@ -530,7 +530,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run lint-python</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run lint-schema</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The pytest suite covers the CLI, packaging, and Nextflow profile resolution. <a href="https://www.nf-test.com">nf-test</a> runs the pipeline and module tests, including stub output publication, provenance, and resource limits. The default checks do not need a container engine.</p>
-<p>On pull requests, CI selects affected nf-tests using <code>.github/include.yml</code>. Each selected test file gets its own matrix job. Pushes to <code>main</code> or <code>develop</code> and manual CI runs execute the full suite in one job. Each job summarizes results and uploads its own reports and Nextflow logs.</p>
+<p>On pull requests, <code>.github/include.yml</code> selects nf-test files to run, with one job per file. Pushes to <code>main</code> or <code>develop</code> and manual runs test the full suite in one job. Each job includes a results summary, reports, and Nextflow logs.</p>
 <p>If you change the <strong>workflow</strong>, please run the workflow with the test profile and make sure your new feature or bug fix works as intended.</p>
 </section>
 <section id="document" class="level4">
