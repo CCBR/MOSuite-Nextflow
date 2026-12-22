@@ -1,0 +1,68 @@
+nextflow_process {
+
+    name "Test Process plot_pca_3d"
+    script "../main.nf"
+    process "plot_pca_3d"
+
+    tag "modules"
+    tag "plot_pca_3d"
+
+    [true, false].each { stub ->
+        test(stub ? "stub emits the 3D PCA figure" : "renders a real 3D PCA html widget") {
+
+            if (stub) {
+                options "-stub"
+            } else if (System.getenv("MOSUITE_RUN_REAL") != "1") {
+                skip()
+            }
+
+            setup {
+                def input = new File(launchDir, "input.rds")
+                if (stub) {
+                    java.nio.file.Files.createFile(input.toPath())
+                } else {
+                    def fixture = """
+                        library(MOSuite)
+                        moo <- multiOmicDataSet(
+                            sample_metadata = as.data.frame(nidap_sample_metadata),
+                            anno_dat = data.frame(),
+                            counts_lst = list(
+                                raw = as.data.frame(nidap_raw_counts),
+                                norm = list(voom = as.data.frame(nidap_norm_counts))
+                            )
+                        )
+                        saveRDS(moo, commandArgs(trailingOnly = TRUE)[1])
+                    """
+                    def command = new ProcessBuilder("Rscript", "-e", fixture, input.absolutePath)
+                    assert command.inheritIO().start().waitFor() == 0 : "Could not create the MOSuite 3D PCA fixture"
+                }
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = file("${launchDir}/input.rds", checkIfExists: true)
+                    input[1] = [
+                        'norm', 'voom', null, null, 'A1:a1,A2:a2', 'Group', 'Label',
+                        '1,2,3', 8, 24, null, 'PCA 3D'
+                    ]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.figures.size() == 1
+                def html = file(process.out.figures[0])
+                assert html.toPath().endsWith("figures/pca/pca_3D.html")
+                if (!stub) {
+                    def content = html.text
+                    assert content.contains("<html")
+                    assert content.contains("scatter3d")
+                    assert !content.contains("pca_3D_files/")
+                }
+            }
+        }
+    }
+
+}
