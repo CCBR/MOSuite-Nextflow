@@ -13,7 +13,7 @@
 - Plot a volcano summary of all contrasts and save a table of the significant features in each contrast. (#27, @kelly-sovacool)
 - Save an enhanced volcano plot for each contrast after differential filtering. (#26, @kelly-sovacool)
 - Plot an interactive 3D PCA of the filtered counts after normalization. (#25, @kelly-sovacool)
-- Plot a 2D PCA of the filtered counts after normalization, with an option to save an interactive HTML version. (#24, @kelly-sovacool)
+- Plot a 2D PCA of the filtered counts after normalization, with an optional interactive HTML version. (#24, @kelly-sovacool)
 - Run MOSuite v0.5.1 with native Linux ARM64 and AMD64 container support. (#23, @kelly-sovacool)
 - Add an expression heatmap of the most variable genes using normalized counts by default. (#16, @kelly-sovacool)
 - Run the pipeline with Apptainer by default on Biowulf or with `-profile apptainer` locally. (#18, @kelly-sovacool)

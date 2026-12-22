@@ -88,10 +88,9 @@ The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
 stub output publication, provenance, and resource limits. The default checks
 do not need a container engine.
 
-On pull requests, CI uses `.github/include.yml` to decide which nf-test files to
-run, with one job per file. If you push to `main` or `develop` or start CI
-manually, CI runs the full suite in one job. You can find the results summary,
-reports, and Nextflow logs in each job.
+On pull requests, `.github/include.yml` selects nf-test files to run, with one
+job per file. Pushes to `main` or `develop` and manual runs test the full suite
+in one job. Each job includes a results summary, reports, and Nextflow logs.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.

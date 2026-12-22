@@ -15,9 +15,7 @@ mosuite-nxf run --output /data/$USER/mosuite_project \
     --diff_contrasts "B-A,C-A"
 ```
 
-Alternatively, you can create a YAML file with the parameters you want to set.
-This is useful for managing multiple parameters or for sharing configurations
-with others. Here's an example YAML file with some common parameters:
+Store parameters in a YAML file to reuse or share a configuration. For example:
 
 `params.yml`
 
@@ -47,7 +45,7 @@ plot_expr_heatmap_top_genes_by_variance_to_include: 100
 plot_expr_heatmap_group_columns: Group,Batch
 ```
 
-Use column names from your samplesheet. In the results directory, look for:
+Set `plot_expr_heatmap_group_columns` to column names from your samplesheet.
 
 - `plot_expr_heatmap/figures/heatmap/expr_heatmap.png`: expression heatmap.
 - `plot_expr_heatmap/moo_plot_expr_heatmap.rds`: the full input dataset, unchanged.
@@ -65,8 +63,9 @@ plot_pca_2d_sub_count_type: voom
 plot_pca_2d_interactive_plots: true
 ```
 
-Look for `plot_pca_2d/figures/pca/pca_2D.png` in the results directory. With
-`plot_pca_2d_interactive_plots: true`, you'll also get
+The pipeline writes `plot_pca_2d/figures/pca/pca_2D.png` to the results
+directory. To also save an interactive HTML version, set
+`plot_pca_2d_interactive_plots: true`; the pipeline writes
 `plot_pca_2d/figures/pca/pca_2D.html`.
 
 ## 3D PCA
@@ -80,8 +79,7 @@ plot_pca_3d_principal_components: "1,2,4"
 plot_pca_3d_plot_title: Filtered counts
 ```
 
-Open `plot_pca_3d/figures/pca/pca_3D.html` from the results directory in your
-browser to rotate and zoom.
+Open `plot_pca_3d/figures/pca/pca_3D.html` in a browser to rotate and zoom.
 
 ## Enhanced volcano plots
 
@@ -95,8 +93,6 @@ plot_volcano_enhanced_change_colname: B-A_logFC,C-A_logFC
 plot_volcano_enhanced_signif_colname: B-A_adjpval,C-A_adjpval
 plot_volcano_enhanced_custom_gene_list: Gene1,Gene2
 ```
-
-In the results directory, look for:
 
 - `plot_volcano_enhanced/figures/diff/`: one `volcano_enhanced_<contrast>.png` per contrast.
 - `plot_volcano_enhanced/volcano_enhanced_data.csv`: the plotted values.
@@ -116,8 +112,6 @@ plot_volcano_summary_use_default_grid_layout: false
 plot_volcano_summary_number_of_rows_in_grid_layout: 3
 ```
 
-In the results directory, look for:
-
 - `plot_volcano_summary/figures/diff/volcano_summary.png`: the combined plot.
 - `plot_volcano_summary/volcano_summary_data.csv`: significant features for each contrast.
 
@@ -134,21 +128,21 @@ plot_venn_diagram_select_contrasts: B-A,C-A
 plot_venn_diagram_venn_numbers_format: raw-percent
 ```
 
-Keep the default `Venn diagram` with MOSuite v0.5.1.
-`plot_venn_diagram_plot_type: Intersection plot` fails when MOSuite tries to
-save the plot.
-
-In the results directory, look for:
+With MOSuite v0.5.1, keep the default `Venn diagram` plot type.
+`plot_venn_diagram_plot_type: Intersection plot` fails when MOSuite saves the
+plot.
 
 - `plot_venn_diagram/figures/diff/venn_diagram.png`: the Venn diagram.
 - `plot_venn_diagram/venn_diagram_data.csv`: features in each intersection.
 
 ## Dataset properties
 
-To inspect the final multiOmicDataSet without loading the `.rds` file, open
-`write_multiomicdataset_properties/moo-properties/` in the results directory:
+The `write_multiomicdataset_properties/moo-properties/` directory contains the
+final multiOmicDataSet as tables, so you can inspect it without loading the
+`.rds` file:
 
-- `sample_metadata.csv` and `feature_annotation.csv`.
+- `sample_metadata.csv`: sample metadata.
+- `feature_annotation.csv`: feature annotations.
 - `counts/`: one CSV per count type.
 - `analyses/`: differential results as CSV and sample colors as `.rds`.
 

@@ -1,9 +1,9 @@
 # Getting started
 
-MOSuite-Nextflow starts with a sample metadata table and a count matrix, not
-raw sequencing reads. It uses [MOSuite](https://github.com/CCBR/MOSuite) to
-clean, filter, and normalize counts, correct for batch effects, run differential
-analysis, and filter the results.
+MOSuite-Nextflow takes a sample metadata table and a count matrix, not raw
+sequencing reads. [MOSuite](https://github.com/CCBR/MOSuite) cleans and filters
+the counts, normalizes them, corrects for batch effects, runs differential
+analysis, and filters the results.
 
 ## Prerequisites
 
@@ -40,5 +40,5 @@ mosuite-nxf init --output /path/to/project
 ```
 
 `mosuite-nxf init` copies `nextflow.config`, `conf/`, and `assets/` into the
-launch directory and creates `log/`. Use a separate directory for each project.
+launch directory and creates `log/`. Initialize each project in its own directory.
 See [Running the pipeline](run.md) for analysis and infrastructure-test examples.

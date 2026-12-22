@@ -39,15 +39,14 @@ Submit to SLURM on Biowulf:
 mosuite-nxf run --output /path/to/project --mode slurm -profile test
 ```
 
-The launcher previews the workflow before it runs and resumes completed tasks
-by default. Use `--forceall` to disable resume. If you pass `-preview`, the
-preview runs locally even with `--mode slurm`.
+By default, the launcher previews the workflow and resumes completed tasks.
+Use `--forceall` to disable resume. `-preview` runs locally, even with
+`--mode slurm`.
 
 For your own data, replace `-profile test` with
 `--samplesheet /absolute/path/to/metadata.csv --counts /absolute/path/to/counts.csv`.
 Keep `-profile docker`, `-profile singularity`, or `-profile apptainer` for
-local runs. If you use relative paths for data or config files, they're relative
-to the launch directory you initialized.
+local runs. Relative data and config paths resolve from the launch directory.
 
 Nextflow options such as `-profile`, `-params-file`, `-c`, and `-work-dir`
 are forwarded unchanged. `--output` controls the launch directory;
@@ -55,9 +54,9 @@ are forwarded unchanged. `--output` controls the launch directory;
 
 ## Use MOSuite in another Nextflow pipeline
 
-Check out a pinned revision of MOSuite-Nextflow. For example, you can add it as
-a Git submodule at `vendor/MOSuite-Nextflow`. Keep the full checkout, including
-`modules/`, so Nextflow can load the workflow and its modules:
+Add a pinned MOSuite-Nextflow checkout, for example as a Git submodule at
+`vendor/MOSuite-Nextflow`. Include the full checkout so Nextflow can load its
+modules:
 
 ```groovy
 include { MOSUITE } from './vendor/MOSuite-Nextflow/workflows/mosuite'
@@ -74,7 +73,7 @@ standalone pipeline's parameter defaults and validation are not imported.
 
 Use `MOSUITE.out.filter_diff_moo` to pass the final `.rds` files to downstream
 processes. Earlier steps have their own `*_moo` channels. Figure channels
-(`*_figures`) are separate and may be absent. Choose which channels to publish
+(`*_figures`) are separate and may be absent; choose which channels to publish
 in your calling workflow.
 
 | Output                 | Channels                                                                        |
