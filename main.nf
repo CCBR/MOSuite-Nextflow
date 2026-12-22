@@ -137,6 +137,25 @@ workflow {
             params.plot_expr_heatmap_gene_name_font_size,
             params.plot_expr_heatmap_sample_name_font_size,
             params.plot_expr_heatmap_display_numbers
+        ],
+        [
+            params.plot_pca_2d_count_type,
+            params.plot_pca_2d_sub_count_type,
+            params.plot_pca_2d_sample_id_colname,
+            params.plot_pca_2d_feature_id_colname,
+            params.plot_pca_2d_group_colname,
+            params.plot_pca_2d_label_colname,
+            params.plot_pca_2d_samples_to_rename,
+            params.plot_pca_2d_color_values,
+            params.plot_pca_2d_principal_components,
+            params.plot_pca_2d_legend_position,
+            params.plot_pca_2d_point_size,
+            params.plot_pca_2d_legend_font_size,
+            params.plot_pca_2d_label_font_size,
+            params.plot_pca_2d_label_offset_x_,
+            params.plot_pca_2d_label_offset_y_,
+            params.plot_pca_2d_log_transform,
+            params.plot_pca_2d_interactive_plots
         ]
     )
 
@@ -149,6 +168,7 @@ workflow {
         diff_counts = MOSUITE.out.diff_moo.mix(MOSUITE.out.diff_figures)
         filter_diff = MOSUITE.out.filter_diff_moo.mix(MOSUITE.out.filter_diff_figures)
         plot_expr_heatmap = MOSUITE.out.heatmap_moo.mix(MOSUITE.out.heatmap_figures)
+        plot_pca_2d = MOSUITE.out.pca_2d_figures.mix(MOSUITE.out.pca_2d_html)
 }
 
 output {
@@ -160,4 +180,5 @@ output {
     diff_counts { path 'diff_counts' }
     filter_diff { path 'filter_diff' }
     plot_expr_heatmap { path 'plot_expr_heatmap' }
+    plot_pca_2d { path 'plot_pca_2d' }
 }
