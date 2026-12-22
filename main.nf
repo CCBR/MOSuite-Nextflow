@@ -248,6 +248,35 @@ workflow {
             params.plot_volcano_summary_use_default_grid_layout,
             params.plot_volcano_summary_number_of_rows_in_grid_layout,
             params.plot_volcano_summary_plot_filename
+        ],
+        [
+            params.plot_venn_diagram_feature_id_colname,
+            params.plot_venn_diagram_contrasts_colname,
+            params.plot_venn_diagram_select_contrasts,
+            params.plot_venn_diagram_plot_type,
+            params.plot_venn_diagram_intersection_ids,
+            params.plot_venn_diagram_venn_force_unique,
+            params.plot_venn_diagram_venn_numbers_format,
+            params.plot_venn_diagram_venn_significant_digits,
+            params.plot_venn_diagram_venn_fill_colors,
+            params.plot_venn_diagram_venn_fill_transparency,
+            params.plot_venn_diagram_venn_border_colors,
+            params.plot_venn_diagram_venn_font_size_for_category_names,
+            params.plot_venn_diagram_venn_category_names_distance,
+            params.plot_venn_diagram_venn_category_names_position,
+            params.plot_venn_diagram_venn_font_size_for_counts,
+            params.plot_venn_diagram_venn_outer_margin,
+            params.plot_venn_diagram_intersections_order,
+            params.plot_venn_diagram_display_empty_intersections,
+            params.plot_venn_diagram_intersection_bar_color,
+            params.plot_venn_diagram_intersection_point_size,
+            params.plot_venn_diagram_intersection_line_width,
+            params.plot_venn_diagram_table_font_size,
+            params.plot_venn_diagram_table_content,
+            params.plot_venn_diagram_image_width,
+            params.plot_venn_diagram_image_height,
+            params.plot_venn_diagram_dpi,
+            params.plot_venn_diagram_plot_filename
         ]
     )
 
@@ -264,6 +293,7 @@ workflow {
         plot_pca_3d = MOSUITE.out.pca_3d_figures
         plot_volcano_enhanced = MOSUITE.out.volcano_enhanced_data.mix(MOSUITE.out.volcano_enhanced_figures)
         plot_volcano_summary = MOSUITE.out.volcano_summary_data.mix(MOSUITE.out.volcano_summary_figures)
+        plot_venn_diagram = MOSUITE.out.venn_data.mix(MOSUITE.out.venn_figures)
 }
 
 output {
@@ -279,4 +309,5 @@ output {
     plot_pca_3d { path 'plot_pca_3d' }
     plot_volcano_enhanced { path 'plot_volcano_enhanced' }
     plot_volcano_summary { path 'plot_volcano_summary' }
+    plot_venn_diagram { path 'plot_venn_diagram' }
 }
