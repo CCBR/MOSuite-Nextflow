@@ -35,7 +35,7 @@ def test_container_profile(tmp_path, profile):
         assert f"{profile}.autoMounts = true" in result.stdout
 
 
-@pytest.mark.parametrize("profile", ["apptainer", "singularity", "frce"])
+@pytest.mark.parametrize("profile", ["apptainer", "singularity"])
 def test_cache_images(tmp_path, monkeypatch, profile):
     """List the unique image and resolve it from the requested writable cache."""
     monkeypatch.chdir(tmp_path)
@@ -77,8 +77,9 @@ def test_biowulf_config(tmp_path, monkeypatch):
     assert "process.resourceLimits" in config
 
 
-def test_frce_config(tmp_path):
-    """Load the FRCE Singularity profile with the shared cache defaults."""
+def test_frce_config(tmp_path, monkeypatch):
+    """Use Singularity with shared images and a per-user writable cache."""
+    monkeypatch.setenv("USER", "test-user")
     result = subprocess.run(
         ["nextflow", "config", str(REPO), "-profile", "frce,slurm", "-flat"],
         cwd=tmp_path,
@@ -88,8 +89,13 @@ def test_frce_config(tmp_path):
     )
     config = result.stdout
     assert "singularity.enabled = true" in config
+    assert "apptainer.enabled = false" in config
     assert "singularity.autoMounts = true" in config
-    assert "singularity.cacheDir = '/mnt/projects/CCBR-Pipelines/SIFs'" in config
+    assert "singularity.libraryDir = '/mnt/projects/CCBR-Pipelines/SIFs'" in config
+    assert (
+        "singularity.cacheDir = '/scratch/cluster_scratch/test-user/nxf_singularity_cache'"
+        in config
+    )
     assert "process.stageInMode = 'symlink'" in config
     assert "process.stageOutMode = 'rsync'" in config
     assert "process.cache = 'lenient'" in config

@@ -40,7 +40,7 @@ On Biowulf, run with `--mode slurm -profile test`. The launcher selects the
 Biowulf profile, loads `nextflow/25.10`, and uses Apptainer.
 
 On FRCE, use `--mode slurm -profile test`. The launcher selects the FRCE profile
-and uses the shared Singularity image cache.
+and uses Singularity with the shared image library.
 
 Use `mosuite-nxf cache --dry-run` to list container images without pulling them.
 Omit `--dry-run` to cache the images with Apptainer on Biowulf or Singularity

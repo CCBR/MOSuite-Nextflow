@@ -108,9 +108,11 @@ On Biowulf, Nextflow uses Apptainer and checks the shared image library at
 `mosuite-nxf run` to use a different writable cache with Apptainer or Singularity.
 This does not change the shared image library.
 
-On FRCE, the launcher selects the FRCE profile and uses Singularity with the
-shared cache at `/mnt/projects/CCBR-Pipelines/SIFs`. Pass `--sif-cache` to use
-a different cache directory.
+On FRCE, the launcher selects the FRCE profile and uses Singularity. Nextflow
+checks the shared image library at `/mnt/projects/CCBR-Pipelines/SIFs` before
+pulling images into your writable cache at
+`/scratch/cluster_scratch/$USER/nxf_singularity_cache`. Pass `--sif-cache` to
+use a different writable cache.
 
 To list or pre-cache the workflow images before running an analysis:
 

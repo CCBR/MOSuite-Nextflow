@@ -7,7 +7,7 @@
 
 ### New features
 
-- Run MOSuite on FRCE with Singularity and use `--sif-cache` to override the shared cache. (#34, @kelly-sovacool)
+- Run MOSuite on FRCE with Singularity and use `--sif-cache` to override the writable image cache. (#34, @kelly-sovacool)
 - Export the sample metadata, feature annotation, counts, and analyses of the final dataset to a `moo-properties` directory. (#29, @kelly-sovacool)
 - Use the volcano summary table to draw a Venn diagram of significant features shared across contrasts. (#28, @kelly-sovacool)
 - Plot a volcano summary of all contrasts and save a table of the significant features in each contrast. (#27, @kelly-sovacool)
