@@ -1,0 +1,83 @@
+nextflow_process {
+
+    name "Test Process plot_volcano_summary"
+    script "../main.nf"
+    process "plot_volcano_summary"
+
+    tag "modules"
+    tag "plot_volcano_summary"
+
+    [true, false].each { stub ->
+        test(stub ? "stub emits the summary data and volcano plot" : "renders a real PNG and writes the summary data") {
+
+            if (stub) {
+                options "-stub"
+            } else if (System.getenv("MOSUITE_RUN_REAL") != "1") {
+                skip()
+            }
+
+            setup {
+                def input = new File(launchDir, "input.rds")
+                if (stub) {
+                    java.nio.file.Files.createFile(input.toPath())
+                } else {
+                    def fixture = """
+                        library(MOSuite)
+                        options(moo_save_plots = FALSE)
+                        moo <- multiOmicDataSet(
+                            sample_metadata = as.data.frame(nidap_sample_metadata),
+                            anno_dat = data.frame(),
+                            counts_lst = list(
+                                raw = as.data.frame(nidap_raw_counts),
+                                clean = as.data.frame(nidap_clean_raw_counts),
+                                filt = as.data.frame(nidap_filtered_counts)
+                            )
+                        ) |>
+                            diff_counts(
+                                covariates_colnames = "Group",
+                                contrast_colname = "Group",
+                                contrasts = c("B-A", "C-A", "B-C")
+                            ) |>
+                            filter_diff()
+                        saveRDS(moo, commandArgs(trailingOnly = TRUE)[1])
+                    """
+                    def command = new ProcessBuilder("Rscript", "-e", fixture, input.absolutePath)
+                    assert command.inheritIO().start().waitFor() == 0 : "Could not create the MOSuite volcano summary fixture"
+                }
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = file("${launchDir}/input.rds", checkIfExists: true)
+                    input[1] = [
+                        null, null, null, 0.05, 1.0, 't-statistic', 30,
+                        false, '', true, 'black', 'green3', 4, false,
+                        'p-value', 'log2FC', 'Volcano Plots', 24, false,
+                        'blue', 'black', 'red', 'lightgoldenrod2', 'red',
+                        true, 5, true, 10, 2, 24, 16,
+                        'FC,logFC,tstat,pval,adjpval', 10, 10, 300, true, 1,
+                        'volcano_summary.png'
+                    ]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.data.size() == 1
+                assert process.out.figures.size() == 1
+                def csv = file(process.out.data[0])
+                def png = file(process.out.figures[0])
+                assert csv.name == "volcano_summary_data.csv"
+                assert png.toPath().endsWith("figures/diff/volcano_summary.png")
+                if (!stub) {
+                    assert csv.readLines().size() > 1
+                    assert csv.readLines()[0].endsWith(",Contrast,FC,logFC,tstat,pval,adjpval")
+                    assert png.withInputStream { it.readNBytes(8).encodeHex().toString() } == "89504e470d0a1a0a"
+                }
+            }
+        }
+    }
+
+}
