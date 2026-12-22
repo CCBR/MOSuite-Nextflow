@@ -2,6 +2,10 @@
 title: Citation
 ---
 
+If you use MOSuite-Nextflow, cite both the workflow and the MOSuite R package.
+
+## MOSuite-Nextflow
+
 [`CITATION.cff`](https://github.com/CCBR/MOSuite-Nextflow/blob/main/CITATION.cff)
 contains the citation metadata for MOSuite-Nextflow. To print the citation for
 your installed version in BibTeX, run:
@@ -10,5 +14,14 @@ your installed version in BibTeX, run:
 mosuite-nxf cite
 ```
 
-Run `mosuite-nxf cite --help` for other formats. The R package that performs
-the analysis is [MOSuite](https://github.com/CCBR/MOSuite).
+Run `mosuite-nxf cite --help` for other formats.
+
+## MOSuite R package
+
+[MOSuite](https://github.com/CCBR/MOSuite) is the R package that performs the analysis.
+
+> Sovacool K, Homan P, Koparde V, Chill S (2025). *MOSuite: R package for
+> differential multi-omics analysis*. [doi:10.5281/zenodo.16371580](https://doi.org/10.5281/zenodo.16371580).
+
+If you have the package installed, run `citation("MOSuite")` in R to get
+its citation and BibTeX entry.
