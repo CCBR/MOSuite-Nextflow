@@ -34,16 +34,16 @@ cd MOSuite-Nextflow
 
 ### Set up the development environment
 
-The [Pixi](https://pixi.sh) development environment provides Python, Nextflow,
-and the test and lint tools. From the repository root, run:
+To set up Python, Nextflow, and the test and lint tools with [Pixi](https://pixi.sh),
+run these commands from the repository root:
 
 ```sh
 pixi install
 pixi shell
 ```
 
-Pixi is not required to use the pipeline. For non-stub analysis runs, provide
-a container engine separately.
+You don't need Pixi to run the pipeline. To run an analysis outside stub mode,
+you'll need a container engine.
 
 Install the [pre-commit](https://pre-commit.com/) hooks once per checkout:
 
@@ -88,10 +88,9 @@ The pytest suite covers the CLI, packaging, and Nextflow profile resolution.
 stub output publication, provenance, and resource limits. The default checks
 do not need a container engine.
 
-On pull requests, CI selects affected nf-tests using `.github/include.yml`.
-Each selected test file gets its own matrix job. Pushes to `main` or `develop`
-and manual CI runs execute the full suite in one job.
-Each job summarizes results and uploads its own reports and Nextflow logs.
+On pull requests, `.github/include.yml` selects nf-test files to run, with one
+job per file. Pushes to `main` or `develop` and manual runs test the full suite
+in one job. Each job includes a results summary, reports, and Nextflow logs.
 
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.

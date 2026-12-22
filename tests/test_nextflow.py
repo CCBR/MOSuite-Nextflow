@@ -75,3 +75,27 @@ def test_biowulf_config(tmp_path, monkeypatch):
     assert "apptainer.pullTimeout = '20 min'" in config
     assert "process.scratch = '/lscratch/$SLURM_JOB_ID'" in config
     assert "process.resourceLimits" in config
+
+
+def test_frce_config(tmp_path, monkeypatch):
+    """Use Singularity with shared images and a per-user writable cache."""
+    monkeypatch.setenv("USER", "test-user")
+    result = subprocess.run(
+        ["nextflow", "config", str(REPO), "-profile", "frce,slurm", "-flat"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    config = result.stdout
+    assert "singularity.enabled = true" in config
+    assert "apptainer.enabled = false" in config
+    assert "singularity.autoMounts = true" in config
+    assert "singularity.libraryDir = '/mnt/projects/CCBR-Pipelines/SIFs'" in config
+    assert (
+        "singularity.cacheDir = '/scratch/cluster_scratch/test-user/nxf_singularity_cache'"
+        in config
+    )
+    assert "process.stageInMode = 'symlink'" in config
+    assert "process.stageOutMode = 'rsync'" in config
+    assert "process.cache = 'lenient'" in config

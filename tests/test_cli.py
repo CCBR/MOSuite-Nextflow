@@ -5,6 +5,7 @@ import os
 import pathlib
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import pytest
 from click.testing import CliRunner
@@ -52,6 +53,32 @@ def test_cache_reports_failure(fake_nextflow, monkeypatch):
     result = CliRunner().invoke(cli, ["cache", "--profile", "apptainer", "--dry-run"])
     assert result.exit_code != 0
     assert "Container caching failed: Nextflow inspection failed" in result.output
+
+
+@pytest.mark.parametrize(
+    ("args", "cluster"),
+    [
+        (["cache", "--dry-run"], SimpleNamespace(name="frce")),
+        (["cache", "--profile", "frce", "--dry-run"], None),
+    ],
+)
+def test_cache_supports_frce(monkeypatch, args, cluster):
+    """Select FRCE automatically or allow it as an explicit container profile."""
+    calls = {}
+
+    def cache_images(nextfile_path, **kwargs):
+        calls.update(kwargs)
+        return ["nciccbr/mosuite:v0.5.1"]
+
+    monkeypatch.setattr("src.__main__.get_hpc", lambda: cluster)
+    monkeypatch.setattr(
+        "src.__main__.ccbr_tools.pipeline.nextflow.cache_images", cache_images
+    )
+    result = CliRunner().invoke(cli, args)
+
+    assert result.exit_code == 0, result.output
+    assert result.output == "nciccbr/mosuite:v0.5.1\n"
+    assert calls["profile"] == "frce"
 
 
 def test_import_does_not_execute_cli():

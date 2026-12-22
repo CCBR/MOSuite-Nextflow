@@ -15,9 +15,7 @@ mosuite-nxf run --output /data/$USER/mosuite_project \
     --diff_contrasts "B-A,C-A"
 ```
 
-Alternatively, you can create a YAML file with the parameters you want to set.
-This is useful for managing multiple parameters or for sharing configurations
-with others. Here's an example YAML file with some common parameters:
+Store parameters in a YAML file to reuse or share a configuration. For example:
 
 `params.yml`
 
@@ -47,10 +45,10 @@ plot_expr_heatmap_top_genes_by_variance_to_include: 100
 plot_expr_heatmap_group_columns: Group,Batch
 ```
 
-Choose columns present in your samplesheet. Under the results directory,
-`plot_expr_heatmap/figures/heatmap/expr_heatmap.png` contains the plot and
-`plot_expr_heatmap/moo_plot_expr_heatmap.rds` contains the unchanged input
-dataset, not just the genes shown in the plot.
+Set `plot_expr_heatmap_group_columns` to column names from your samplesheet.
+
+- `plot_expr_heatmap/figures/heatmap/expr_heatmap.png`: expression heatmap.
+- `plot_expr_heatmap/moo_plot_expr_heatmap.rds`: the full input dataset, unchanged.
 
 ## 2D PCA
 
@@ -65,9 +63,10 @@ plot_pca_2d_sub_count_type: voom
 plot_pca_2d_interactive_plots: true
 ```
 
-Under the results directory, `plot_pca_2d/figures/pca/pca_2D.png` contains the
-plot. With `plot_pca_2d_interactive_plots: true`,
-`plot_pca_2d/figures/pca/pca_2D.html` also contains an interactive version.
+The pipeline writes `plot_pca_2d/figures/pca/pca_2D.png` to the results
+directory. To also save an interactive HTML version, set
+`plot_pca_2d_interactive_plots: true`; the pipeline writes
+`plot_pca_2d/figures/pca/pca_2D.html`.
 
 ## 3D PCA
 
@@ -80,13 +79,12 @@ plot_pca_3d_principal_components: "1,2,4"
 plot_pca_3d_plot_title: Filtered counts
 ```
 
-Under the results directory, `plot_pca_3d/figures/pca/pca_3D.html` contains
-the plot. Open it in a web browser to rotate and zoom.
+Open `plot_pca_3d/figures/pca/pca_3D.html` in a browser to rotate and zoom.
 
 ## Enhanced volcano plots
 
 After differential filtering, the pipeline draws one volcano plot per contrast
-and labels the 20 top significant features. By default, it plots every contrast
+and labels the top 20 significant features. By default, it plots every contrast
 using its `_logFC` and `_adjpval` columns. To plot only some contrasts or
 label specific genes, add these settings to `params.yml`:
 
@@ -96,9 +94,8 @@ plot_volcano_enhanced_signif_colname: B-A_adjpval,C-A_adjpval
 plot_volcano_enhanced_custom_gene_list: Gene1,Gene2
 ```
 
-Under the results directory, `plot_volcano_enhanced/figures/diff/` contains
-one `volcano_enhanced_<contrast>.png` per contrast, and
-`plot_volcano_enhanced/volcano_enhanced_data.csv` contains the plotted values.
+- `plot_volcano_enhanced/figures/diff/`: one `volcano_enhanced_<contrast>.png` per contrast.
+- `plot_volcano_enhanced/volcano_enhanced_data.csv`: the plotted values.
 
 ## Volcano summary
 
@@ -115,9 +112,8 @@ plot_volcano_summary_use_default_grid_layout: false
 plot_volcano_summary_number_of_rows_in_grid_layout: 3
 ```
 
-Under the results directory, `plot_volcano_summary/figures/diff/volcano_summary.png`
-contains the plot and `plot_volcano_summary/volcano_summary_data.csv` contains
-the significant features of each contrast.
+- `plot_volcano_summary/figures/diff/volcano_summary.png`: the combined plot.
+- `plot_volcano_summary/volcano_summary_data.csv`: significant features for each contrast.
 
 ## Venn diagram
 
@@ -132,21 +128,25 @@ plot_venn_diagram_select_contrasts: B-A,C-A
 plot_venn_diagram_venn_numbers_format: raw-percent
 ```
 
-`plot_venn_diagram_plot_type: Intersection plot` currently fails in MOSuite
-v0.5.1 because the plot cannot be saved, so keep the default `Venn diagram`.
-Under the results directory, `plot_venn_diagram/figures/diff/venn_diagram.png`
-contains the plot and `plot_venn_diagram/venn_diagram_data.csv` lists the
-features in each intersection.
+With MOSuite v0.5.1, keep the default `Venn diagram` plot type.
+`plot_venn_diagram_plot_type: Intersection plot` fails when MOSuite saves the
+plot.
+
+- `plot_venn_diagram/figures/diff/venn_diagram.png`: the Venn diagram.
+- `plot_venn_diagram/venn_diagram_data.csv`: features in each intersection.
 
 ## Dataset properties
 
-At the end of the pipeline, the final multiOmicDataSet is exported to files so
-you can inspect it without loading the `.rds` file. Under the results directory,
-`write_multiomicdataset_properties/moo-properties/` contains
-`sample_metadata.csv`, `feature_annotation.csv`, one CSV per count type in
-`counts/`, and the analyses in `analyses/` (differential results as CSV and
-sample colors as `.rds`). Change the directory name with
-`moo_properties_output_dir`.
+The `write_multiomicdataset_properties/moo-properties/` directory contains the
+final multiOmicDataSet as tables, so you can inspect it without loading the
+`.rds` file:
+
+- `sample_metadata.csv`: sample metadata.
+- `feature_annotation.csv`: feature annotations.
+- `counts/`: one CSV per count type.
+- `analyses/`: differential results as CSV and sample colors as `.rds`.
+
+Use `moo_properties_output_dir` to change the directory name.
 
 {{< include _params-table.qmd >}}
 

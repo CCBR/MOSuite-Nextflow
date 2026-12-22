@@ -188,8 +188,8 @@ def init(output: str) -> None:
 @click.command()
 @click.option(
     "--profile",
-    type=click.Choice(["biowulf", "apptainer", "singularity"]),
-    help="Container profile. Defaults to biowulf on Biowulf and singularity elsewhere.",
+    type=click.Choice(["biowulf", "frce", "apptainer", "singularity"]),
+    help="Container profile. Defaults to biowulf on Biowulf, frce on FRCE, and singularity elsewhere.",
 )
 @click.option(
     "--sif-cache",
@@ -203,7 +203,11 @@ def cache(profile: str | None, sif_cache: pathlib.Path | None, dry_run: bool) ->
     """Cache the installed workflow's container images."""
     if profile is None:
         cluster = get_hpc()
-        profile = "biowulf" if cluster and cluster.name == "biowulf" else "singularity"
+        profile = (
+            cluster.name
+            if cluster and cluster.name in {"biowulf", "frce"}
+            else "singularity"
+        )
     try:
         images = ccbr_tools.pipeline.nextflow.cache_images(
             nextfile_path=repo_base("main.nf"),
