@@ -102,7 +102,7 @@ mosuite-nxf run --output /path/to/project --mode local -profile test,docker \
 
 On Biowulf, Nextflow uses Apptainer and checks the shared image library at
 `/data/CCBR_Pipeliner/SIFs` before pulling images into your writable cache at
-`/data/$USER/nxf_singularity_cache`. Pass `--sif_cache /path/to/cache` to
+`/data/$USER/nxf_singularity_cache`. Pass `--sif-cache /path/to/cache` to
 `mosuite-nxf run` to use a different writable cache with Apptainer or Singularity.
 This does not change the shared image library.
 
@@ -117,7 +117,7 @@ The cache command defaults to the Biowulf profile on Biowulf and Singularity
 elsewhere. Pass `--profile apptainer` or `--profile singularity` to choose
 explicitly. Nextflow must be on your `PATH`; pulling uncached images also
 requires the selected engine. To reuse a custom cache, pass the same directory
-to `run --sif_cache`.
+to `run --sif-cache`.
 
 Container images are pinned in `conf/containers.config`. To use a different
 MOSuite image, override it in a custom config passed with `-c`:

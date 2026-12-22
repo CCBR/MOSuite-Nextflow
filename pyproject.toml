@@ -113,7 +113,7 @@ nbclient = "*"
 nbformat = "*"
 
 [tool.pixi.feature.docs.pypi-dependencies]
-ccbr_tools = { git = "https://github.com/CCBR/Tools", tag = "v0.7.2" }
+ccbr_tools = { git = "https://github.com/CCBR/Tools", tag = "v0.7" }
 quarto-version-selector = { git = "https://github.com/CCBR/quarto-version-selector.git", tag = "v1.0.0" }
 
 [tool.pixi.feature.docs.tasks]
