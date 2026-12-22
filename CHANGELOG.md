@@ -6,6 +6,7 @@
 
 ### New features
 
+- Export the sample metadata, feature annotation, counts, and analyses of the final dataset to a `moo-properties` directory. (#29, @kelly-sovacool)
 - Plot a Venn diagram of the significant features shared between contrasts, using the volcano summary table. (#28, @kelly-sovacool)
 - Plot a volcano summary of all contrasts and save a table of the significant features in each contrast. (#27, @kelly-sovacool)
 - Plot an enhanced volcano plot for each contrast after differential filtering. (#26, @kelly-sovacool)
