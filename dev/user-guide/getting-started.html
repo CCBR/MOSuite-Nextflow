@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/preparing-files.html" rel="next">
+<link href="../user-guide/workflow.html" rel="next">
 <link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -367,8 +367,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="../user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -379,8 +379,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -391,8 +391,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -501,8 +507,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link active" data-scroll-target="#prerequisites">Prerequisites</a></li>
-  <li><a href="#install-the-mosuite-cli" id="toc-install-the-mosuite-cli" class="nav-link" data-scroll-target="#install-the-mosuite-cli">Install the MOSuite CLI</a></li>
-  <li><a href="#initialize-a-project" id="toc-initialize-a-project" class="nav-link" data-scroll-target="#initialize-a-project">Initialize a project</a></li>
+  <li><a href="#install-mosuite-nextflow" id="toc-install-mosuite-nextflow" class="nav-link" data-scroll-target="#install-mosuite-nextflow">Install MOSuite-Nextflow</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -529,7 +535,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>MOSuite-Nextflow takes a sample metadata table and a count matrix. If you’re starting with raw sequencing reads, generate a count matrix first. <a href="https://github.com/CCBR/MOSuite">MOSuite</a> cleans and filters the counts, normalizes them, corrects for batch effects, runs differential analysis, and filters the results.</p>
+<p>MOSuite-Nextflow takes a sample metadata table and a count matrix. If you’re starting with raw sequencing reads, generate a count matrix first. <a href="https://github.com/CCBR/MOSuite">The MOSuite R package</a> cleans and filters the counts, normalizes them, corrects for batch effects, runs differential analysis, and filters the results.</p>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
 <p>To run the pipeline, you’ll need:</p>
@@ -540,19 +546,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>You can use a package manager, an existing environment, or modules from your cluster. Make sure the commands are on your <code>PATH</code> when you run the pipeline. On Biowulf, the launcher loads <code>nextflow/25.10</code> and selects the Biowulf profile for you.</p>
 </section>
-<section id="install-the-mosuite-cli" class="level2">
-<h2 class="anchored" data-anchor-id="install-the-mosuite-cli">Install the MOSuite CLI</h2>
-<p>To install with pip from a Git checkout:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/CCBR/MOSuite-Nextflow.git</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> MOSuite-Nextflow</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install .</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="install-mosuite-nextflow" class="level2">
+<h2 class="anchored" data-anchor-id="install-mosuite-nextflow">Install MOSuite-Nextflow</h2>
+<p>Install directly from GitHub with pip (requires Git):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install git+https://github.com/CCBR/MOSuite-Nextflow.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The package includes the workflow, parameter schema, modules, and configuration files. Initial installation and Nextflow plugin downloads require internet access.</p>
 </section>
-<section id="initialize-a-project" class="level2">
-<h2 class="anchored" data-anchor-id="initialize-a-project">Initialize a project</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> init <span class="at">--output</span> /path/to/project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use a separate launch directory for each project. Then <a href="../user-guide/test-data.html">run the test dataset</a> to check your setup, or <a href="../user-guide/preparing-files.html">prepare your own files</a> and follow the <a href="../cli/run.html"><code>run</code> reference</a>.</p>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<ol type="1">
+<li>Read the <a href="../user-guide/workflow.html">workflow overview</a> to see what the pipeline does.</li>
+<li><a href="../user-guide/test-data.html">Run the test dataset</a> to check your setup.</li>
+<li><a href="../user-guide/preparing-files.html">Prepare your input files</a> and <a href="../user-guide/params.html">set parameters</a> to analyze your own data.</li>
+</ol>
 
 
 </section>
@@ -1089,8 +1096,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/preparing-files.html" class="pagination-link" aria-label="Preparing input files">
-        <span class="nav-page-text">Preparing input files</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../user-guide/workflow.html" class="pagination-link" aria-label="Workflow overview">
+        <span class="nav-page-text">Workflow overview</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

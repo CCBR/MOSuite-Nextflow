@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/params.html" rel="next">
-<link href="../user-guide/test-data.html" rel="prev">
+<link href="../user-guide/nextflow.html" rel="next">
+<link href="../user-guide/params.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -332,8 +332,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="../user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -344,8 +344,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -356,8 +356,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -524,28 +530,40 @@ ul.task-list li input[type="checkbox"] {
 <td><code>figures/heatmap/expr_heatmap.png</code>, the expression heatmap; <code>moo_plot_expr_heatmap.rds</code>, the unchanged dataset passed to the plotting step</td>
 </tr>
 <tr class="even">
+<td><code>plot_corr_heatmap/</code></td>
+<td><code>figures/correlation/corr_heatmap.png</code>, a clustered sample correlation-distance heatmap</td>
+</tr>
+<tr class="odd">
 <td><code>plot_pca_2d/</code></td>
 <td><code>figures/pca/pca_2D.png</code> and optional <code>figures/pca/pca_2D.html</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>plot_pca_3d/</code></td>
 <td><code>figures/pca/pca_3D.html</code>, an interactive PCA plot</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>plot_volcano_enhanced/</code></td>
 <td>Per-contrast plots under <code>figures/diff/</code> and plotted values in <code>volcano_enhanced_data.csv</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>plot_volcano_summary/</code></td>
 <td><code>figures/diff/volcano_summary.png</code> and significant features in <code>volcano_summary_data.csv</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>plot_venn_diagram/</code></td>
 <td><code>figures/diff/venn_diagram.png</code> and shared features in <code>venn_diagram_data.csv</code></td>
 </tr>
+<tr class="even">
+<td><code>filter_counts/</code></td>
+<td><code>Filtered_Counts.csv</code> and <code>Sample_Metadata.csv</code>, formatted for downstream analyses</td>
+</tr>
+<tr class="odd">
+<td><code>diff_counts/</code></td>
+<td><code>DEG_Analysis.csv</code>, a contrast-prefixed wide table of differential results</td>
+</tr>
 </tbody>
 </table>
-<p>See <a href="../user-guide/params.html">Pipeline parameters</a> to change plot settings and thresholds.</p>
+<p>See <a href="../user-guide/params.html">Pipeline parameters</a> to change plot settings and thresholds. To reuse a published dataset without rerunning the full pipeline, see <a href="../user-guide/troubleshooting.html#run-a-single-module">How do I run a single module?</a>.</p>
 </section>
 <section id="run-reports" class="level2">
 <h2 class="anchored" data-anchor-id="run-reports">Run reports</h2>
@@ -1081,13 +1099,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../user-guide/test-data.html" class="pagination-link" aria-label="Run the test dataset">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Run the test dataset</span>
+      <a href="../user-guide/params.html" class="pagination-link" aria-label="Pipeline parameters">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Pipeline parameters</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/params.html" class="pagination-link" aria-label="Pipeline parameters">
-        <span class="nav-page-text">Pipeline parameters</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../user-guide/nextflow.html" class="pagination-link" aria-label="Use MOSuite-Nextflow in another Nextflow pipeline">
+        <span class="nav-page-text">Use MOSuite-Nextflow in another Nextflow pipeline</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

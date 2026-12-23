@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Use MOSuite in another Nextflow pipeline – MOSuite-Nextflow</title>
+<title>Use MOSuite-Nextflow in another Nextflow pipeline – MOSuite-Nextflow</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../cli/index.html" rel="next">
-<link href="../user-guide/params.html" rel="prev">
+<link href="../user-guide/output.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -324,7 +324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/nextflow.html">Use MOSuite in another Nextflow pipeline</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/nextflow.html">Use MOSuite-Nextflow in another Nextflow pipeline</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -367,8 +367,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="../user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -379,8 +379,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -391,8 +391,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -495,16 +501,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#reuse-an-r-script" id="toc-reuse-an-r-script" class="nav-link active" data-scroll-target="#reuse-an-r-script">Reuse an R script</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/nextflow.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/nextflow.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/nextflow.html">Use MOSuite in another Nextflow pipeline</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User Guide</a></li><li class="breadcrumb-item"><a href="../user-guide/nextflow.html">Use MOSuite-Nextflow in another Nextflow pipeline</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Use MOSuite in another Nextflow pipeline</h1>
+<h1 class="title">Use MOSuite-Nextflow in another Nextflow pipeline</h1>
 </div>
 
 
@@ -521,55 +533,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Add a pinned MOSuite-Nextflow checkout, for example as a Git submodule at <code>vendor/MOSuite-Nextflow</code>. Include the full checkout so Nextflow can load its modules:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>include <span class="op">{</span> MOSUITE <span class="op">}</span> from <span class="st">'./vendor/MOSuite-Nextflow/workflows/mosuite'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In the calling workflow, pass a channel of <code>[samplesheet, counts]</code> file pairs and twelve option lists in step order: <code>clean_args</code>, <code>filter_args</code>, <code>normalize_args</code>, <code>batch_args</code>, <code>diff_args</code>, <code>filter_diff_args</code>, <code>heatmap_args</code>, <code>pca_2d_args</code>, <code>pca_3d_args</code>, <code>volcano_enhanced_args</code>, <code>volcano_summary_args</code>, and <code>venn_args</code>, followed by <code>moo_properties_output_dir</code>, the name of the directory for the exported dataset tables. See the <code>MOSUITE</code> call in <a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/main.nf"><code>main.nf</code></a> for the fields and their order. The standalone pipeline’s parameter defaults and validation are not imported.</p>
-<p>Use <code>MOSUITE.out.filter_diff_moo</code> to pass the final <code>.rds</code> files to downstream processes. Earlier steps have their own <code>*_moo</code> channels. Figure channels (<code>*_figures</code>) are separate and may be absent; choose which channels to publish in your calling workflow.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Output</th>
-<th>Channels</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Expression heatmap</td>
-<td><code>heatmap_moo</code> (dataset), <code>heatmap_figures</code> (plot)</td>
-</tr>
-<tr class="even">
-<td>2D PCA</td>
-<td><code>pca_2d_figures</code> (plot), <code>pca_2d_html</code> (optional interactive plot)</td>
-</tr>
-<tr class="odd">
-<td>3D PCA</td>
-<td><code>pca_3d_figures</code> (interactive plot)</td>
-</tr>
-<tr class="even">
-<td>Enhanced volcano plots</td>
-<td><code>volcano_enhanced_figures</code> (plots), <code>volcano_enhanced_data</code> (plotted values)</td>
-</tr>
-<tr class="odd">
-<td>Volcano summary</td>
-<td><code>volcano_summary_figures</code> (plot), <code>volcano_summary_data</code> (significant features)</td>
-</tr>
-<tr class="even">
-<td>Venn diagram</td>
-<td><code>venn_figures</code> (plot), <code>venn_data</code> (intersections)</td>
-</tr>
-<tr class="odd">
-<td>Final dataset tables</td>
-<td><code>moo_properties</code> (directory)</td>
-</tr>
-</tbody>
-</table>
-<p>In the calling pipeline’s <code>nextflow.config</code>, use <code>includeConfig 'vendor/MOSuite-Nextflow/conf/containers.config'</code> to load the pinned MOSuite image, or set <code>params.containers.mosuite</code> directly. Enable your container engine in the calling pipeline’s configuration.</p>
+<p>Install the <code>MOSUITE</code> subworkflow and its module dependencies from <a href="https://github.com/CCBR/nf-modules">CCBR/nf-modules</a>. Run this command from your pipeline directory. You don’t need a MOSuite-Nextflow checkout.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nf-core</span> subworkflows <span class="at">--git-remote</span> https://github.com/CCBR/nf-modules install mosuite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pass a channel of <code>[meta, samplesheet, counts]</code> tuples, with a unique <code>meta.id</code> per dataset. Set the metadata columns and contrasts in the design map. The third input is a map of per-module options; pass <code>[:]</code> to use the module defaults.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>include <span class="op">{</span> MOSUITE <span class="op">}</span> from <span class="st">'./subworkflows/CCBR/mosuite/main'</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>workflow <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    ch_input <span class="op">=</span> channel<span class="op">.</span><span class="fu">of</span><span class="op">([</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span>id<span class="op">:</span> <span class="st">'example'</span><span class="op">],</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">file</span><span class="op">(</span>params<span class="op">.</span>samplesheet<span class="op">,</span> checkIfExists<span class="op">:</span> <span class="kw">true</span><span class="op">),</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">file</span><span class="op">(</span>params<span class="op">.</span>counts<span class="op">,</span> checkIfExists<span class="op">:</span> <span class="kw">true</span><span class="op">)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">])</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">MOSUITE</span><span class="op">(</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        ch_input<span class="op">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span>group_colname<span class="op">:</span> <span class="st">'Group'</span><span class="op">,</span> batch_colname<span class="op">:</span> <span class="st">'Batch'</span><span class="op">,</span> contrasts<span class="op">:</span> <span class="st">'B-A,C-A,B-C'</span><span class="op">],</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span>plotexprheatmap<span class="op">:</span> <span class="op">[</span>image_width<span class="op">:</span> <span class="dv">12</span><span class="op">]]</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">)</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The subworkflow runs the analysis from raw counts through differential filtering, generates plots, and exports dataset tables. Use <code>MOSUITE.out.filter_diff_moo</code> for the final RDS and <code>MOSUITE.out.moo_properties</code> for the exported tables. Both channels keep the input <code>meta</code> map with each result. The calling pipeline decides which outputs to publish and which container engine to enable; the modules specify the MOSuite R package image.</p>
+<section id="reuse-an-r-script" class="level2">
+<h2 class="anchored" data-anchor-id="reuse-an-r-script">Reuse an R script</h2>
+<p>The modules in this pipeline keep their R scripts in <code>templates/</code> directories. You can run these scripts outside Nextflow with <code>Rscript</code> in an environment with the MOSuite R package, the R <code>argparse</code> package, and Python 3 (used by <code>argparse</code>). Use <code>--help</code> on any script to list its options. For example, from the MOSuite-Nextflow checkout:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> modules/local/mosuite/create_multiOmicDataSet_from_files/templates/create_dataset.R <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--samplesheet</span> /path/to/sample_metadata.csv <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--counts</span> /path/to/raw_counts.csv <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--count_type</span> raw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This writes <code>moo.rds</code> in your current directory. For options that take a Boolean value, pass <code>true</code> or <code>false</code>. To explicitly pass R <code>NULL</code> to an optional setting (for example, to use sample IDs instead of label annotations in a correlation heatmap), pass the flag without a value: <code>--label_colname</code>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1098,8 +1090,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../user-guide/params.html" class="pagination-link" aria-label="Pipeline parameters">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Pipeline parameters</span>
+      <a href="../user-guide/output.html" class="pagination-link" aria-label="Analysis outputs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Analysis outputs</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1116,7 +1108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/nextflow.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/nextflow.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/nextflow.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/nextflow.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

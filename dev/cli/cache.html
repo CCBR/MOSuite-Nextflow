@@ -367,8 +367,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="../user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -379,8 +379,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -391,8 +391,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -557,7 +563,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>To cache images in a different writable directory, use <code>--sif-cache</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> cache <span class="at">--sif-cache</span> /path/to/cache</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pass the same <code>--sif-cache /path/to/cache</code> to <a href="../cli/run.html"><code>mosuite-nxf run</code></a> to reuse the images there. This option does not change the shared library.</p>
-<p>The MOSuite image is pinned in <code>conf/containers.config</code>. To use another image for a run, set <code>params.containers.mosuite</code> in a Nextflow config passed with <code>-c</code>.</p>
+<p>Each MOSuite-Nextflow process pins the MOSuite R package image. To override the image for a run, use a Nextflow <code>withName</code> selector in a config passed with <code>-c</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode groovy code-with-copy"><code class="sourceCode groovy"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>process <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    withName<span class="op">:</span> <span class="st">'.*'</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        container <span class="op">=</span> <span class="st">'your-registry/your-mosuite-image:tag'</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 

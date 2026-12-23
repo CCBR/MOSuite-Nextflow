@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -332,8 +367,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="../user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -344,8 +379,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -356,8 +391,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -468,6 +509,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#nextflow-cannot-find-the-inputs-or-metadata-columns" id="toc-nextflow-cannot-find-the-inputs-or-metadata-columns" class="nav-link active" data-scroll-target="#nextflow-cannot-find-the-inputs-or-metadata-columns">Nextflow cannot find the inputs or metadata columns</a></li>
   <li><a href="#the-container-will-not-start" id="toc-the-container-will-not-start" class="nav-link" data-scroll-target="#the-container-will-not-start">The container will not start</a></li>
   <li><a href="#a-task-failed" id="toc-a-task-failed" class="nav-link" data-scroll-target="#a-task-failed">A task failed</a></li>
+  <li><a href="#run-a-single-module" id="toc-run-a-single-module" class="nav-link" data-scroll-target="#run-a-single-module">How do I run a single module?</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/user-guide/troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/user-guide/troubleshooting.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -510,6 +552,17 @@ ul.task-list li input[type="checkbox"] {
 <li>After correcting the problem, rerun with the same launch and work directories. The launcher uses <code>-resume</code> by default, so keep the <code>.nextflow/</code> cache and work files if you want to reuse successful tasks.</li>
 </ol>
 <p>If you’re still stuck, <a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new/choose">open an issue</a>. Include the pipeline and Nextflow versions, the command and profiles you ran, and the relevant error or log excerpt. Remove confidential sample information and paths before sharing logs.</p>
+</section>
+<section id="run-a-single-module" class="level2">
+<h2 class="anchored" data-anchor-id="run-a-single-module">How do I run a single module?</h2>
+<p>With Nextflow 26.04 or later, use <a href="https://github.com/nextflow-io/nextflow/blob/v26.04.0/docs/modules/using-modules.md#running-modules-directly"><code>nextflow module run</code></a> to run a module from a MOSuite-Nextflow checkout. Pass the inputs declared in the module’s <code>main.nf</code>; pipeline parameter names and defaults do not apply.</p>
+<p>For example, to export tables from a filtered dataset, run this from the checkout root with Docker available:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> module run <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    ./modules/local/mosuite/write_multiOmicDataSet_properties/main.nf <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--moo</span> /path/to/project/results/filter_diff/moo_filter_diff.rds <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output_dir</span> moo-properties <span class="dt">\</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-with-docker</span> <span class="at">-output-dir</span> module-results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The example writes the tables to <code>module-results/moo-properties/</code>.</p>
 
 
 </section>

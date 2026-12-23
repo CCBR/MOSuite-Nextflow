@@ -71,8 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/nextflow.html" rel="next">
-<link href="../user-guide/output.html" rel="prev">
+<link href="../user-guide/output.html" rel="next">
+<link href="../user-guide/preparing-files.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -367,8 +367,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="../user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -379,8 +379,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -391,8 +391,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -502,14 +508,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#how-to-set-pipeline-parameters" id="toc-how-to-set-pipeline-parameters" class="nav-link active" data-scroll-target="#how-to-set-pipeline-parameters">How to set pipeline parameters</a></li>
   <li><a href="#expression-heatmap" id="toc-expression-heatmap" class="nav-link" data-scroll-target="#expression-heatmap">Expression heatmap</a></li>
+  <li><a href="#correlation-heatmap" id="toc-correlation-heatmap" class="nav-link" data-scroll-target="#correlation-heatmap">Correlation heatmap</a></li>
   <li><a href="#d-pca" id="toc-d-pca" class="nav-link" data-scroll-target="#d-pca">2D PCA</a></li>
   <li><a href="#d-pca-1" id="toc-d-pca-1" class="nav-link" data-scroll-target="#d-pca-1">3D PCA</a></li>
   <li><a href="#enhanced-volcano-plots" id="toc-enhanced-volcano-plots" class="nav-link" data-scroll-target="#enhanced-volcano-plots">Enhanced volcano plots</a></li>
   <li><a href="#volcano-summary" id="toc-volcano-summary" class="nav-link" data-scroll-target="#volcano-summary">Volcano summary</a></li>
+  <li><a href="#sample-and-feature-ids" id="toc-sample-and-feature-ids" class="nav-link" data-scroll-target="#sample-and-feature-ids">Sample and feature IDs</a></li>
   <li><a href="#venn-diagram" id="toc-venn-diagram" class="nav-link" data-scroll-target="#venn-diagram">Venn diagram</a></li>
   <li><a href="#parameter-reference" id="toc-parameter-reference" class="nav-link" data-scroll-target="#parameter-reference">Parameter reference</a>
   <ul class="collapse">
   <li><a href="#inputoutput-options" id="toc-inputoutput-options" class="nav-link" data-scroll-target="#inputoutput-options">Input/output options</a></li>
+  <li><a href="#create-multiomicdataset" id="toc-create-multiomicdataset" class="nav-link" data-scroll-target="#create-multiomicdataset">Create multiOmicDataSet</a></li>
   <li><a href="#clean-raw-counts" id="toc-clean-raw-counts" class="nav-link" data-scroll-target="#clean-raw-counts">Clean raw counts</a></li>
   <li><a href="#filter-counts" id="toc-filter-counts" class="nav-link" data-scroll-target="#filter-counts">Filter counts</a></li>
   <li><a href="#normalize-counts" id="toc-normalize-counts" class="nav-link" data-scroll-target="#normalize-counts">Normalize counts</a></li>
@@ -517,6 +526,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#differential-counts" id="toc-differential-counts" class="nav-link" data-scroll-target="#differential-counts">Differential counts</a></li>
   <li><a href="#filter-differential" id="toc-filter-differential" class="nav-link" data-scroll-target="#filter-differential">Filter differential</a></li>
   <li><a href="#plot-expression-heatmap" id="toc-plot-expression-heatmap" class="nav-link" data-scroll-target="#plot-expression-heatmap">Plot expression heatmap</a></li>
+  <li><a href="#plot-correlation-heatmap" id="toc-plot-correlation-heatmap" class="nav-link" data-scroll-target="#plot-correlation-heatmap">Plot correlation heatmap</a></li>
   <li><a href="#plot-2d-pca" id="toc-plot-2d-pca" class="nav-link" data-scroll-target="#plot-2d-pca">Plot 2D PCA</a></li>
   <li><a href="#plot-3d-pca" id="toc-plot-3d-pca" class="nav-link" data-scroll-target="#plot-3d-pca">Plot 3D PCA</a></li>
   <li><a href="#plot-enhanced-volcano-plots" id="toc-plot-enhanced-volcano-plots" class="nav-link" data-scroll-target="#plot-enhanced-volcano-plots">Plot enhanced volcano plots</a></li>
@@ -567,54 +577,66 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You can then use these parameters with the <code>-params-file</code> option:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mosuite-nxf</span> run <span class="at">--output</span> /path/to/project <span class="at">--mode</span> local <span class="at">-profile</span> docker <span class="dt">\</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-params-file</span> /path/to/params.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For the names and locations of generated files, see <a href="../user-guide/output.html">Analysis outputs</a>.</p>
 </section>
 <section id="expression-heatmap" class="level2">
 <h2 class="anchored" data-anchor-id="expression-heatmap">Expression heatmap</h2>
-<p>After differential filtering, the pipeline plots the 500 most variable genes using voom-normalized counts (<code>plot_expr_heatmap_count_type: norm</code> and <code>plot_expr_heatmap_sub_count_type: voom</code>). To plot fewer genes or annotate samples with different metadata columns, add these settings to <code>params.yml</code>:</p>
+<p>After normalization, the pipeline plots the 500 most variable genes using voom-normalized counts (<code>plot_expr_heatmap_count_type: norm</code> and <code>plot_expr_heatmap_sub_count_type: voom</code>). To plot fewer genes or annotate samples with different metadata columns, add these settings to <code>params.yml</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_expr_heatmap_top_genes_by_variance_to_include</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_expr_heatmap_group_columns</span><span class="kw">:</span><span class="at"> Group,Batch</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Set <code>plot_expr_heatmap_group_columns</code> to column names from your samplesheet.</p>
 </section>
+<section id="correlation-heatmap" class="level2">
+<h2 class="anchored" data-anchor-id="correlation-heatmap">Correlation heatmap</h2>
+<p>The pipeline compares samples using a clustered correlation-distance heatmap of voom-normalized counts. To annotate the samples by both group and batch, or change the image size, add these settings to <code>params.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_corr_heatmap_group_colname</span><span class="kw">:</span><span class="at"> Group,Batch</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_corr_heatmap_image_width</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_corr_heatmap_image_height</span><span class="kw">:</span><span class="at"> </span><span class="dv">6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The default sample label column is <code>Label</code>. Set <code>plot_corr_heatmap_label_colname: null</code> to use sample IDs, or set the parameter to another metadata column.</p>
+</section>
 <section id="d-pca" class="level2">
 <h2 class="anchored" data-anchor-id="d-pca">2D PCA</h2>
 <p>After normalization, the pipeline plots the first two principal components of the filtered counts (<code>plot_pca_2d_count_type: filt</code>). To plot voom-normalized counts instead and also save an interactive version of the plot, add these settings to <code>params.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_count_type</span><span class="kw">:</span><span class="at"> norm</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_sub_count_type</span><span class="kw">:</span><span class="at"> voom</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_interactive_plots</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_count_type</span><span class="kw">:</span><span class="at"> norm</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_sub_count_type</span><span class="kw">:</span><span class="at"> voom</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_2d_interactive_plots</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="d-pca-1" class="level2">
 <h2 class="anchored" data-anchor-id="d-pca-1">3D PCA</h2>
 <p>After normalization, the pipeline also plots the first three principal components of the filtered counts as an interactive 3D scatter plot. To plot other components or change the title, add these settings to <code>params.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_3d_principal_components</span><span class="kw">:</span><span class="at"> </span><span class="st">"1,2,4"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_3d_plot_title</span><span class="kw">:</span><span class="at"> Filtered counts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_3d_principal_components</span><span class="kw">:</span><span class="at"> </span><span class="st">"1,2,4"</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_pca_3d_plot_title</span><span class="kw">:</span><span class="at"> Filtered counts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="enhanced-volcano-plots" class="level2">
 <h2 class="anchored" data-anchor-id="enhanced-volcano-plots">Enhanced volcano plots</h2>
 <p>After differential filtering, the pipeline draws one volcano plot per contrast and labels the top 20 significant features. By default, it plots every contrast using its <code>_logFC</code> and <code>_adjpval</code> columns. To plot only some contrasts or label specific genes, add these settings to <code>params.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_change_colname</span><span class="kw">:</span><span class="at"> B-A_logFC,C-A_logFC</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_signif_colname</span><span class="kw">:</span><span class="at"> B-A_adjpval,C-A_adjpval</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_custom_gene_list</span><span class="kw">:</span><span class="at"> Gene1,Gene2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_change_colname</span><span class="kw">:</span><span class="at"> B-A_logFC,C-A_logFC</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_signif_colname</span><span class="kw">:</span><span class="at"> B-A_adjpval,C-A_adjpval</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_enhanced_custom_gene_list</span><span class="kw">:</span><span class="at"> Gene1,Gene2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="volcano-summary" class="level2">
 <h2 class="anchored" data-anchor-id="volcano-summary">Volcano summary</h2>
 <p>After differential filtering, the pipeline combines the volcano plots of all contrasts into one figure and lists the features that pass the significance (<code>plot_volcano_summary_signif_threshold: 0.05</code>) and log fold change (<code>plot_volcano_summary_change_threshold: 1</code>) thresholds. To use stricter thresholds or stack the panels, add these settings to <code>params.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_signif_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_change_threshold</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_use_default_grid_layout</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_number_of_rows_in_grid_layout</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_signif_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.01</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_change_threshold</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_use_default_grid_layout</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_volcano_summary_number_of_rows_in_grid_layout</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Set <code>plot_volcano_summary_add_features: true</code> to add custom genes from <code>plot_volcano_summary_custom_gene_list</code> to the summary table.</p>
+</section>
+<section id="sample-and-feature-ids" class="level2">
+<h2 class="anchored" data-anchor-id="sample-and-feature-ids">Sample and feature IDs</h2>
+<p>Set <code>sample_id_colname</code> and <code>feature_id_colname</code> to use metadata columns other than the first column for sample and feature IDs. Step-specific ID parameters can override these global settings.</p>
 </section>
 <section id="venn-diagram" class="level2">
 <h2 class="anchored" data-anchor-id="venn-diagram">Venn diagram</h2>
-<p>The pipeline draws a Venn diagram of the significant features shared between contrasts. It reads the volcano summary table, so it uses the same thresholds as the volcano summary (<code>plot_volcano_summary_signif_threshold</code> and <code>plot_volcano_summary_change_threshold</code>). To compare only some contrasts or show percentages, add these settings to <code>params.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_venn_diagram_select_contrasts</span><span class="kw">:</span><span class="at"> B-A,C-A</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_venn_diagram_venn_numbers_format</span><span class="kw">:</span><span class="at"> raw-percent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The pipeline draws a Venn diagram of the significant features shared between contrasts. It computes its own summary from the filtered differential dataset, so changing the volcano summary plot settings does not change the Venn input. To compare only some contrasts or show percentages, add these settings to <code>params.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_venn_diagram_select_contrasts</span><span class="kw">:</span><span class="at"> B-A,C-A</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_venn_diagram_venn_numbers_format</span><span class="kw">:</span><span class="at"> raw-percent</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With MOSuite v0.5.1, keep the default <code>Venn diagram</code> plot type. <code>plot_venn_diagram_plot_type: Intersection plot</code> fails when MOSuite saves the plot.</p>
 </section>
 <section id="parameter-reference" class="level2">
 <h2 class="anchored" data-anchor-id="parameter-reference">Parameter reference</h2>
 <p>This reference is generated from <a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/nextflow_schema.json"><code>nextflow_schema.json</code></a>. Edit parameter descriptions there.</p>
-<p>Nextflow pipeline for differential multi-omics analysis</p>
+<p>Nextflow pipeline for differential multi-omics analysis with MOSuite</p>
 <section id="inputoutput-options" class="level3">
 <h3 class="anchored" data-anchor-id="inputoutput-options">Input/output options</h3>
 <p>Define where the pipeline should find input data and save output data.</p>
@@ -643,7 +665,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Path to the sample metadata file. <details><summary>Help</summary><small>Delimited file with one row per sample. Columns must include sample IDs matching the counts column names, plus any group, batch, or label columns used by downstream steps.</small></details></td>
 <td><code>string</code></td>
 <td></td>
-<td>yes</td>
+<td></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -651,10 +673,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Path to the raw feature counts file. <details><summary>Help</summary><small>Delimited file with one row per feature (e.g.&nbsp;gene) and one column per sample.</small></details></td>
 <td><code>string</code></td>
 <td></td>
-<td>yes</td>
+<td></td>
 <td></td>
 </tr>
 <tr class="odd">
+<td><code>input_dir</code></td>
+<td>Directory to search recursively for counts and metadata instead of specifying both files.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>regex_sample</code></td>
+<td>Case-insensitive regex for the sample metadata path relative to input_dir.</td>
+<td><code>string</code></td>
+<td><code>sample.*\.[ct]sv(\.gz)?</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>regex_count</code></td>
+<td>Case-insensitive regex for the counts path relative to input_dir.</td>
+<td><code>string</code></td>
+<td><code>count.*\.[ct]sv(\.gz)?</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>sample_id_colname</code></td>
+<td>Sample ID column in the sample metadata. Uses the first column when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>feature_id_colname</code></td>
+<td>Feature ID column in the counts table. Uses the first column when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
 <td><code>outputDir</code></td>
 <td></td>
 <td><code>string</code></td>
@@ -662,7 +724,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td>yes</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>tracedir</code></td>
 <td></td>
 <td><code>string</code></td>
@@ -670,7 +732,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td>yes</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>sifCache</code></td>
 <td>Override Nextflow’s writable cache directory for Apptainer and Singularity images.</td>
 <td><code>string</code></td>
@@ -678,11 +740,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>publish_dir_mode</code></td>
 <td>How to publish files to the results directory. This parameter sets Nextflow’s workflow.output.mode configuration option. (accepted: <code>symlink</code> | <code>rellink</code> | <code>link</code> | <code>copy</code> | <code>copyNoFollow</code> | <code>move</code>)</td>
 <td><code>string</code></td>
 <td><code>link</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="create-multiomicdataset" class="level3">
+<h3 class="anchored" data-anchor-id="create-multiomicdataset">Create multiOmicDataSet</h3>
+<p>Set options for importing the sample metadata and count tables.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>create_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>raw</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>create_delim</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -737,6 +833,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>gene_name_column_to_use_for_collapsing_duplicates</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>clean_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>raw</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>clean_samples_to_rename</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>clean_group_colname</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>clean_colors_for_plots</code></td>
 <td></td>
 <td><code>string</code></td>
 <td></td>
@@ -824,12 +952,188 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td></td>
 </tr>
+<tr class="even">
+<td><code>filter_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>clean</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_samples_to_include</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_samples_to_rename</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_colors_for_plots</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_interactive_plots</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_add_label_to_pca</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_principal_component_on_x_axis</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_principal_component_on_y_axis</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_legend_position_for_pca</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_point_size_for_pca</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_label_font_size</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_label_offset_x_</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_label_offset_y_</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_color_histogram_by_group</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_set_min_max_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_minimum_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>-1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_maximum_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_legend_position_for_histogram</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_legend_font_size_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>filter_number_of_histogram_legend_columns</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>6</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_plot_corr_matrix_heatmap</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="normalize-counts" class="level3">
 <h3 class="anchored" data-anchor-id="normalize-counts">Normalize counts</h3>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
@@ -873,12 +1177,196 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td></td>
 </tr>
+<tr class="odd">
+<td><code>normalize_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>filt</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_norm_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>voom</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_samples_to_include</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_samples_to_rename</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_colors_for_plots</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_interactive_plots</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_add_label_to_pca</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_principal_component_on_x_axis</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_principal_component_on_y_axis</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_legend_position_for_pca</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_point_size_for_pca</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_label_font_size</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_label_offset_x_</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_label_offset_y_</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_color_histogram_by_group</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_set_min_max_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_minimum_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>-1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_maximum_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_legend_position_for_histogram</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_legend_font_size_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>normalize_number_of_histogram_legend_columns</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>6</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>normalize_plot_corr_matrix_heatmap</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="batch-correct-counts" class="level3">
 <h3 class="anchored" data-anchor-id="batch-correct-counts">Batch correct counts</h3>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
@@ -919,6 +1407,174 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td><code>string</code></td>
 <td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>norm</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_sub_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>voom</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_samples_to_include</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_samples_to_rename</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_interactive_plots</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_add_label_to_pca</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_principal_component_on_x_axis</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_principal_component_on_y_axis</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_legend_position_for_pca</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_point_size_for_pca</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_label_font_size</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_label_offset_x_</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_label_offset_y_</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_color_histogram_by_group</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_set_min_max_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_minimum_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>-1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_maximum_for_x_axis_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>1</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_legend_position_for_histogram</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>top</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_legend_font_size_for_histogram</code></td>
+<td></td>
+<td><code>number</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>batch_number_of_histogram_legend_columns</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>6</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>batch_plot_corr_matrix_heatmap</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -984,6 +1640,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td><code>string</code></td>
 <td><code>quantile</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>diff_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>filt</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>diff_sub_count_type</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>diff_samples_to_include</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -1177,6 +1857,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td><code>number</code></td>
 <td><code>12</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>filter_diff_feature_id_colname</code></td>
+<td></td>
+<td><code>string</code></td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -1526,6 +2214,136 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td></td>
 </tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_image_width</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_expr_heatmap_image_height</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_expr_heatmap_dpi</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td><code>300</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="plot-correlation-heatmap" class="level3">
+<h3 class="anchored" data-anchor-id="plot-correlation-heatmap">Plot correlation heatmap</h3>
+<p>Compare samples using a clustered correlation-distance heatmap.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+<th>Required</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot_corr_heatmap_count_type</code></td>
+<td>Count type stored in the multiOmicDataSet.</td>
+<td><code>string</code></td>
+<td><code>norm</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_corr_heatmap_sub_count_type</code></td>
+<td>Sub count type within a nested count type, such as voom within norm.</td>
+<td><code>string</code></td>
+<td><code>voom</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_corr_heatmap_sample_id_colname</code></td>
+<td>Sample ID column. Defaults to sample_id_colname or the first metadata column.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_corr_heatmap_feature_id_colname</code></td>
+<td>Feature ID column. Defaults to feature_id_colname.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_corr_heatmap_group_colname</code></td>
+<td>Comma-separated metadata columns for sample annotations. Defaults to filter_group_colname.</td>
+<td><code>string</code></td>
+<td><code>Group</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_corr_heatmap_label_colname</code></td>
+<td>Sample label column. Defaults to filter_label_colname; uses sample IDs when unset.</td>
+<td><code>string</code></td>
+<td><code>Label</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_corr_heatmap_color_values</code></td>
+<td>Comma-separated colors for sample groups. Uses MOSuite colors when unset.</td>
+<td><code>string</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_corr_heatmap_image_width</code></td>
+<td>Output image width in inches.</td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_corr_heatmap_image_height</code></td>
+<td>Output image height in inches.</td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_corr_heatmap_dpi</code></td>
+<td>Output image resolution in dots per inch.</td>
+<td><code>integer</code></td>
+<td><code>300</code></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1688,6 +2506,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 <td></td>
 </tr>
+<tr class="even">
+<td><code>plot_pca_2d_log_transform_pseudocount</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>0.5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_2d_log_transform_base</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>ln</code></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1807,6 +2641,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Title of the plot.</td>
 <td><code>string</code></td>
 <td><code>PCA 3D</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_3d_log_transform</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_pca_3d_log_transform_pseudocount</code></td>
+<td></td>
+<td><code>number</code></td>
+<td><code>0.5</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_pca_3d_log_transform_base</code></td>
+<td></td>
+<td><code>string</code></td>
+<td><code>ln</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -2121,6 +2979,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Plot output filename. With more than one contrast, MOSuite appends the contrast name (e.g.&nbsp;<code>volcano_enhanced_B-A.png</code>).</td>
 <td><code>string</code></td>
 <td><code>volcano_enhanced.png</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_enhanced_use_default_grid_layout</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_enhanced_number_of_rows_in_grid_layout</code></td>
+<td></td>
+<td><code>integer</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_enhanced_scale_image_to_grid</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -2442,7 +3324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>plot_volcano_summary_number_of_rows_in_grid_layout</code></td>
 <td>Number of rows in the grid layout, used when <code>use_default_grid_layout</code> is false.</td>
 <td><code>integer</code></td>
-<td><code>1</code></td>
+<td></td>
 <td></td>
 <td></td>
 </tr>
@@ -2451,6 +3333,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Plot output filename.</td>
 <td><code>string</code></td>
 <td><code>volcano_summary.png</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>plot_volcano_summary_add_features</code></td>
+<td>Add features from <code>custom_gene_list</code> to the summary table.</td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>plot_volcano_summary_flip_vplot</code></td>
+<td></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
 <td></td>
 <td></td>
 </tr>
@@ -3345,13 +4243,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../user-guide/output.html" class="pagination-link" aria-label="Analysis outputs">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Analysis outputs</span>
+      <a href="../user-guide/preparing-files.html" class="pagination-link" aria-label="Preparing input files">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preparing input files</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/nextflow.html" class="pagination-link" aria-label="Use MOSuite in another Nextflow pipeline">
-        <span class="nav-page-text">Use MOSuite in another Nextflow pipeline</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../user-guide/output.html" class="pagination-link" aria-label="Analysis outputs">
+        <span class="nav-page-text">Analysis outputs</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -331,8 +331,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing input files</span></a>
+  <a href="./user-guide/workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workflow overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,8 +343,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Analysis outputs</span></a>
+  <a href="./user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -355,8 +355,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis outputs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./user-guide/nextflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use MOSuite in another Nextflow pipeline</span></a>
+ <span class="menu-text">Use MOSuite-Nextflow in another Nextflow pipeline</span></a>
   </div>
 </li>
       </ul>
@@ -466,10 +472,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#mosuite-nxf-development-version" id="toc-mosuite-nxf-development-version" class="nav-link active" data-scroll-target="#mosuite-nxf-development-version">MOSuite-nxf development version</a>
   <ul class="collapse">
-  <li><a href="#api-breaking-changes" id="toc-api-breaking-changes" class="nav-link" data-scroll-target="#api-breaking-changes">API-breaking changes</a></li>
   <li><a href="#new-features" id="toc-new-features" class="nav-link" data-scroll-target="#new-features">New features</a></li>
   </ul></li>
-  <li><a href="#mosuite-nxf-v0.1.0" id="toc-mosuite-nxf-v0.1.0" class="nav-link" data-scroll-target="#mosuite-nxf-v0.1.0">MOSuite-nxf v0.1.0</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CCBR/MOSuite-Nextflow/edit/main/docs/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/blob/main/docs/changelog.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CCBR/MOSuite-Nextflow/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -498,24 +502,24 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="mosuite-nxf-development-version" class="level2">
 <h2 class="anchored" data-anchor-id="mosuite-nxf-development-version">MOSuite-nxf development version</h2>
-<section id="api-breaking-changes" class="level3">
-<h3 class="anchored" data-anchor-id="api-breaking-changes">API-breaking changes</h3>
-<ul>
-<li>Use <code>--sif-cache</code> instead of <code>--sif_cache</code> with <code>mosuite-nxf cache</code>. (#33, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>The MOSuite container image is now set with <code>params.containers.mosuite</code> in <code>conf/containers.config</code>, replacing <code>params.container</code>. (#18, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-</ul>
-</section>
 <section id="new-features" class="level3">
 <h3 class="anchored" data-anchor-id="new-features">New features</h3>
 <ul>
-<li>Run MOSuite on FRCE with Singularity and use <code>--sif-cache</code> to override the writable image cache. (#34, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Install the <code>MOSUITE</code> subworkflow from CCBR/nf-modules for use in another Nextflow pipeline. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Run individual MOSuite modules with their pinned container image or override it with a Nextflow <code>withName</code> selector. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Plot a clustered sample correlation heatmap with configurable count type, annotations, and image dimensions. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Configure count processing, differential analysis, and plots with named parameters, including sample and feature identifiers. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Discover counts and sample metadata CSV files from an input directory. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Export filtered counts, sample metadata, and differential results as CSV files alongside the dataset objects. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Follow the user guide to run the MOSuite R package’s NIDAP training dataset and learn how to run individual modules. (#36, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Run MOSuite-Nextflow on FRCE with Singularity and use <code>--sif-cache</code> to override the writable image cache. (#34, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Export the sample metadata, feature annotation, counts, and analyses of the final dataset to a <code>moo-properties</code> directory. (#29, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Use the volcano summary table to draw a Venn diagram of significant features shared across contrasts. (#28, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Plot a volcano summary of all contrasts and save a table of the significant features in each contrast. (#27, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Save an enhanced volcano plot for each contrast after differential filtering. (#26, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Plot an interactive 3D PCA of the filtered counts after normalization. (#25, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Plot a 2D PCA of the filtered counts after normalization, with an optional interactive HTML version. (#24, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Run MOSuite v0.5.1 with native Linux ARM64 and AMD64 container support. (#23, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Run MOSuite-Nextflow with MOSuite R package v0.5.1 and native Linux ARM64 and AMD64 container support. (#23, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Add an expression heatmap of the most variable genes using normalized counts by default. (#16, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Run the pipeline with Apptainer by default on Biowulf or with <code>-profile apptainer</code> locally. (#18, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>List or pre-cache workflow images with <code>mosuite-nxf cache</code> and select a writable cache for runs with <code>--sif-cache</code>. (#18, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
@@ -523,13 +527,9 @@ ul.task-list li input[type="checkbox"] {
 <li>Add nf-test pipeline and module stub tests. (#18, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Add a pipeline parameters page generated from <code>nextflow_schema.json</code> and versioned documentation. (#18, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 </ul>
-</section>
-</section>
-<section id="mosuite-nxf-v0.1.0" class="level2">
-<h2 class="anchored" data-anchor-id="mosuite-nxf-v0.1.0">MOSuite-nxf v0.1.0</h2>
-<p>This is the first release of MOSuite-nxf 🎉</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
