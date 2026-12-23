@@ -33,11 +33,9 @@ mosuite-nxf run --output /path/to/project --mode local -profile docker \
     -params-file /path/to/params.yml
 ```
 
-For the names and locations of generated files, see [Analysis outputs](output.qmd).
-
 ## Expression heatmap
 
-After differential filtering, the pipeline plots the 500 most variable genes
+After normalization, the pipeline plots the 500 most variable genes
 using voom-normalized counts (`plot_expr_heatmap_count_type: norm` and
 `plot_expr_heatmap_sub_count_type: voom`). To plot fewer genes or annotate
 samples with different metadata columns, add these settings to `params.yml`:
@@ -48,6 +46,22 @@ plot_expr_heatmap_group_columns: Group,Batch
 ```
 
 Set `plot_expr_heatmap_group_columns` to column names from your samplesheet.
+
+## Correlation heatmap
+
+The pipeline compares samples using a clustered correlation-distance heatmap
+of voom-normalized counts. To annotate the samples by both group and batch,
+or change the image size, add these settings to `params.yml`:
+
+```yaml
+plot_corr_heatmap_group_colname: Group,Batch
+plot_corr_heatmap_image_width: 8
+plot_corr_heatmap_image_height: 6
+```
+
+The default sample label column is `Label`. Set
+`plot_corr_heatmap_label_colname: null` to use sample IDs, or set the parameter
+to another metadata column.
 
 ## 2D PCA
 
@@ -101,13 +115,22 @@ plot_volcano_summary_use_default_grid_layout: false
 plot_volcano_summary_number_of_rows_in_grid_layout: 3
 ```
 
+Set `plot_volcano_summary_add_features: true` to add custom genes from
+`plot_volcano_summary_custom_gene_list` to the summary table.
+
+## Sample and feature IDs
+
+Set `sample_id_colname` and `feature_id_colname` to use metadata columns other
+than the first column for sample and feature IDs. Step-specific ID parameters
+can override these global settings.
+
 ## Venn diagram
 
 The pipeline draws a Venn diagram of the significant features shared between
-contrasts. It reads the volcano summary table, so it uses the same thresholds
-as the volcano summary (`plot_volcano_summary_signif_threshold` and
-`plot_volcano_summary_change_threshold`). To compare only some contrasts or
-show percentages, add these settings to `params.yml`:
+contrasts. It computes its own summary from the filtered differential dataset,
+so changing the volcano summary plot settings does not change the Venn input.
+To compare only some contrasts or show percentages, add these settings to
+`params.yml`:
 
 ```yaml
 plot_venn_diagram_select_contrasts: B-A,C-A

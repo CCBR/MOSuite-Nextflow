@@ -29,6 +29,12 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.31
+      - name: Render README
+        run: quarto render README.qmd
+
       - name: format
         uses: pre-commit/action@v3.0.1
         continue-on-error: true

@@ -1,5 +1,5 @@
 process write_multiOmicDataSet_properties {
-	container "${params.containers.mosuite}"
+	container 'nciccbr/mosuite:v0.5.1'
 
 	input:
 	path(moo)
@@ -9,15 +9,18 @@ process write_multiOmicDataSet_properties {
 	path("${output_dir}"), emit: properties
 
 	script:
-	"""
-	#!/usr/bin/env Rscript
-
-	library(MOSuite)
-
-	moo <- readr::read_rds("$moo")
-
-	write_multiOmicDataSet_properties(moo, output_dir = "$output_dir")
-	"""
+    def scriptArgs = [
+        moo: moo.toString(),
+        output_dir: output_dir,
+    ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
+    """
+    Rscript - ${cliArgs} <<'RSCRIPT'
+    ${template('export_properties.R').text.indent(4)}
+    RSCRIPT
+    """
 
 	stub:
 	"""

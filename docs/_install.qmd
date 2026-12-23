@@ -1,0 +1,4 @@
+```sh
+python -m pip install git+https://github.com/CCBR/MOSuite-Nextflow.git
+mosuite-nxf --help
+```

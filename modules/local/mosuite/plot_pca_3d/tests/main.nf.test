@@ -8,7 +8,7 @@ nextflow_process {
     tag "plot_pca_3d"
 
     [true, false].each { stub ->
-        test(stub ? "stub emits the 3D PCA figure" : "renders a real 3D PCA html widget") {
+        test(stub ? "stub emits the 3D PCA figure" : "renders a real 3D PCA widget with an apostrophe in the title") {
 
             if (stub) {
                 options "-stub"
@@ -44,7 +44,7 @@ nextflow_process {
                     input[0] = file("${launchDir}/input.rds", checkIfExists: true)
                     input[1] = [
                         'norm', 'voom', null, null, 'A1:a1,A2:a2', 'Group', 'Label',
-                        '1,2,3', 8, 24, null, 'PCA 3D'
+                        '1,2,3', 8, 24, null, "Group A's PCA #1", false, 0.5, 'ln'
                     ]
                     """
                 }

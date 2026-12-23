@@ -28,5 +28,14 @@ mosuite-nxf cache --sif-cache /path/to/cache
 Pass the same `--sif-cache /path/to/cache` to [`mosuite-nxf run`](run.qmd)
 to reuse the images there. This option does not change the shared library.
 
-The MOSuite image is pinned in `conf/containers.config`. To use another image
-for a run, set `params.containers.mosuite` in a Nextflow config passed with `-c`.
+Each MOSuite-Nextflow process pins the MOSuite R package image. To override
+the image for a run, use a Nextflow `withName` selector in a config passed
+with `-c`:
+
+```groovy
+process {
+    withName: '.*' {
+        container = 'your-registry/your-mosuite-image:tag'
+    }
+}
+```

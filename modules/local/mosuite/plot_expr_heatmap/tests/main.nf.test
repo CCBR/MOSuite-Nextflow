@@ -49,7 +49,8 @@ nextflow_process {
                         false, true, false, ' ', 'low_to_high',
                         'correlation', 'average', true, false, null, true,
                         'Group,Replicate,Batch', false, null, null,
-                        'Default', true, -2, 2, 'Auto', 10, 4, 8, false
+                        'Default', true, -2, 2, 'Auto', 10, 4, 8, false,
+                        null, null, 10, 10, 300
                     ]
                     """
                 }

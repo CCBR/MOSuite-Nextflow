@@ -3,18 +3,23 @@ title: Run the test dataset
 aliases: [/user-guide/test-info.html]
 ---
 
-The `test` profile downloads raw counts and sample metadata from the
-[MOSuite bulk RNA-seq training dataset](https://github.com/CCBR/MOSuite/tree/main/inst/extdata/nidap).
-The dataset has nine samples across groups A, B, and C. The run needs network
-access to download the inputs.
+The `test` profile downloads the [sample metadata CSV](https://raw.githubusercontent.com/CCBR/MOSuite/c9603e866b603f60b108dad9fe5b6742b1e07a1b/inst/extdata/nidap/Sample_Metadata_Bulk_RNA-seq_Training_Dataset_CCBR.csv.gz)
+and [raw counts CSV](https://raw.githubusercontent.com/CCBR/MOSuite/c9603e866b603f60b108dad9fe5b6742b1e07a1b/inst/extdata/nidap/Raw_Counts.csv.gz)
+from the MOSuite R package's NIDAP bulk RNA-seq training dataset. The dataset
+has nine samples across groups A, B, and C. The run needs network access to
+download the inputs.
 
-## Preview or stub the workflow
+## Set up the test run
 
-After [installing the CLI](getting-started.qmd), initialize a launch directory:
+After [installing MOSuite-Nextflow](getting-started.qmd), initialize a
+separate launch directory for the test dataset. Use this directory for all the
+commands below.
 
 ```sh
 mosuite-nxf init --output "$HOME/mosuite-test"
 ```
+
+## Preview or stub the workflow
 
 Use `-preview` to check the workflow and parameters without running tasks, or
 `-stub-run` to exercise the tasks and output publishing with placeholder files.
@@ -41,3 +46,20 @@ the site profile and its container engine.
 
 Check `results/test/` in your launch directory for the
 [analysis outputs](output.qmd).
+
+## Run your own data
+
+Swap the `test` profile for your own inputs and settings. Initialize a new
+launch directory, then pass your files and parameters on the command line or
+in a `-params-file`:
+
+```sh
+mosuite-nxf init --output /path/to/project
+mosuite-nxf run --output /path/to/project --mode local -profile docker \
+    --samplesheet /path/to/sample_metadata.csv \
+    --counts /path/to/raw_counts.csv \
+    --diff_contrasts "B-A,C-A"
+```
+
+See [Preparing input files](preparing-files.qmd) for the file format and
+[Pipeline parameters](params.qmd) for the full list of settings.

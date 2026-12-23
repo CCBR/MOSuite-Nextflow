@@ -15,7 +15,12 @@ nextflow_process {
             process {
                 """
                 input[0] = file("${projectDir}/tests/data/counts.csv", checkIfExists: true)
-                input[1] = [ 'Group', null, 8, 7, 3, true, false ]
+                input[1] = [
+                    'Group', null, 8, 7, 3, true, false, 'clean',
+                    null, '', null, false, null, null,
+                    true, 1, 2, 'top', 5, 3, 2, 2,
+                    true, false, -1, 1, 'top', null, 6, true
+                ]
                 """
             }
         }

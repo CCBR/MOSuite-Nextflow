@@ -36,6 +36,8 @@ def test_built_distribution(tmp_path):
         "conf/base.config",
         "tests/data/counts.csv",
         "modules/local/mosuite/filter_diff/main.nf",
+        "modules/local/mosuite/filter_diff/templates/filter_diff.R",
+        "modules/local/mosuite/plot_corr_heatmap/templates/plot_corr_heatmap.R",
     ]:
         assert f"mosuite_nxf/{path}" in bundled
     site = tmp_path / "site"

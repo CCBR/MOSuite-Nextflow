@@ -45,7 +45,8 @@ nextflow_process {
                     input[0] = file("${launchDir}/input.rds", checkIfExists: true)
                     input[1] = [
                         'norm', 'voom', null, null, 'Group', 'Label', 'A1:SampleA1',
-                        '#5954d6,#e1562c,#b80058', '1,2', 'top', 3, null, 3, 2, 2, false, true
+                        '#5954d6,#e1562c,#b80058', '1,2', 'top', 3, null, 3, 2, 2, false, true,
+                        0.5, 'ln'
                     ]
                     """
                 }

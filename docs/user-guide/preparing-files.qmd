@@ -29,8 +29,8 @@ Gene1,34,72
 Gene2,819,403
 ```
 
-These snippets show the file layout only. Use the
-[test dataset](test-data.qmd) for a runnable example.
+The snippets show the file layout. For a runnable example, use the
+[NIDAP test dataset](test-data.qmd).
 
 ## Analysis settings
 
