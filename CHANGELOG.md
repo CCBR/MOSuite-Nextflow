@@ -1,12 +1,9 @@
 ## MOSuite-nxf development version
 
-### API-breaking changes
-
-- Use `--sif-cache` instead of `--sif_cache` with `mosuite-nxf cache`. (#33, @kelly-sovacool)
-- Use a Nextflow `withName` selector to override a module's pinned container image; `params.containers.mosuite` is no longer used. (#36, @kelly-sovacool)
-
 ### New features
 
+- Install the `MOSUITE` subworkflow from CCBR/nf-modules for use in another Nextflow pipeline. (#36, @kelly-sovacool)
+- Run individual MOSuite modules with their pinned container image or override it with a Nextflow `withName` selector. (#36, @kelly-sovacool)
 - Plot a clustered sample correlation heatmap with configurable count type, annotations, and image dimensions. (#36, @kelly-sovacool)
 - Configure count processing, differential analysis, and plots with named parameters, including sample and feature identifiers. (#36, @kelly-sovacool)
 - Discover counts and sample metadata CSV files from an input directory. (#36, @kelly-sovacool)
@@ -26,7 +23,3 @@
 - Use Pixi to manage Python, Nextflow, nf-test, and docs environments, and align resource limits and output publishing with current CCBR Nextflow pipelines. (#18, @kelly-sovacool)
 - Add nf-test pipeline and module stub tests. (#18, @kelly-sovacool)
 - Add a pipeline parameters page generated from `nextflow_schema.json` and versioned documentation. (#18, @kelly-sovacool)
-
-## MOSuite-nxf v0.1.0
-
-This is the first release of MOSuite-nxf 🎉

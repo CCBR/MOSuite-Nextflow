@@ -2,10 +2,9 @@
 title: Use MOSuite-Nextflow in another Nextflow pipeline
 ---
 
-The `MOSUITE` subworkflow is being contributed in
-[CCBR/nf-modules#85](https://github.com/CCBR/nf-modules/pull/85). Once it is
-merged, install it and its module dependencies from your pipeline directory.
-You won't need a MOSuite-Nextflow checkout.
+Install the `MOSUITE` subworkflow and its module dependencies from
+[CCBR/nf-modules](https://github.com/CCBR/nf-modules). Run this command from
+your pipeline directory. You don't need a MOSuite-Nextflow checkout.
 
 ```sh
 nf-core subworkflows --git-remote https://github.com/CCBR/nf-modules install mosuite
