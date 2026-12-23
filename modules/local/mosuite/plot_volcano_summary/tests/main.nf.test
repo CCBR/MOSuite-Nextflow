@@ -56,8 +56,8 @@ nextflow_process {
                         'p-value', 'log2FC', 'Volcano Plots', 24, false,
                         'blue', 'black', 'red', 'lightgoldenrod2', 'red',
                         true, 5, true, 10, 2, 24, 16,
-                        'FC,logFC,tstat,pval,adjpval', 10, 10, 300, true, 1,
-                        'volcano_summary.png'
+                        'FC,logFC,tstat,pval,adjpval', 10, 10, 300, true, null,
+                        'volcano_summary.png', false, false
                     ]
                     """
                 }

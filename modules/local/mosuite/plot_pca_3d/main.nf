@@ -3,7 +3,7 @@ process plot_pca_3d {
 
 	input:
 	path(moo)
-	tuple val(count_type), val(sub_count_type), val(feature_id_colname), val(sample_id_colname), val(samples_to_rename), val(group_colname), val(label_colname), val(principal_components), val(point_size), val(label_font_size), val(color_values), val(plot_title)
+	tuple val(count_type), val(sub_count_type), val(feature_id_colname), val(sample_id_colname), val(samples_to_rename), val(group_colname), val(label_colname), val(principal_components), val(point_size), val(label_font_size), val(color_values), val(plot_title), val(log_transform), val(log_transform_pseudocount), val(log_transform_base)
 
 	output:
 	path("figures/pca/pca_3D.html"), emit: figures
@@ -28,8 +28,8 @@ process plot_pca_3d {
 
 	moo <- readr::read_rds("$moo")
 
-	plot_pca_3d(
-		moo,
+	pca_args <- list(
+		moo_counts = moo,
 		count_type = "$count_type",
 		sub_count_type = sub_count_type,
 		feature_id_colname = feature_id_colname,
@@ -41,8 +41,12 @@ process plot_pca_3d {
 		point_size = $point_size,
 		label_font_size = $label_font_size,
 		color_values = color_values,
-		plot_title = "$plot_title"
+		plot_title = "$plot_title",
+		log_transform = $log_transform,
+		log_transform_pseudocount = $log_transform_pseudocount,
+		log_transform_base = "$log_transform_base"
 	)
+	do.call(plot_pca_3d, pca_args)
 	"""
 
 	stub:

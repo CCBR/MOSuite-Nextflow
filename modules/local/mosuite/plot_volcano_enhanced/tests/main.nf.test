@@ -56,7 +56,7 @@ nextflow_process {
                         'Volcano Plots', 24, false, true, 5, true, 10,
                         24, 16, 2, 'black', 'black', 'black', 'grey30',
                         'forestgreen', 'royalblue', 'red2', 10, 10, 300,
-                        false, 'volcano_enhanced.png'
+                        false, 'volcano_enhanced.png', true, null, false
                     ]
                     """
                 }

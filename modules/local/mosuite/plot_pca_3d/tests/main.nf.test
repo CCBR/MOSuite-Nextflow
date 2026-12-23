@@ -44,7 +44,7 @@ nextflow_process {
                     input[0] = file("${launchDir}/input.rds", checkIfExists: true)
                     input[1] = [
                         'norm', 'voom', null, null, 'A1:a1,A2:a2', 'Group', 'Label',
-                        '1,2,3', 8, 24, null, 'PCA 3D'
+                        '1,2,3', 8, 24, null, 'PCA 3D', false, 0.5, 'ln'
                     ]
                     """
                 }

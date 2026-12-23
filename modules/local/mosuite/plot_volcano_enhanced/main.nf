@@ -3,11 +3,11 @@ process plot_volcano_enhanced {
 
 	input:
 	path(moo)
-	tuple val(feature_id_colname), val(change_colname), val(signif_colname), val(signif_threshold), val(change_threshold), val(value_to_sort_the_output_dataset), val(num_features_to_label), val(label_features), val(custom_gene_list), val(label_significant_features_only), val(label_font_size), val(draw_connectors), val(change_sig_name), val(change_lfc_name), val(title), val(title_font_size), val(use_custom_lab), val(use_default_x_axis_limit), val(x_axis_limit), val(use_default_y_axis_limit), val(y_axis_limit), val(axis_lab_size), val(axis_tick_lab_size), val(point_size), val(default_label_color), val(custom_label_color), val(color_of_signif_threshold_line), val(color_of_non_significant_features), val(color_of_logfold_change_threshold_line), val(color_of_features_meeting_only_signif_threshold), val(color_for_features_meeting_pvalue_and_foldchange_thresholds), val(image_width), val(image_height), val(dpi), val(interactive_plots), val(plot_filename)
+	tuple val(feature_id_colname), val(change_colname), val(signif_colname), val(signif_threshold), val(change_threshold), val(value_to_sort_the_output_dataset), val(num_features_to_label), val(label_features), val(custom_gene_list), val(label_significant_features_only), val(label_font_size), val(draw_connectors), val(change_sig_name), val(change_lfc_name), val(title), val(title_font_size), val(use_custom_lab), val(use_default_x_axis_limit), val(x_axis_limit), val(use_default_y_axis_limit), val(y_axis_limit), val(axis_lab_size), val(axis_tick_lab_size), val(point_size), val(default_label_color), val(custom_label_color), val(color_of_signif_threshold_line), val(color_of_non_significant_features), val(color_of_logfold_change_threshold_line), val(color_of_features_meeting_only_signif_threshold), val(color_for_features_meeting_pvalue_and_foldchange_thresholds), val(image_width), val(image_height), val(dpi), val(interactive_plots), val(plot_filename), val(use_default_grid_layout), val(number_of_rows_in_grid_layout), val(scale_image_to_grid)
 
 	output:
 	// MOSuite appends the contrast name to plot_filename when plotting more than one contrast
-	path("figures/diff/${plot_filename.toString().replaceFirst(/\.[^.]*$/, '')}*"), emit: figures
+	path("figures/diff/*"), emit: figures
 	path("volcano_enhanced_data.csv"), emit: data
 
 	script:
@@ -28,8 +28,8 @@ process plot_volcano_enhanced {
 
 	moo <- readr::read_rds("$moo")
 
-	volcano_dat <- plot_volcano_enhanced(
-		moo,
+	volcano_args <- list(
+		moo_diff = moo,
 		feature_id_colname = feature_id_colname,
 		change_colname = change_colname,
 		signif_colname = signif_colname,
@@ -65,8 +65,12 @@ process plot_volcano_enhanced {
 		image_height = $image_height,
 		dpi = $dpi,
 		interactive_plots = $interactive_plots,
-		plot_filename = "$plot_filename"
+		plot_filename = "$plot_filename",
+		use_default_grid_layout = $use_default_grid_layout,
+		number_of_rows_in_grid_layout = if ("$number_of_rows_in_grid_layout" == "null") NULL else $number_of_rows_in_grid_layout,
+		scale_image_to_grid = $scale_image_to_grid
 	)
+	volcano_dat <- do.call(plot_volcano_enhanced, volcano_args)
 
 	readr::write_csv(volcano_dat, "volcano_enhanced_data.csv")
 	"""

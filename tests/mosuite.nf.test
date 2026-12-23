@@ -16,51 +16,64 @@ nextflow_workflow {
                     file("${projectDir}/tests/data/samplesheet.csv", checkIfExists: true),
                     file("${projectDir}/tests/data/counts.csv", checkIfExists: true)
                 ])
-                input[1] = [true, true, true, '']
-                input[2] = ['Group', null, 8, 7, 3, true, false]
-                input[3] = ['Group', null, false, 'quantile']
-                input[4] = ['Group', 'Batch', 'Label', null]
-                input[5] = ['Group,Batch', 'Group', 'B-A,C-A,B-C', false, false, 'quantile']
-                input[6] = [
+                input[1] = ['raw', null, null, null]
+                input[2] = [true, true, true, '', 'raw', '', '', null, null, null]
+                input[3] = [
+                    'Group', null, 8, 7, 3, true, false, 'clean',
+                    null, '', null, false, null, null,
+                    true, 1, 2, 'top', 5, 3, 2, 2, true, false, -1, 1, 'top', null, 6, true
+                ]
+                input[4] = [
+                    'Group', null, false, 'quantile', 'voom', 'filt',
+                    null, '', null, false, null, null,
+                    true, 1, 2, 'top', 5, 3, 2, 2, true, false, -1, 1, 'top', null, 6, true
+                ]
+                input[5] = [
+                    'Group', 'Batch', 'Label', null, 'norm', 'voom', null, '', false, null, null,
+                    true, 1, 2, 'top', 5, 3, 2, 2, true, false, -1, 1, 'top', null, 6, true
+                ]
+                input[6] = ['Group,Batch', 'Group', 'B-A,C-A,B-C', false, false, 'quantile', 'filt', null, null, null, null]
+                input[7] = [
                     'adjpval', 0.05, 'logFC', 1, 'any', 'FC,logFC,tstat,pval,adjpval',
                     true, 0, 'none', null, null, 'none', 6, 1, 0.08, 'steelblue1,whitesmoke',
-                    true, 0.4, true, 'bar', 12
+                    true, 0.4, true, 'bar', 12, null
                 ]
-                input[7] = [
+                input[8] = [
                     'norm', 'voom', 'Group', 'Label', null, null,
                     false, true, 500, 'None',
                     true, 'correlation', 'average', true, false, true,
                     false, true, false, ' ', 'low_to_high',
                     'correlation', 'average', true, false, null, true,
                     'Group,Replicate,Batch', false, null, null,
-                    'Default', true, -2, 2, 'Auto', 10, 4, 8, false
-                ]
-                input[8] = [
-                    'norm', 'voom', null, null, 'Group', 'Label', 'A1:SampleA1',
-                    '#5954d6,#e1562c,#b80058', '1,2', 'top', 3, null, 3, 2, 2, false, true
+                    'Default', true, -2, 2, 'Auto', 10, 4, 8, false,
+                    null, null, 10, 10, 300
                 ]
                 input[9] = [
-                    'norm', 'voom', null, null, 'A1:a1,A2:a2', 'Group', 'Label',
-                    '1,2,3', 8, 24, null, 'PCA 3D'
+                    'norm', 'voom', null, null, 'Group', 'Label', 'A1:SampleA1',
+                    '#5954d6,#e1562c,#b80058', '1,2', 'top', 3, null, 3, 2, 2, false, true, 0.5, 'ln'
                 ]
                 input[10] = [
+                    'norm', 'voom', null, null, 'A1:a1,A2:a2', 'Group', 'Label',
+                    '1,2,3', 8, 24, null, 'PCA 3D', false, 0.5, 'ln'
+                ]
+                input[11] = [
                     null, null, null, 0.05, 1.0, 't-statistic', 20,
                     false, '', true, 5, false, 'p-value', 'log2FC',
                     'Volcano Plots', 24, false, true, 5, true, 10,
                     24, 16, 2, 'black', 'black', 'black', 'grey30',
                     'forestgreen', 'royalblue', 'red2', 10, 10, 300,
-                    false, 'volcano_enhanced.png'
+                    false, 'volcano_enhanced.png', true, null, false
                 ]
-                input[11] = [
+                input[12] = [
                     null, null, null, 0.05, 1.0, 't-statistic', 30,
                     false, '', true, 'black', 'green3', 4, false,
                     'p-value', 'log2FC', 'Volcano Plots', 24, false,
                     'blue', 'black', 'red', 'lightgoldenrod2', 'red',
                     true, 5, true, 10, 2, 24, 16,
-                    'FC,logFC,tstat,pval,adjpval', 10, 10, 300, true, 1,
-                    'volcano_summary.png'
+                    'FC,logFC,tstat,pval,adjpval', 10, 10, 300, true, null,
+                    'volcano_summary.png', false, false
                 ]
-                input[12] = [
+                input[13] = [
                     null, 'Contrast', null, 'Venn diagram', null,
                     true, 'raw', 2,
                     'darkgoldenrod2,darkolivegreen2,mediumpurple3,darkorange2,lightgreen',
@@ -68,7 +81,7 @@ nextflow_workflow {
                     'degree', false, 'steelblue4', 2.2, 0.7, 0.7,
                     'all intersections', 4000, 3000, 300, 'venn_diagram.png'
                 ]
-                input[13] = 'moo-properties'
+                input[14] = 'moo-properties'
                 """
             }
         }

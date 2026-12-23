@@ -3,7 +3,7 @@ process plot_pca_2d {
 
 	input:
 	path(moo)
-	tuple val(count_type), val(sub_count_type), val(sample_id_colname), val(feature_id_colname), val(group_colname), val(label_colname), val(samples_to_rename), val(color_values), val(principal_components), val(legend_position), val(point_size), val(legend_font_size), val(label_font_size), val(label_offset_x_), val(label_offset_y_), val(log_transform), val(interactive_plots)
+	tuple val(count_type), val(sub_count_type), val(sample_id_colname), val(feature_id_colname), val(group_colname), val(label_colname), val(samples_to_rename), val(color_values), val(principal_components), val(legend_position), val(point_size), val(legend_font_size), val(label_font_size), val(label_offset_x_), val(label_offset_y_), val(log_transform), val(interactive_plots), val(log_transform_pseudocount), val(log_transform_base)
 
 	output:
 	path("figures/pca/pca_2D.png"), emit: figures
@@ -32,7 +32,7 @@ process plot_pca_2d {
 	moo <- readr::read_rds("$moo")
 
 	pca_args <- list(
-		moo,
+		moo_counts = moo,
 		count_type = "$count_type",
 		sub_count_type = sub_count_type,
 		sample_id_colname = sample_id_colname,
@@ -48,13 +48,22 @@ process plot_pca_2d {
 		label_font_size = $label_font_size,
 		label_offset_x_ = $label_offset_x_,
 		label_offset_y_ = $label_offset_y_,
-		log_transform = $log_transform
+		interactive_plots = $interactive_plots,
+		log_transform = $log_transform,
+		log_transform_pseudocount = $log_transform_pseudocount,
+		log_transform_base = "$log_transform_base"
 	)
 
 	# always render the static PNG; additionally save the plotly widget as HTML when requested
-	do.call(plot_pca_2d, c(pca_args, list(interactive_plots = FALSE, plot_filename = "pca_2D.png")))
-	if (isTRUE($interactive_plots)) {
-		do.call(plot_pca_2d, c(pca_args, list(interactive_plots = TRUE, plot_filename = "pca_2D.html")))
+	static_args <- pca_args
+	static_args\$interactive_plots <- FALSE
+	static_args\$plot_filename <- "pca_2D.png"
+	do.call(plot_pca_2d, static_args)
+	if (isTRUE(pca_args\$interactive_plots)) {
+		interactive_args <- pca_args
+		interactive_args\$interactive_plots <- TRUE
+		interactive_args\$plot_filename <- "pca_2D.html"
+		do.call(plot_pca_2d, interactive_args)
 	}
 	"""
 

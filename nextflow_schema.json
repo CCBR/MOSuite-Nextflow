@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/CCBR/MOSuite-Nextflow/main/nextflow_schema.json",
     "title": "CCBR/MOSuite-Nextflow pipeline parameters",
-    "description": "Nextflow pipeline for differential multi-omics analysis",
+    "description": "Nextflow pipeline for differential multi-omics analysis with MOSuite",
     "type": "object",
     "$defs": {
         "input_output_options": {
@@ -10,7 +10,6 @@
             "type": "object",
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
-            "required": ["samplesheet", "counts"],
             "properties": {
                 "samplesheet": {
                     "type": "string",
@@ -25,6 +24,29 @@
                     "description": "Path to the raw feature counts file.",
                     "help_text": "Delimited file with one row per feature (e.g. gene) and one column per sample.",
                     "fa_icon": "fas fa-file-csv"
+                },
+                "input_dir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "description": "Directory to search recursively for counts and metadata instead of specifying both files."
+                },
+                "regex_sample": {
+                    "type": "string",
+                    "default": "sample.*\\.[ct]sv(\\.gz)?",
+                    "description": "Case-insensitive regex for the sample metadata path relative to input_dir."
+                },
+                "regex_count": {
+                    "type": "string",
+                    "default": "count.*\\.[ct]sv(\\.gz)?",
+                    "description": "Case-insensitive regex for the counts path relative to input_dir."
+                },
+                "sample_id_colname": {
+                    "type": "string",
+                    "description": "Sample ID column in the sample metadata. Uses the first column when unset."
+                },
+                "feature_id_colname": {
+                    "type": "string",
+                    "description": "Feature ID column in the counts table. Uses the first column when unset."
                 },
                 "outputDir": {
                     "type": "string",
@@ -57,6 +79,15 @@
                 }
             }
         },
+        "create_multiomicdataset_from_files": {
+            "title": "Create multiOmicDataSet",
+            "type": "object",
+            "description": "Set options for importing the sample metadata and count tables.",
+            "properties": {
+                "create_count_type": { "type": "string", "default": "raw" },
+                "create_delim": { "type": "string" }
+            }
+        },
         "clean_raw_counts": {
             "title": "Clean raw counts",
             "type": "object",
@@ -77,7 +108,11 @@
                 },
                 "gene_name_column_to_use_for_collapsing_duplicates": {
                     "type": "string"
-                }
+                },
+                "clean_count_type": { "type": "string", "default": "raw" },
+                "clean_samples_to_rename": { "type": "string" },
+                "clean_group_colname": { "type": "string" },
+                "clean_colors_for_plots": { "type": "string" }
             }
         },
         "filter_counts": {
@@ -112,6 +147,63 @@
                 },
                 "filter_use_group_based": {
                     "type": "boolean"
+                },
+                "filter_count_type": { "type": "string", "default": "clean" },
+                "filter_samples_to_include": { "type": "string" },
+                "filter_samples_to_rename": { "type": "string" },
+                "filter_colors_for_plots": { "type": "string" },
+                "filter_interactive_plots": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "filter_add_label_to_pca": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "filter_principal_component_on_x_axis": {
+                    "type": "integer",
+                    "default": 1
+                },
+                "filter_principal_component_on_y_axis": {
+                    "type": "integer",
+                    "default": 2
+                },
+                "filter_legend_position_for_pca": {
+                    "type": "string",
+                    "default": "top"
+                },
+                "filter_point_size_for_pca": { "type": "number", "default": 5 },
+                "filter_label_font_size": { "type": "number", "default": 3 },
+                "filter_label_offset_x_": { "type": "number", "default": 2 },
+                "filter_label_offset_y_": { "type": "number", "default": 2 },
+                "filter_color_histogram_by_group": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "filter_set_min_max_for_x_axis_for_histogram": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "filter_minimum_for_x_axis_for_histogram": {
+                    "type": "number",
+                    "default": -1
+                },
+                "filter_maximum_for_x_axis_for_histogram": {
+                    "type": "number",
+                    "default": 1
+                },
+                "filter_legend_position_for_histogram": {
+                    "type": "string",
+                    "default": "top"
+                },
+                "filter_legend_font_size_for_histogram": { "type": "number" },
+                "filter_number_of_histogram_legend_columns": {
+                    "type": "integer",
+                    "default": 6
+                },
+                "filter_plot_corr_matrix_heatmap": {
+                    "type": "boolean",
+                    "default": true
                 }
             }
         },
@@ -135,6 +227,69 @@
                 "voom_normalization_method": {
                     "type": "string",
                     "default": "quantile"
+                },
+                "normalize_count_type": { "type": "string", "default": "filt" },
+                "normalize_norm_type": { "type": "string", "default": "voom" },
+                "normalize_samples_to_include": { "type": "string" },
+                "normalize_samples_to_rename": { "type": "string" },
+                "normalize_colors_for_plots": { "type": "string" },
+                "normalize_interactive_plots": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "normalize_add_label_to_pca": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "normalize_principal_component_on_x_axis": {
+                    "type": "integer",
+                    "default": 1
+                },
+                "normalize_principal_component_on_y_axis": {
+                    "type": "integer",
+                    "default": 2
+                },
+                "normalize_legend_position_for_pca": {
+                    "type": "string",
+                    "default": "top"
+                },
+                "normalize_point_size_for_pca": {
+                    "type": "number",
+                    "default": 5
+                },
+                "normalize_label_font_size": { "type": "number", "default": 3 },
+                "normalize_label_offset_x_": { "type": "number", "default": 2 },
+                "normalize_label_offset_y_": { "type": "number", "default": 2 },
+                "normalize_color_histogram_by_group": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "normalize_set_min_max_for_x_axis_for_histogram": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "normalize_minimum_for_x_axis_for_histogram": {
+                    "type": "number",
+                    "default": -1
+                },
+                "normalize_maximum_for_x_axis_for_histogram": {
+                    "type": "number",
+                    "default": 1
+                },
+                "normalize_legend_position_for_histogram": {
+                    "type": "string",
+                    "default": "top"
+                },
+                "normalize_legend_font_size_for_histogram": {
+                    "type": "number"
+                },
+                "normalize_number_of_histogram_legend_columns": {
+                    "type": "integer",
+                    "default": 6
+                },
+                "normalize_plot_corr_matrix_heatmap": {
+                    "type": "boolean",
+                    "default": true
                 }
             }
         },
@@ -158,6 +313,63 @@
                 },
                 "batch_colors_for_plots": {
                     "type": "string"
+                },
+                "batch_count_type": { "type": "string", "default": "norm" },
+                "batch_sub_count_type": { "type": "string", "default": "voom" },
+                "batch_samples_to_include": { "type": "string" },
+                "batch_samples_to_rename": { "type": "string" },
+                "batch_interactive_plots": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "batch_add_label_to_pca": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "batch_principal_component_on_x_axis": {
+                    "type": "integer",
+                    "default": 1
+                },
+                "batch_principal_component_on_y_axis": {
+                    "type": "integer",
+                    "default": 2
+                },
+                "batch_legend_position_for_pca": {
+                    "type": "string",
+                    "default": "top"
+                },
+                "batch_point_size_for_pca": { "type": "number", "default": 5 },
+                "batch_label_font_size": { "type": "number", "default": 3 },
+                "batch_label_offset_x_": { "type": "number", "default": 2 },
+                "batch_label_offset_y_": { "type": "number", "default": 2 },
+                "batch_color_histogram_by_group": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "batch_set_min_max_for_x_axis_for_histogram": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "batch_minimum_for_x_axis_for_histogram": {
+                    "type": "number",
+                    "default": -1
+                },
+                "batch_maximum_for_x_axis_for_histogram": {
+                    "type": "number",
+                    "default": 1
+                },
+                "batch_legend_position_for_histogram": {
+                    "type": "string",
+                    "default": "top"
+                },
+                "batch_legend_font_size_for_histogram": { "type": "number" },
+                "batch_number_of_histogram_legend_columns": {
+                    "type": "integer",
+                    "default": 6
+                },
+                "batch_plot_corr_matrix_heatmap": {
+                    "type": "boolean",
+                    "default": true
                 }
             }
         },
@@ -185,7 +397,10 @@
                 "diff_voom_normalization_method": {
                     "type": "string",
                     "default": "quantile"
-                }
+                },
+                "diff_count_type": { "type": "string", "default": "filt" },
+                "diff_sub_count_type": { "type": "string" },
+                "diff_samples_to_include": { "type": "string" }
             }
         },
         "filter_diff": {
@@ -275,7 +490,8 @@
                 "filter_diff_plot_titles_fontsize": {
                     "type": "number",
                     "default": 12
-                }
+                },
+                "filter_diff_feature_id_colname": { "type": "string" }
             }
         },
         "plot_expr_heatmap": {
@@ -443,7 +659,16 @@
                 "plot_expr_heatmap_display_numbers": {
                     "type": "boolean",
                     "default": false
-                }
+                },
+                "plot_expr_heatmap_image_width": {
+                    "type": "number",
+                    "default": 10
+                },
+                "plot_expr_heatmap_image_height": {
+                    "type": "number",
+                    "default": 10
+                },
+                "plot_expr_heatmap_dpi": { "type": "integer", "default": 300 }
             }
         },
         "plot_pca_2d": {
@@ -530,6 +755,14 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Also save an interactive plot as `pca_2D.html`."
+                },
+                "plot_pca_2d_log_transform_pseudocount": {
+                    "type": "number",
+                    "default": 0.5
+                },
+                "plot_pca_2d_log_transform_base": {
+                    "type": "string",
+                    "default": "ln"
                 }
             }
         },
@@ -593,6 +826,18 @@
                     "type": "string",
                     "default": "PCA 3D",
                     "description": "Title of the plot."
+                },
+                "plot_pca_3d_log_transform": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "plot_pca_3d_log_transform_pseudocount": {
+                    "type": "number",
+                    "default": 0.5
+                },
+                "plot_pca_3d_log_transform_base": {
+                    "type": "string",
+                    "default": "ln"
                 }
             }
         },
@@ -777,6 +1022,17 @@
                     "type": "string",
                     "default": "volcano_enhanced.png",
                     "description": "Plot output filename. With more than one contrast, MOSuite appends the contrast name (e.g. `volcano_enhanced_B-A.png`)."
+                },
+                "plot_volcano_enhanced_use_default_grid_layout": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "plot_volcano_enhanced_number_of_rows_in_grid_layout": {
+                    "type": "integer"
+                },
+                "plot_volcano_enhanced_scale_image_to_grid": {
+                    "type": "boolean",
+                    "default": false
                 }
             }
         },
@@ -964,13 +1220,21 @@
                 },
                 "plot_volcano_summary_number_of_rows_in_grid_layout": {
                     "type": "integer",
-                    "default": 1,
                     "description": "Number of rows in the grid layout, used when `use_default_grid_layout` is false."
                 },
                 "plot_volcano_summary_plot_filename": {
                     "type": "string",
                     "default": "volcano_summary.png",
                     "description": "Plot output filename."
+                },
+                "plot_volcano_summary_add_features": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Add features from `custom_gene_list` to the summary table."
+                },
+                "plot_volcano_summary_flip_vplot": {
+                    "type": "boolean",
+                    "default": false
                 }
             }
         },
@@ -1171,6 +1435,9 @@
     "allOf": [
         {
             "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/create_multiomicdataset_from_files"
         },
         {
             "$ref": "#/$defs/clean_raw_counts"

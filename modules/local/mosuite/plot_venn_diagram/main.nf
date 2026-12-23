@@ -2,12 +2,12 @@ process plot_venn_diagram {
 	container "${params.containers.mosuite}"
 
 	input:
-	path(volcano_summary)
+	path(moo)
 	tuple val(feature_id_colname), val(contrasts_colname), val(select_contrasts), val(plot_type), val(intersection_ids), val(venn_force_unique), val(venn_numbers_format), val(venn_significant_digits), val(venn_fill_colors), val(venn_fill_transparency), val(venn_border_colors), val(venn_font_size_for_category_names), val(venn_category_names_distance), val(venn_category_names_position), val(venn_font_size_for_counts), val(venn_outer_margin), val(intersections_order), val(display_empty_intersections), val(intersection_bar_color), val(intersection_point_size), val(intersection_line_width), val(table_font_size), val(table_content), val(image_width), val(image_height), val(dpi), val(plot_filename)
 
 	output:
 	path("venn_diagram_data.csv"), emit: data
-	path("figures/diff/${plot_filename}"), emit: figures
+	path("figures/diff/*"), emit: figures
 
 	script:
 	"""
@@ -31,10 +31,12 @@ process plot_venn_diagram {
 	venn_category_names_distance <- parse_numeric("$venn_category_names_distance")
 	venn_category_names_position <- parse_numeric("$venn_category_names_position")
 
-	volcano_summary <- readr::read_csv("$volcano_summary", show_col_types = FALSE)
+	volcano_summary <- plot_volcano_summary(
+		readr::read_rds("$moo"), print_plots = FALSE, save_plots = FALSE
+	)
 
-	venn_dat <- plot_venn_diagram(
-		volcano_summary,
+	venn_args <- list(
+		moo_diff_summary_dat = volcano_summary,
 		feature_id_colname = feature_id_colname,
 		contrasts_colname = "$contrasts_colname",
 		select_contrasts = select_contrasts,
@@ -63,6 +65,7 @@ process plot_venn_diagram {
 		dpi = $dpi,
 		plot_filename = "$plot_filename"
 	)
+	venn_dat <- do.call(plot_venn_diagram, venn_args)
 
 	readr::write_csv(venn_dat, "venn_diagram_data.csv")
 	"""

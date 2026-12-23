@@ -15,8 +15,7 @@ process write_multiOmicDataSet_properties {
 	library(MOSuite)
 
 	moo <- readr::read_rds("$moo")
-
-	write_multiOmicDataSet_properties(moo, output_dir = "$output_dir")
+	write_multiOmicDataSet_properties(moo = moo, output_dir = "$output_dir")
 	"""
 
 	stub:
