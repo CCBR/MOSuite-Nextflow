@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process normalize_counts {
-    container "${params.containers.mosuite}"
+    container 'nciccbr/mosuite:v0.5.1'
 
     input:
     path(moo)
@@ -43,12 +41,11 @@ process normalize_counts {
         number_of_histogram_legend_columns: number_of_histogram_legend_columns,
         plot_corr_matrix_heatmap: plot_corr_matrix_heatmap,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('normalize_counts.R').text.indent(4)}
     RSCRIPT
     """

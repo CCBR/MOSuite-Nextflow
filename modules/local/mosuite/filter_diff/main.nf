@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process filter_diff {
-	container "${params.containers.mosuite}"
+	container 'nciccbr/mosuite:v0.5.1'
 
 	input:
 	path(moo)
@@ -37,12 +35,11 @@ process filter_diff {
         plot_titles_fontsize: plot_titles_fontsize,
         feature_id_colname: feature_id_colname,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('filter_diff.R').text.indent(4)}
     RSCRIPT
     """

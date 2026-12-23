@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process plot_venn_diagram {
-	container "${params.containers.mosuite}"
+	container 'nciccbr/mosuite:v0.5.1'
 
 	input:
 	path(moo)
@@ -42,12 +40,11 @@ process plot_venn_diagram {
         dpi: dpi,
         plot_filename: plot_filename,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('plot_venn_diagram.R').text.indent(4)}
     RSCRIPT
     """

@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process create_multiOmicDataSet_from_files {
-    container "${params.containers.mosuite}"
+    container 'nciccbr/mosuite:v0.5.1'
 
     input:
     tuple path(samplesheet), path(counts)
@@ -19,12 +17,11 @@ process create_multiOmicDataSet_from_files {
         sample_id_colname: sample_id_colname,
         feature_id_colname: feature_id_colname,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('create_dataset.R').text.indent(4)}
     RSCRIPT
     """

@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process plot_volcano_enhanced {
-	container "${params.containers.mosuite}"
+	container 'nciccbr/mosuite:v0.5.1'
 
 	input:
 	path(moo)
@@ -55,12 +53,11 @@ process plot_volcano_enhanced {
         number_of_rows_in_grid_layout: number_of_rows_in_grid_layout,
         scale_image_to_grid: scale_image_to_grid,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('plot_volcano_enhanced.R').text.indent(4)}
     RSCRIPT
     """

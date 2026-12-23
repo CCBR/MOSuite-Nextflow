@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process write_multiOmicDataSet_properties {
-	container "${params.containers.mosuite}"
+	container 'nciccbr/mosuite:v0.5.1'
 
 	input:
 	path(moo)
@@ -15,12 +13,11 @@ process write_multiOmicDataSet_properties {
         moo: moo.toString(),
         output_dir: output_dir,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('export_properties.R').text.indent(4)}
     RSCRIPT
     """

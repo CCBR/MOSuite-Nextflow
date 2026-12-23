@@ -48,7 +48,7 @@ For example, to export tables from a filtered dataset, run this from the
 checkout root with Docker available:
 
 ```sh
-nextflow -C conf/containers.config module run \
+nextflow module run \
     ./modules/local/mosuite/write_multiOmicDataSet_properties/main.nf \
     --moo /path/to/project/results/filter_diff/moo_filter_diff.rds \
     --output_dir moo-properties \

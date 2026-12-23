@@ -42,10 +42,20 @@ container engine to enable; the modules specify the MOSuite R package image.
 
 ## Reuse an R script
 
-Each module keeps its R code in a `templates/` directory. The process writes
-its named settings and staged input paths to `mosuite_args.json`. To run a
-script outside Nextflow, supply that JSON file with paths to your input files:
+The modules in this pipeline keep their R scripts in `templates/` directories.
+You can run these scripts outside Nextflow with `Rscript` in an environment
+with the MOSuite R package, the R `argparse` package, and Python 3 (used by
+`argparse`). Use `--help` on any script to list its options. For example, from
+the MOSuite-Nextflow checkout:
 
 ```sh
-Rscript modules/CCBR/mosuite/batchcorrectcounts/templates/batch_correct_counts.R mosuite_args.json
+Rscript modules/local/mosuite/create_multiOmicDataSet_from_files/templates/create_dataset.R \
+    --samplesheet /path/to/sample_metadata.csv \
+    --counts /path/to/raw_counts.csv \
+    --count_type raw
 ```
+
+This writes `moo.rds` in your current directory. For options that take a
+Boolean value, pass `true` or `false`. To explicitly pass R `NULL` to an
+optional setting (for example, to use sample IDs instead of label annotations
+in a correlation heatmap), pass the flag without a value: `--label_colname`.

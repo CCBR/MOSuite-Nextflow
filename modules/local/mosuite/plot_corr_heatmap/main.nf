@@ -1,7 +1,5 @@
-import groovy.json.JsonOutput
-
 process plot_corr_heatmap {
-    container "${params.containers.mosuite}"
+    container 'nciccbr/mosuite:v0.5.1'
 
     input:
     path(moo)
@@ -25,12 +23,11 @@ process plot_corr_heatmap {
         dpi: dpi,
         prefix: 'corr_heatmap',
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('plot_corr_heatmap.R').text.indent(4)}
     RSCRIPT
     """
