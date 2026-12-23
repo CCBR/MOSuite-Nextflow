@@ -36,3 +36,23 @@ If you're still stuck, [open an issue](https://github.com/CCBR/MOSuite-Nextflow/
 Include the pipeline and Nextflow versions, the command and profiles you ran,
 and the relevant error or log excerpt. Remove confidential sample information
 and paths before sharing logs.
+
+## How do I run a single module? {#run-a-single-module}
+
+With Nextflow 26.04 or later, use
+[`nextflow module run`](https://github.com/nextflow-io/nextflow/blob/v26.04.0/docs/modules/using-modules.md#running-modules-directly)
+to run a module from a MOSuite-Nextflow checkout. Pass the inputs declared
+in the module's `main.nf`; pipeline parameter names and defaults do not apply.
+
+For example, to export tables from a filtered dataset, run this from the
+checkout root with Docker available:
+
+```sh
+nextflow -C conf/containers.config module run \
+    ./modules/local/mosuite/write_multiOmicDataSet_properties/main.nf \
+    --moo /path/to/project/results/filter_diff/moo_filter_diff.rds \
+    --output_dir moo-properties \
+    -with-docker -output-dir module-results
+```
+
+The example writes the tables to `module-results/moo-properties/`.

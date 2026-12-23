@@ -30,8 +30,12 @@ their step names, such as `normalize_counts/` and `diff_counts/`.
 | `plot_volcano_enhanced/` | Per-contrast plots under `figures/diff/` and plotted values in `volcano_enhanced_data.csv` |
 | `plot_volcano_summary/` | `figures/diff/volcano_summary.png` and significant features in `volcano_summary_data.csv` |
 | `plot_venn_diagram/` | `figures/diff/venn_diagram.png` and shared features in `venn_diagram_data.csv` |
+| `filter_counts/` | `Filtered_Counts.csv` and `Sample_Metadata.csv`, formatted for downstream analyses |
+| `diff_counts/` | `DEG_Analysis.csv`, a contrast-prefixed wide table of differential results |
 
 See [Pipeline parameters](params.qmd) to change plot settings and thresholds.
+To reuse a published dataset without rerunning the full pipeline, see
+[How do I run a single module?](troubleshooting.qmd#run-a-single-module).
 
 ## Run reports
 

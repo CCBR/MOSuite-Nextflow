@@ -1,0 +1,32 @@
+---
+title: Workflow overview
+---
+
+```{mermaid}
+flowchart TD
+    inputs["Feature counts and sample metadata"]:::input
+    inputs --> create["Create a multiOmicDataSet"]:::process
+    create --> clean["Clean raw counts"]:::process
+    clean --> filter["Filter low counts"]:::process
+    filter --> filteredTables["Filtered counts and sample metadata CSVs"]:::output
+    filter --> normalize["Normalize counts"]:::process
+    normalize --> batch["Batch-correct counts"]:::process
+    normalize --> heatmap["Expression heatmap"]:::output
+    normalize --> pca["2D and 3D PCA"]:::output
+    filter --> diff["Differential expression"]:::process
+    diff --> degTable["DEG analysis CSV"]:::output
+    diff --> filterDiff["Filter differential features"]:::process
+    filterDiff --> volcano["Enhanced volcano plots and volcano summary"]:::output
+    filterDiff --> venn["Venn diagram or UpSet plot"]:::output
+    filterDiff --> export["Export dataset properties"]:::output
+
+    classDef input fill:#ffffff,stroke:#528230,stroke-width:2px,color:#19424e;
+    classDef process fill:#dceef7,stroke:#19424e,stroke-width:2px,color:#19424e;
+    classDef output fill:#ecba4c,stroke:none,color:#19424e;
+```
+
+Differential expression uses filtered counts, independently of normalization
+and batch correction. The heatmap and PCA steps receive the normalized
+dataset, which also contains filtered counts. The Venn step reads the filtered
+differential dataset and computes its own summary, so changing the volcano
+summary plot settings does not change the Venn input.

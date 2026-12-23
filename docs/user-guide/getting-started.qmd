@@ -4,9 +4,9 @@ title: Getting started
 
 MOSuite-Nextflow takes a sample metadata table and a count matrix. If you're
 starting with raw sequencing reads, generate a count matrix first.
-[MOSuite](https://github.com/CCBR/MOSuite) cleans and filters the counts,
-normalizes them, corrects for batch effects, runs differential analysis, and
-filters the results.
+[The MOSuite R package](https://github.com/CCBR/MOSuite) cleans and filters
+the counts, normalizes them, corrects for batch effects, runs differential
+analysis, and filters the results.
 
 ## Prerequisites
 
@@ -22,27 +22,18 @@ cluster. Make sure the commands are on your `PATH` when you run the pipeline.
 On Biowulf, the launcher loads `nextflow/25.10` and selects the Biowulf profile
 for you.
 
-## Install the MOSuite CLI
+## Install MOSuite-Nextflow
 
-To install with pip from a Git checkout:
+Install directly from GitHub with pip (requires Git):
 
-```sh
-git clone https://github.com/CCBR/MOSuite-Nextflow.git
-cd MOSuite-Nextflow
-python -m pip install .
-mosuite-nxf --help
-```
+{{< include ../_install.qmd >}}
 
 The package includes the workflow, parameter schema, modules, and configuration
 files. Initial installation and Nextflow plugin downloads require internet access.
 
-## Initialize a project
+## Next steps
 
-```sh
-mosuite-nxf init --output /path/to/project
-```
-
-Use a separate launch directory for each project. Then
-[run the test dataset](test-data.qmd) to check your setup, or
-[prepare your own files](preparing-files.qmd) and follow the
-[`run` reference](../cli/run.qmd).
+1. Read the [workflow overview](workflow.qmd) to see what the pipeline does.
+2. [Run the test dataset](test-data.qmd) to check your setup.
+3. [Prepare your input files](preparing-files.qmd) and
+   [set parameters](params.qmd) to analyze your own data.

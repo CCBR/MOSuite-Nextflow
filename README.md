@@ -1,6 +1,11 @@
+<!-- README.md is generated from README.qmd. Edit the source and run `quarto render README.qmd`. -->
+
 # MOSuite-Nextflow
 
-Nextflow pipeline for differential multi-omics analysis with [Multi-OmicsSuite](https://github.com/CCBR/MOSuite)
+MOSuite-Nextflow runs differential multi-omics analysis with the
+[MOSuite R package](https://github.com/CCBR/MOSuite). Provide a raw feature
+count matrix and sample metadata; the workflow produces differential results,
+plots, and an R dataset for further analysis.
 
 [![build](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml)
 [![docs](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml)
@@ -10,18 +15,17 @@ See the website for detailed information, documentation, and examples:
 
 ## Quickstart
 
-You'll need Python 3.11 or later, Nextflow 25.10.4 or later, and a container
+You’ll need Python 3.11 or later, Nextflow 25.10.4 or later, and a container
 engine such as Docker, Singularity, or Apptainer. You can install these locally
-or load them as environment modules. To install the MOSuite CLI:
+or load them as environment modules. Install MOSuite-Nextflow from GitHub with
+pip (requires Git):
 
 ```sh
-git clone https://github.com/CCBR/MOSuite-Nextflow.git
-cd MOSuite-Nextflow
-python -m pip install .
+python -m pip install git+https://github.com/CCBR/MOSuite-Nextflow.git
 mosuite-nxf --help
 ```
 
-Initialize and run MOSuite with test data:
+Initialize and run the pipeline with test data:
 
 ```sh
 # initialize the project directory
@@ -49,11 +53,18 @@ with `cache` to choose an engine explicitly.
 
 ## Help & Contributing
 
-Come across a **bug**? Open an [issue](https://github.com/CCBR/MOSuite-Nextflow/issues) and include a minimal reproducible example.
+Come across a **bug**? Open an
+[issue](https://github.com/CCBR/MOSuite-Nextflow/issues/new/choose) and include
+a minimal reproducible example.
 
-Have a **question**? Ask it in [discussions](https://github.com/CCBR/MOSuite-Nextflow/discussions).
+Have a **question**? Ask it in
+[discussions](https://github.com/CCBR/MOSuite-Nextflow/discussions).
 
-Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/MOSuite-Nextflow/blob/main/.github/CONTRIBUTING.md).
+Want to **contribute** to this project? Check out the
+[contributing guidelines](https://github.com/CCBR/MOSuite-Nextflow/blob/main/.github/CONTRIBUTING.md).
+
+**General Inquiries and Collaboration:** Please contact the CCBR Pipeliner team
+at <CCBR_Pipeliner@mail.nih.gov>.
 
 ## References
 

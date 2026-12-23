@@ -26,10 +26,11 @@ website:
         href: user-guide/getting-started.qmd
         contents:
           - href: user-guide/getting-started.qmd
-          - href: user-guide/preparing-files.qmd
+          - href: user-guide/workflow.qmd
           - href: user-guide/test-data.qmd
-          - href: user-guide/output.qmd
+          - href: user-guide/preparing-files.qmd
           - href: user-guide/params.qmd
+          - href: user-guide/output.qmd
           - href: user-guide/nextflow.qmd
       - section: CLI reference
         href: cli/index.qmd

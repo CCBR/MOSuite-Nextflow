@@ -1,0 +1,7 @@
+MOSuite-Nextflow runs differential multi-omics analysis with the
+[MOSuite R package](https://github.com/CCBR/MOSuite). Provide a raw feature
+count matrix and sample metadata; the workflow produces differential results,
+plots, and an R dataset for further analysis.
+
+[![build](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/build-nextflow.yml)
+[![docs](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/MOSuite-Nextflow/actions/workflows/docs-quarto.yml)
