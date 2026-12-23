@@ -412,7 +412,19 @@ workflow {
             params.plot_venn_diagram_dpi,
             params.plot_venn_diagram_plot_filename
         ],
-        params.moo_properties_output_dir
+        params.moo_properties_output_dir,
+        [
+            params.plot_corr_heatmap_count_type,
+            params.plot_corr_heatmap_sub_count_type,
+            params.plot_corr_heatmap_sample_id_colname,
+            params.plot_corr_heatmap_feature_id_colname,
+            params.plot_corr_heatmap_group_colname,
+            params.plot_corr_heatmap_label_colname,
+            params.plot_corr_heatmap_color_values,
+            params.plot_corr_heatmap_image_width,
+            params.plot_corr_heatmap_image_height,
+            params.plot_corr_heatmap_dpi
+        ]
     )
 
     publish:
@@ -424,6 +436,7 @@ workflow {
         diff_counts = MOSUITE.out.diff_moo.mix(MOSUITE.out.diff_figures, MOSUITE.out.diff_table)
         filter_diff = MOSUITE.out.filter_diff_moo.mix(MOSUITE.out.filter_diff_figures)
         plot_expr_heatmap = MOSUITE.out.heatmap_moo.mix(MOSUITE.out.heatmap_figures)
+        plot_corr_heatmap = MOSUITE.out.corr_heatmap_figures
         plot_pca_2d = MOSUITE.out.pca_2d_figures.mix(MOSUITE.out.pca_2d_html)
         plot_pca_3d = MOSUITE.out.pca_3d_figures
         plot_volcano_enhanced = MOSUITE.out.volcano_enhanced_data.mix(MOSUITE.out.volcano_enhanced_figures)
@@ -441,6 +454,7 @@ output {
     diff_counts { path 'diff_counts' }
     filter_diff { path 'filter_diff' }
     plot_expr_heatmap { path 'plot_expr_heatmap' }
+    plot_corr_heatmap { path 'plot_corr_heatmap' }
     plot_pca_2d { path 'plot_pca_2d' }
     plot_pca_3d { path 'plot_pca_3d' }
     plot_volcano_enhanced { path 'plot_volcano_enhanced' }

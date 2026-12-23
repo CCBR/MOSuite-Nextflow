@@ -82,6 +82,7 @@ nextflow_workflow {
                     'all intersections', 4000, 3000, 300, 'venn_diagram.png'
                 ]
                 input[14] = 'moo-properties'
+                input[15] = ['norm', 'voom', null, null, 'Group', null, null, 10, 10, 300]
                 """
             }
         }
@@ -95,6 +96,7 @@ nextflow_workflow {
                 { assert workflow.out.filter_diff_figures.isEmpty() },
                 { assert workflow.out.heatmap_moo.collect { file(it).name } == ["moo_plot_expr_heatmap.rds"] },
                 { assert workflow.out.heatmap_figures.collect { file(it).toPath().endsWith("figures/heatmap/expr_heatmap.png") } == [true] },
+                { assert workflow.out.corr_heatmap_figures.collect { file(it).toPath().endsWith("figures/correlation/corr_heatmap.png") } == [true] },
                 { assert workflow.out.pca_2d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_2D.png") } == [true] },
                 { assert workflow.out.pca_2d_html.collect { file(it).toPath().endsWith("figures/pca/pca_2D.html") } == [true] },
                 { assert workflow.out.pca_3d_figures.collect { file(it).toPath().endsWith("figures/pca/pca_3D.html") } == [true] },

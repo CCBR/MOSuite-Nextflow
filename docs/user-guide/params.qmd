@@ -47,6 +47,22 @@ plot_expr_heatmap_group_columns: Group,Batch
 
 Set `plot_expr_heatmap_group_columns` to column names from your samplesheet.
 
+## Correlation heatmap
+
+The pipeline compares samples using a clustered correlation-distance heatmap
+of voom-normalized counts. To annotate the samples by both group and batch,
+or change the image size, add these settings to `params.yml`:
+
+```yaml
+plot_corr_heatmap_group_colname: Group,Batch
+plot_corr_heatmap_image_width: 8
+plot_corr_heatmap_image_height: 6
+```
+
+The default sample label column is `Label`. Set
+`plot_corr_heatmap_label_colname: null` to use sample IDs, or set the parameter
+to another metadata column.
+
 ## 2D PCA
 
 After normalization, the pipeline plots the first two principal components of

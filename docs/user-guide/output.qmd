@@ -25,6 +25,7 @@ their step names, such as `normalize_counts/` and `diff_counts/`.
 | Directory | Files to look for |
 | --- | --- |
 | `plot_expr_heatmap/` | `figures/heatmap/expr_heatmap.png`, the expression heatmap; `moo_plot_expr_heatmap.rds`, the unchanged dataset passed to the plotting step |
+| `plot_corr_heatmap/` | `figures/correlation/corr_heatmap.png`, a clustered sample correlation-distance heatmap |
 | `plot_pca_2d/` | `figures/pca/pca_2D.png` and optional `figures/pca/pca_2D.html` |
 | `plot_pca_3d/` | `figures/pca/pca_3D.html`, an interactive PCA plot |
 | `plot_volcano_enhanced/` | Per-contrast plots under `figures/diff/` and plotted values in `volcano_enhanced_data.csv` |

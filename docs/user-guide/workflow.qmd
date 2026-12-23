@@ -12,6 +12,7 @@ flowchart TD
     filter --> normalize["Normalize counts"]:::process
     normalize --> batch["Batch-correct counts"]:::process
     normalize --> heatmap["Expression heatmap"]:::output
+    normalize --> correlation["Sample correlation heatmap"]:::output
     normalize --> pca["2D and 3D PCA"]:::output
     filter --> diff["Differential expression"]:::process
     diff --> degTable["DEG analysis CSV"]:::output

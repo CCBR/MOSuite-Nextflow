@@ -6,6 +6,7 @@ include { batch_correct_counts } from '../modules/local/mosuite/batch_correct_co
 include { diff_counts } from '../modules/local/mosuite/diff_counts/'
 include { filter_diff } from '../modules/local/mosuite/filter_diff/'
 include { plot_expr_heatmap } from '../modules/local/mosuite/plot_expr_heatmap/'
+include { plot_corr_heatmap } from '../modules/local/mosuite/plot_corr_heatmap/'
 include { plot_pca_2d } from '../modules/local/mosuite/plot_pca_2d/'
 include { plot_pca_3d } from '../modules/local/mosuite/plot_pca_3d/'
 include { plot_volcano_enhanced } from '../modules/local/mosuite/plot_volcano_enhanced/'
@@ -30,6 +31,7 @@ workflow MOSUITE {
     volcano_summary_args
     venn_args
     moo_properties_output_dir
+    corr_heatmap_args
 
     main:
     create_multiOmicDataSet_from_files(ch_input, create_args)
@@ -40,6 +42,7 @@ workflow MOSUITE {
     diff_counts(filter_counts.out.moo, diff_args)
     filter_diff(diff_counts.out.moo, filter_diff_args)
     plot_expr_heatmap(normalize_counts.out.moo, heatmap_args)
+    plot_corr_heatmap(normalize_counts.out.moo, corr_heatmap_args)
     plot_pca_2d(normalize_counts.out.moo, pca_2d_args)
     plot_pca_3d(normalize_counts.out.moo, pca_3d_args)
     plot_volcano_enhanced(filter_diff.out.moo, volcano_enhanced_args)
@@ -65,6 +68,7 @@ workflow MOSUITE {
     filter_diff_figures = filter_diff.out.figures
     heatmap_moo = plot_expr_heatmap.out.moo
     heatmap_figures = plot_expr_heatmap.out.figures
+    corr_heatmap_figures = plot_corr_heatmap.out.figures
     pca_2d_figures = plot_pca_2d.out.figures
     pca_2d_html = plot_pca_2d.out.html
     pca_3d_figures = plot_pca_3d.out.figures

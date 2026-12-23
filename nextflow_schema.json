@@ -671,6 +671,63 @@
                 "plot_expr_heatmap_dpi": { "type": "integer", "default": 300 }
             }
         },
+        "plot_corr_heatmap": {
+            "title": "Plot correlation heatmap",
+            "type": "object",
+            "description": "Compare samples using a clustered correlation-distance heatmap.",
+            "properties": {
+                "plot_corr_heatmap_count_type": {
+                    "type": "string",
+                    "default": "norm",
+                    "description": "Count type stored in the multiOmicDataSet."
+                },
+                "plot_corr_heatmap_sub_count_type": {
+                    "type": "string",
+                    "default": "voom",
+                    "description": "Sub count type within a nested count type, such as voom within norm."
+                },
+                "plot_corr_heatmap_sample_id_colname": {
+                    "type": "string",
+                    "description": "Sample ID column. Defaults to sample_id_colname or the first metadata column."
+                },
+                "plot_corr_heatmap_feature_id_colname": {
+                    "type": "string",
+                    "description": "Feature ID column. Defaults to feature_id_colname."
+                },
+                "plot_corr_heatmap_group_colname": {
+                    "type": "string",
+                    "default": "Group",
+                    "description": "Comma-separated metadata columns for sample annotations. Defaults to filter_group_colname."
+                },
+                "plot_corr_heatmap_label_colname": {
+                    "type": "string",
+                    "default": "Label",
+                    "description": "Sample label column. Defaults to filter_label_colname; uses sample IDs when unset."
+                },
+                "plot_corr_heatmap_color_values": {
+                    "type": "string",
+                    "description": "Comma-separated colors for sample groups. Uses MOSuite colors when unset."
+                },
+                "plot_corr_heatmap_image_width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "default": 10,
+                    "description": "Output image width in inches."
+                },
+                "plot_corr_heatmap_image_height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "default": 10,
+                    "description": "Output image height in inches."
+                },
+                "plot_corr_heatmap_dpi": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 300,
+                    "description": "Output image resolution in dots per inch."
+                }
+            }
+        },
         "plot_pca_2d": {
             "title": "Plot 2D PCA",
             "type": "object",
@@ -1459,6 +1516,9 @@
         },
         {
             "$ref": "#/$defs/plot_expr_heatmap"
+        },
+        {
+            "$ref": "#/$defs/plot_corr_heatmap"
         },
         {
             "$ref": "#/$defs/plot_pca_2d"

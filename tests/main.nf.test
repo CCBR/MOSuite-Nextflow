@@ -37,6 +37,7 @@ nextflow_pipeline {
                 plot_expr_heatmap: "moo_plot_expr_heatmap.rds",
             ]
             def outputs = [
+                plot_corr_heatmap: ["figures/correlation/corr_heatmap.png"],
                 plot_pca_2d: ["figures/pca/pca_2D.png"],
                 plot_pca_3d: ["figures/pca/pca_3D.html"],
                 plot_volcano_enhanced: ["volcano_enhanced_data.csv", "figures/diff/volcano_enhanced.png"],
