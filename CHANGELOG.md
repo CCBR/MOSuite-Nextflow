@@ -11,7 +11,7 @@
 - Configure count processing, differential analysis, and plots with named parameters, including sample and feature identifiers. (#36, @kelly-sovacool)
 - Discover counts and sample metadata CSV files from an input directory. (#36, @kelly-sovacool)
 - Export filtered counts, sample metadata, and differential results as CSV files alongside the dataset objects. (#36, @kelly-sovacool)
-- Follow a workflow-oriented user guide with downloadable example inputs and a FAQ for native single-module execution. (#36, @kelly-sovacool)
+- Follow the user guide to run the MOSuite R package's NIDAP training dataset and learn how to run individual modules. (#36, @kelly-sovacool)
 - Run MOSuite-Nextflow on FRCE with Singularity and use `--sif-cache` to override the writable image cache. (#34, @kelly-sovacool)
 - Export the sample metadata, feature annotation, counts, and analyses of the final dataset to a `moo-properties` directory. (#29, @kelly-sovacool)
 - Use the volcano summary table to draw a Venn diagram of significant features shared across contrasts. (#28, @kelly-sovacool)

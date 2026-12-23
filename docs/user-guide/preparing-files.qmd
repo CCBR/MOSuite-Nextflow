@@ -17,8 +17,6 @@ A1,A,1,batch1,A1
 B1,B,1,batch1,B1
 ```
 
-[Download the example sample metadata CSV](../assets/example-sample-metadata.csv).
-
 ## Raw counts
 
 Use one row per feature and put its ID in the first column. Each remaining column
@@ -31,10 +29,8 @@ Gene1,34,72
 Gene2,819,403
 ```
 
-[Download the example counts CSV](../assets/example-counts.csv).
-
-These two CSVs show the file layout only. Use the
-[test dataset](test-data.qmd) for a runnable example.
+The snippets show the file layout. For a runnable example, use the
+[NIDAP test dataset](test-data.qmd).
 
 ## Analysis settings
 

@@ -3,10 +3,11 @@ title: Run the test dataset
 aliases: [/user-guide/test-info.html]
 ---
 
-The `test` profile downloads raw counts and sample metadata from the
-[MOSuite R package's bulk RNA-seq training dataset](https://github.com/CCBR/MOSuite/tree/main/inst/extdata/nidap).
-The dataset has nine samples across groups A, B, and C. The run needs network
-access to download the inputs.
+The `test` profile downloads the [sample metadata CSV](https://raw.githubusercontent.com/CCBR/MOSuite/c9603e866b603f60b108dad9fe5b6742b1e07a1b/inst/extdata/nidap/Sample_Metadata_Bulk_RNA-seq_Training_Dataset_CCBR.csv.gz)
+and [raw counts CSV](https://raw.githubusercontent.com/CCBR/MOSuite/c9603e866b603f60b108dad9fe5b6742b1e07a1b/inst/extdata/nidap/Raw_Counts.csv.gz)
+from the MOSuite R package's NIDAP bulk RNA-seq training dataset. The dataset
+has nine samples across groups A, B, and C. The run needs network access to
+download the inputs.
 
 ## Set up the test run
 
