@@ -39,3 +39,13 @@ filtering, generates plots, and exports dataset tables. Use
 for the exported tables. Both channels keep the input `meta` map with each
 result. The calling pipeline decides which outputs to publish and which
 container engine to enable; the modules specify the MOSuite R package image.
+
+## Reuse an R script
+
+Each module keeps its R code in a `templates/` directory. The process writes
+its named settings and staged input paths to `mosuite_args.json`. To run a
+script outside Nextflow, supply that JSON file with paths to your input files:
+
+```sh
+Rscript modules/CCBR/mosuite/batchcorrectcounts/templates/batch_correct_counts.R mosuite_args.json
+```

@@ -1,3 +1,5 @@
+import groovy.json.JsonOutput
+
 process diff_counts {
 	container "${params.containers.mosuite}"
 
@@ -11,38 +13,29 @@ process diff_counts {
 	path("DEG_Analysis.csv"), emit: table
 
 	script:
-	"""
-	#!/usr/bin/env Rscript
+    def scriptArgs = [
+        moo: moo.toString(),
+        covariates_colnames: covariates_colnames,
+        contrast_colname: contrast_colname,
+        contrasts: contrasts,
+        input_in_log_counts: input_in_log_counts,
+        return_mean_and_sd: return_mean_and_sd,
+        voom_normalization_method: voom_normalization_method,
+        count_type: count_type,
+        sub_count_type: sub_count_type,
+        samples_to_include: samples_to_include,
+        sample_id_colname: sample_id_colname,
+        feature_id_colname: feature_id_colname,
+    ]
+    """
+    cat <<'MOSUITE_ARGS' > mosuite_args.json
+    ${JsonOutput.toJson(scriptArgs)}
+    MOSUITE_ARGS
 
-	options(moo_save_plots = TRUE)
-	library(MOSuite)
-
-	true <- TRUE
-	false <- FALSE
-	null <- NULL
-
-	covariates_colnames <- parse_optional_vector("$covariates_colnames")
-	contrasts <- parse_optional_vector("$contrasts")
-
-	args <- list(
-			moo = readr::read_rds("$moo"),
-            sample_id_colname = if ("$sample_id_colname" == "null") NULL else "$sample_id_colname",
-            feature_id_colname = if ("$feature_id_colname" == "null") NULL else "$feature_id_colname",
-			covariates_colnames = covariates_colnames,
-			contrast_colname = "$contrast_colname",
-			contrasts = contrasts,
-			input_in_log_counts = $input_in_log_counts,
-			return_mean_and_sd = $return_mean_and_sd,
-			voom_normalization_method = "$voom_normalization_method",
-            count_type = "$count_type",
-            sub_count_type = if ("$sub_count_type" == "null") NULL else "$sub_count_type",
-            samples_to_include = if (stringr::str_detect("$samples_to_include", '^null\$')) { NULL } else { stringr::str_trim(stringr::str_split("$samples_to_include", ',')[[1]]) }
-		)
-	moo <- do.call(diff_counts, args)
-
-	readr::write_rds(moo, "moo_diff.rds")
-	readr::write_csv(join_dfs_wide(moo@analyses[["diff"]]), "DEG_Analysis.csv")
-	"""
+    Rscript - mosuite_args.json <<'RSCRIPT'
+    ${template('diff_counts.R').text.indent(4)}
+    RSCRIPT
+    """
 
 	stub:
 	"""
